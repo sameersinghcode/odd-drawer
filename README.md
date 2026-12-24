@@ -82,6 +82,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Pull Out](tools/pull-out) | Every phone number, email, link, date and amount in a messy text or PDF, as one table or CSV |
 | [Trim Margins](tools/trim-margins) | Cuts the white margins off a PDF so the words fill a phone screen. The text stays selectable |
 | [Listen to It](tools/listen-to-it) | Reads text or a PDF aloud with the device's own voices, the current sentence lit up |
+| [Cut List](tools/cut-list) | Pieces you need, the stock length and the blade width to a cutting plan with the fewest lengths, with a drawing and PDF. mm, cm, inches and feet can be mixed. Says when a plan is proven to be the smallest |
+| [Flash Cards](tools/flash-cards) | Question and answer lines, CSV or Excel to two-sided cards that line up when flipped on the long edge, and a practice round that brings missed cards back |
+| [Meet Time](tools/meet-time) | Cities and working hours to the hours that suit everybody, daylight saving included, with a message to copy and a calendar file. If none do, the closest three |
+| [Sub Shift](tools/sub-shift) | An SRT or VTT file moved by any number of seconds, or stretched to fit two matched lines, checked over your own video. Everything but the times stays as it was |
+| [Sticker Sheet](tools/sticker-sheet) | Photos or cut-out PNGs to a sheet of stickers with a white border that follows the shape and a thin cut line, at the size you choose |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
 | [Table Town](tools/table-town) | Paste rows from a spreadsheet and get a 3D city |
