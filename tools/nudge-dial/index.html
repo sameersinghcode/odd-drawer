@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nudge Dial: turn up the payment reminder</title>
+<meta name="description" content="A real dial for awkward payment reminders. Turn it from warm to final and the message rewrites itself, in English or Hinglish.">
+<meta property="og:title" content="Nudge Dial"><meta property="og:description" content="Turn the knob. Get paid."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/nudge-dial/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/nudge-dial/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#7fd1a0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2317131f%22/><rect x=%225%22 y=%2210%22 width=%2222%22 height=%2213%22 rx=%222.5%22 fill=%22%23ffc93c%22/><circle cx=%2216%22 cy=%2216.5%22 r=%222.6%22 fill=%22%2317131f%22/></svg>">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+body{--c:#7fd1a0;background:var(--c);color:#16180f;font-family:"Funnel Display",system-ui,sans-serif;transition:background .5s}
+main{display:grid;grid-template-columns:minmax(300px,480px) minmax(0,1fr);gap:clamp(28px,6vw,100px);align-items:center;max-width:1280px;margin:auto;padding:8px clamp(18px,4vw,44px) 56px;min-height:calc(100dvh - 80px)}
+.amp{width:100%;max-width:480px;aspect-ratio:520/480;position:relative;margin:auto;touch-action:none;cursor:grab;user-select:none;border-radius:50%}
+.amp:active{cursor:grabbing}.amp:focus-visible{outline-offset:-4px}
+.amp svg{width:100%;height:100%;display:block;overflow:visible}
+.tick{fill:none;stroke:#16180f;stroke-width:5;stroke-linecap:round;opacity:.28;transition:opacity .2s}.tick.on{opacity:1}
+.lab{font-size:15px;font-weight:600;fill:#16180f;text-anchor:middle;opacity:.72}.lab.on{opacity:1;font-weight:800}
+h1{font-size:clamp(40px,5vw,68px);line-height:.95;letter-spacing:-.035em;font-weight:700}
+.msg{font-size:clamp(25px,2.9vw,40px);line-height:1.24;font-weight:500;letter-spacing:-.015em;margin:26px 0 24px;min-height:6.3em;overflow-wrap:anywhere}
+.msg span{display:inline-block;white-space:pre}
+.msg .new{animation:in .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(.45em)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row button,.row a{border:0;border-radius:999px;background:#16180f;color:#fff;padding:14px 26px;font-weight:600;font-size:18px;text-decoration:none}
+.row .alt{background:none;box-shadow:inset 0 0 0 2px #16180f;color:#16180f}
+form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+label{font-size:15px;font-weight:600}
+input{width:100%;background:none;border:0;border-bottom:2px solid #16180f;border-radius:0;padding:6px 0;font-size:19px;font-weight:500}
+input::placeholder{color:#16180f99}
+.hint{margin-top:16px;font-size:16px;font-weight:500;min-height:24px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.amp{max-width:330px}form{grid-template-columns:1fr 1fr}.msg{min-height:7.6em;margin:16px 0}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <div class="amp" id="dial" role="slider" tabindex="0" aria-label="How firm should the reminder be?" aria-valuemin="1" aria-valuemax="7">
+    <svg viewBox="-20 0 520 480" aria-hidden="true">
+      <defs>
+        <radialGradient id="g1" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#4a4d44"/><stop offset=".55" stop-color="#23251e"/><stop offset="1" stop-color="#0d0e0a"/></radialGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d34"/><stop offset="1" stop-color="#171912"/></linearGradient>
+      </defs>
+      <g id="ticks"></g>
+      <ellipse cx="240" cy="262" rx="146" ry="142" fill="#16180f" opacity=".22"/>
+      <g id="knob"><path id="grip" fill="url(#g1)"/><rect x="233" y="104" width="14" height="50" rx="7" id="mark"/></g>
+      <circle cx="240" cy="240" r="84" fill="url(#g2)"/>
+    </svg>
+  </div>
+  <section>
+    <h1>Nudge Dial</h1>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <p class="msg" id="msg" aria-hidden="true"></p>
+    <div class="row"><button id="copy">Copy message</button><a id="wa" target="_blank" rel="noopener">Open in WhatsApp</a><button class="alt" id="lang">Hinglish</button></div>
+    <form id="f" onsubmit="return false">
+      <label>Who owes you<input name="name" maxlength="40" placeholder="Rohan" autocomplete="off"></label>
+      <label>How much<input name="amount" maxlength="20" placeholder="₹18,000" autocomplete="off"></label>
+      <label>For what<input name="item" maxlength="40" placeholder="the logo design" autocomplete="off"></label>
+      <label>Days late<input name="days" type="number" min="0" max="999" inputmode="numeric"></label>
+    </form>
+    <p class="hint" id="hint"></p>
+  </section>
+</main>
+<script src="../../shared/kit.js"></script><script src="logic.js"></script>
+<script>
+const f = store.get('nudge', { days: 12, lang: 'en' }), form = $('#f'), dial = $('#dial');
+const at = l => -135 + l * 45, eg = { name: 'Rohan', amount: '₹18,000', item: 'the logo design' };
+let level = nudge.suggest(f.days), angle = at(level), shown = '', ac;
+for (const k of ['name', 'amount', 'item', 'days']) { form[k].value = f[k] ?? ''; form[k].oninput = () => { f[k] = form[k].value; if (k === 'days') set(nudge.suggest(+f.days)); else write(); }; }
+// knurled grip
+$('#grip').setAttribute('d', Array.from({ length: 181 }, (_, i) => { const a = i * 2 * Math.PI / 180, r = 146 + Math.cos(i * Math.PI / 2.5) * 3.4; return (i ? 'L' : 'M') + (240 + Math.cos(a) * r).toFixed(1) + ' ' + (240 + Math.sin(a) * r).toFixed(1); }).join('') + 'Z');
+$('#ticks').innerHTML = nudge.tones.map((t, i) => { const a = (at(i) - 90) * Math.PI / 180, p = r => (240 + Math.cos(a) * r) + ' ' + (240 + Math.sin(a) * r), [x, y] = p(200).split(' '), side = Math.cos(a); return `<path class="tick" d="M${p(164)}L${p(182)}"/><text class="lab" x="${x}" y="${+y + 5}" style="text-anchor:${side > .3 ? 'start' : side < -.3 ? 'end' : 'middle'}">${t}</text>`; }).join('');
+function click() { // a short mechanical tick, made on the spot
+  try { ac ??= new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(1500 - level * 130, t); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.0001, t + .035); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .04); } catch { /* sound is a bonus */ }
+  navigator.vibrate?.(8);
+}
+function write() {
+  const v = { name: f.name || eg.name, amount: f.amount || eg.amount, item: f.item || (f.lang === 'hi' ? 'logo design' : eg.item), days: f.days }, text = nudge.write(level, f.lang, v);
+  $('#msg').replaceChildren(...nudge.diff(shown, text).map(([w, fresh]) => { const s = document.createElement('span'); s.textContent = w + ' '; if (fresh && shown) s.className = 'new'; return s; }));
+  shown = text; $('#live').textContent = text; $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  $('#lang').textContent = f.lang === 'en' ? 'Hinglish' : 'English';
+  const s = nudge.suggest(+f.days || 0), days = +f.days || 0;
+  $('#hint').textContent = !days ? 'Not late yet, so the dial stays friendly.' : level === s ? `“${nudge.tones[s]}” is a fair place to be at ${days} ${days === 1 ? 'day' : 'days'}.` : level > s ? `That is firmer than ${days} ${days === 1 ? 'day' : 'days'} usually needs.` : 'You can afford to be firmer than this.';
+  store.set('nudge', f);
+}
+function set(l, user) {
+  l = Math.max(0, Math.min(+f.days > 0 ? 6 : 1, l)); const moved = l !== level; level = l;
+  document.body.style.setProperty('--c', nudge.colours[l]); $('#mark').style.fill = nudge.colours[l];
+  document.querySelectorAll('.tick').forEach((t, i) => t.classList.toggle('on', i <= l)); document.querySelectorAll('.lab').forEach((t, i) => t.classList.toggle('on', i === l));
+  dial.setAttribute('aria-valuenow', l + 1); dial.setAttribute('aria-valuetext', nudge.tones[l]);
+  if (moved && user) click(); write();
+}
+let held = null;
+const angleOf = e => { const b = dial.getBoundingClientRect(); return Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)) * 180 / Math.PI; };
+let raw = angle;
+dial.onpointerdown = e => { dial.setPointerCapture(e.pointerId); held = angleOf(e); raw = at(level); };
+dial.onpointermove = e => { if (held === null) return; const a = angleOf(e); let d = a - held; if (d > 180) d -= 360; if (d < -180) d += 360; held = a; raw = Math.max(-140, Math.min(140, raw + d)); set(Math.round((raw + 135) / 45), true); };
+dial.onpointerup = dial.onpointercancel = () => { held = null; };
+dial.onkeydown = e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) set(level + d, true); else if (e.key === 'Home') set(0, true); else if (e.key === 'End') set(6, true); else return; e.preventDefault(); };
+dial.addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) > 8 && performance.now() - (dial._w || 0) > 140) { dial._w = performance.now(); set(level + Math.sign(e.deltaY), true); } }, { passive: false });
+$('#lang').onclick = () => { f.lang = f.lang === 'en' ? 'hi' : 'en'; write(); };
+$('#copy').onclick = e => copyText(shown, e.target);
+(function turn() { const to = held === null ? at(level) : at(level) + (raw - at(level)) * .5; angle += (to - angle) * (calm ? 1 : .24); $('#knob').setAttribute('transform', `rotate(${angle.toFixed(2)} 240 240)`); requestAnimationFrame(turn); })();
+set(level);
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gut Coin: the flip that shows what you already want</title>
+<meta name="description" content="Flip a coin between two choices. Before you see it, say which one you hope it is. How fast you answer is the real result.">
+<meta property="og:title" content="Gut Coin"><meta property="og:description" content="The coin is a trick. Your hope is the answer."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/gut-coin/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/gut-coin/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d2b24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2317131f%22/><rect x=%225%22 y=%2210%22 width=%2222%22 height=%2213%22 rx=%222.5%22 fill=%22%23ffc93c%22/><circle cx=%2216%22 cy=%2216.5%22 r=%222.6%22 fill=%22%2317131f%22/></svg>">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+body{background:#0d2b24;color:#f3ead2;font-family:"Funnel Display",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+main{flex:1;display:grid;place-items:center;align-content:center;gap:clamp(20px,4vh,44px);padding:10px 20px 60px;text-align:center}
+h1{font-size:clamp(34px,5.6vw,72px);line-height:1;font-weight:600;letter-spacing:-.03em;text-wrap:balance;max-width:16ch;min-height:2em;display:grid;align-content:end;margin-bottom:12px}
+p{font-size:20px;max-width:38ch;text-wrap:balance;color:#cfd8c3}
+.coinbox{perspective:1100px;width:clamp(170px,30vh,270px);aspect-ratio:1;position:relative}
+.toss{position:absolute;inset:0;transform-style:preserve-3d}
+.coin{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(18deg) rotateY(-16deg)}
+.face,.edge{position:absolute;inset:0;border-radius:50%}
+.face{display:grid;place-items:center;backface-visibility:hidden;background:conic-gradient(from 210deg,#f7d774,#c98f1f,#fbe7a1,#d9a22e,#b67a14,#f7d774);color:#7a4c05;padding:17%;font-weight:700;line-height:1.02;font-size:26px;overflow-wrap:anywhere;hyphens:auto}
+.face::before{content:"";position:absolute;inset:7%;border-radius:50%;border:3px dotted #8a590a;opacity:.7}
+.a{transform:translateZ(9px)}.b{transform:rotateX(180deg) translateZ(9px)}
+.edge{background:#a06a10}
+.flying .toss{animation:up 1.5s cubic-bezier(.3,.1,.5,1)}
+.flying .coin{animation:spin 1.5s linear}
+@keyframes up{45%{transform:translateY(-34vh) scale(.82);animation-timing-function:cubic-bezier(.5,0,.8,.6)}}
+@keyframes spin{to{transform:rotateX(2178deg) rotateY(-16deg)}}
+.cup{position:absolute;inset:-7%;border-radius:50%;background:#e4573d;box-shadow:inset 0 0 0 12px #c2422b,inset 0 0 0 15px #f58a70;display:grid;place-items:center;font-size:110px;font-weight:700;color:#0d2b24;transform:translateY(-120vh);transition:transform .45s cubic-bezier(.2,.9,.3,1);z-index:2}
+.covered .cup{transform:none}
+.secret .face{color:transparent}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:min(720px,100%)}
+input{flex:1 1 230px;min-width:0;background:#14403510;border:2px solid #f3ead2;border-radius:18px;padding:16px 18px;font-size:21px;text-align:center;font-weight:600}
+input::placeholder{color:#a9bcae;font-weight:400}
+.go{border:0;border-radius:18px;background:#f0c04a;color:#241a02;font-weight:700;font-size:22px;padding:16px 30px;transition:transform .15s}
+.go:hover{transform:translateY(-3px)}.go:active{transform:scale(.96)}
+.go.big{flex:1 1 230px;overflow-wrap:anywhere}
+.ghost{background:none;border:0;color:#cfd8c3;font-size:18px;text-decoration:underline;text-underline-offset:5px;padding:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main id="m">
+  <h1 id="h" tabindex="-1">Two choices. One coin. A small trick.</h1>
+  <div class="coinbox" id="box" aria-hidden="true">
+    <div class="toss"><div class="coin" id="coin"><div class="edge"></div><div class="face a" id="fa">This</div><div class="face b" id="fb">That</div></div></div>
+    <div class="cup">?</div>
+  </div>
+  <p id="p" role="status">Type what you are stuck between.</p>
+  <form class="row" id="f"><label class="sr" for="a">First choice</label><input id="a" maxlength="28" placeholder="Take the job" required><label class="sr" for="b">Second choice</label><input id="b" maxlength="28" placeholder="Stay put" required><button class="go">Flip it</button></form>
+  <div class="row" id="hope" hidden><button class="go big" id="ha"></button><button class="go big" id="hb"></button><button class="ghost" id="none">I honestly don’t mind</button></div>
+  <div class="row" id="end" hidden><button class="go" id="peek">Show the coin anyway</button><button class="ghost" id="again">Ask something else</button></div>
+</main>
+<script src="../../shared/kit.js"></script><script src="logic.js"></script>
+<script>
+let side, t0, A, B;
+const say = (h, p) => { $('#h').textContent = h; $('#p').textContent = p; };
+const show = id => { for (const x of ['f', 'hope', 'end']) $('#' + x).hidden = x !== id; };
+$('#f').onsubmit = e => {
+  e.preventDefault(); A = $('#a').value.trim(); B = $('#b').value.trim(); if (!A || !B) return;
+  $('#fa').textContent = A; $('#fb').textContent = B; side = gut.flip(); show('');
+  say('It’s in the air.', ''); $('#box').className = 'coinbox flying secret';
+  setTimeout(() => $('#box').classList.add('covered'), calm ? 0 : 1080);
+  setTimeout(() => {
+    $('#box').classList.remove('flying'); $('#coin').style.transform = side ? 'rotateX(180deg)' : 'none';
+    say('Quick: which one are you hoping is under there?', 'Don’t think. Press.');
+    $('#ha').textContent = A; $('#hb').textContent = B; show('hope'); $('#ha').blur(); t0 = performance.now();
+  }, calm ? 0 : 1560);
+};
+const answer = (pick, other) => {
+  const r = gut.read(pick, other, performance.now() - t0); say(r.head, r.body); show('end');
+  $('#peek').textContent = r.torn ? 'Let the coin decide' : 'Show the coin anyway'; $('#peek').hidden = false; $('#h').focus();
+};
+$('#ha').onclick = () => answer(A, B); $('#hb').onclick = () => answer(B, A); $('#none').onclick = () => answer(null);
+$('#peek').onclick = () => { $('#box').classList.remove('covered', 'secret'); $('#peek').hidden = true; $('#p').textContent = `The coin says ${side ? B : A}. Notice how that feels.`; };
+$('#again').onclick = () => { $('#box').className = 'coinbox'; $('#coin').style.transform = ''; $('#a').value = $('#b').value = ''; $('#fa').textContent = 'This'; $('#fb').textContent = 'That'; say('Two choices. One coin. A small trick.', 'Type what you are stuck between.'); show('f'); $('#a').focus(); };
+</script>
+</body>
+</html>

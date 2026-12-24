@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overflow: your week is a jar</title>
+<meta name="description" content="Drop every commitment into a jar the size of your real week. Say yes too often and it spills. Then copy a kind way to say no.">
+<meta property="og:title" content="Overflow"><meta property="og:description" content="Every yes is a ball. The jar is your week."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/overflow/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/overflow/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#cfe6ff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2317131f%22/><rect x=%225%22 y=%2210%22 width=%2222%22 height=%2213%22 rx=%222.5%22 fill=%22%23ffc93c%22/><circle cx=%2216%22 cy=%2216.5%22 r=%222.6%22 fill=%22%2317131f%22/></svg>">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+body{background:#cfe6ff;color:#0c2340;font-family:Manrope,system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:clamp(20px,4vw,70px);max-width:1300px;margin:auto;padding:0 clamp(18px,4vw,44px) 48px;align-items:center}
+canvas{display:block;width:100%;height:min(82vh,780px);cursor:pointer}
+h1{font-size:clamp(46px,5.6vw,80px);line-height:.92;font-weight:800;letter-spacing:-.05em}
+.big{font-size:clamp(28px,2.6vw,38px);font-weight:800;letter-spacing:-.03em;margin-top:22px;line-height:1.1}.big.over{color:#b3121f}
+.small{font-size:18px;margin:6px 0 26px;min-height:54px;max-width:34ch}
+label{display:block;font-weight:700;font-size:16px}
+.ask{display:flex;gap:10px;margin-top:8px}
+input[type=text],input[type=number]{background:#fff;border:0;border-radius:14px;padding:14px 16px;font-size:18px;font-weight:600;min-width:0}
+#name{flex:1}#hrs{width:88px}
+.yes{width:100%;margin-top:10px;border:0;border-radius:14px;background:#0c2340;color:#fff;font-weight:800;font-size:19px;padding:15px;transition:transform .15s}.yes:active{transform:scale(.97)}
+.sleep{margin-top:26px}input[type=range]{width:100%;accent-color:#0c2340;height:34px}
+.sel{margin-top:22px;background:#fff;border-radius:18px;padding:18px 20px}
+.sel p{margin:6px 0 14px;font-size:16px;overflow-wrap:anywhere}.sel button{border:0;border-radius:11px;padding:11px 16px;font-weight:700;background:#0c2340;color:#fff;margin-right:8px;font-size:16px}.sel .alt{background:#dbe9fb;color:#0c2340}
+.list{font-size:16px;margin-top:20px}.list summary{font-weight:700;cursor:pointer;padding:6px 0}.list button{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:7px 0;text-align:left}
+[hidden]{display:none!important}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:8px}canvas{height:58vh}.txt h1{font-size:50px}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <canvas id="cv" role="img" aria-label="A glass jar holding one ball per commitment"></canvas>
+  <section class="txt">
+    <h1>Overflow</h1>
+    <div aria-live="polite"><p class="big" id="big"></p><p class="small" id="small"></p></div>
+    <form id="f"><label for="name">Someone asks you to…</label>
+      <div class="ask"><input id="name" type="text" maxlength="26" placeholder="join a podcast" autocomplete="off"><label class="sr" for="hrs">Hours a week</label><input id="hrs" type="number" min="0.5" max="168" step="0.5" value="4" inputmode="decimal" title="Hours a week"></div>
+      <button class="yes">Say yes</button></form>
+    <label class="sleep">Sleep: <span id="sv"></span> a night<input id="sleep" type="range" min="4" max="10" step="0.5"></label>
+    <div class="sel" id="sel" hidden><strong id="sn"></strong><p id="st"></p><button id="copy">Copy this no</button><button class="alt" id="drop">Take it out</button></div>
+    <details class="list"><summary>Everything in the jar</summary><ul id="ul" style="list-style:none;padding:0"></ul></details>
+  </section>
+</main>
+<script src="../../shared/kit.js"></script><script src="logic.js"></script>
+<script>
+const cols = ['#ff5a4f', '#ffb224', '#17a673', '#2f6bff', '#ff7fb0', '#8453e0', '#ff8a3c', '#0fa3b8'];
+const ideas = [['join a podcast', 4], ['help a friend’s startup', 6], ['one more client', 12], ['learn Spanish', 5], ['run the committee', 7]];
+let S = store.get('overflow', { sleep: 7.5, items: [{ name: 'Work', hours: 45 }, { name: 'Eating, washing', hours: 14 }, { name: 'Commute', hours: 7 }, { name: 'Family', hours: 14 }, { name: 'Phone', hours: 14 }] });
+S.items.forEach((it, i) => { it.id = i; it.col ??= cols[i % cols.length]; });
+let id = S.items.length, picked = null, W = 0, H = 0, jar, balls = [], k = 1;
+const cx = fitCanvas($('#cv'), (w, h) => {
+  W = w; H = h; const old = jar, jw = Math.min(w * .74, h * .62, 460), jh = Math.min(h * .68, jw * 1.32);
+  jar = { x: (w - jw) / 2, y: h - jh - 26, w: jw, h: jh }; rescale();
+  if (old) for (const b of balls) { b.x = jar.x + (b.x - old.x) / old.w * jw; b.y = jar.y + (b.y - old.y) / old.h * jh; b.px = b.x; b.py = b.y; }
+});
+// ball AREA is hours. .74 is how tightly loose balls really pack, so a full jar looks full.
+function rescale() { if (!jar) return; k = Math.sqrt(jar.w * jar.h * .74 / (Math.PI * week.free(S.sleep))); for (const b of balls) b.want = k * Math.sqrt(b.it.hours); }
+function add(it, n = 0) { const r = k * Math.sqrt(it.hours), x = jar.x + jar.w * (.3 + Math.random() * .4); balls.push({ it, x, y: -r - n * 150, px: x, py: -r - n * 150 - 4, r, want: r, out: false }); }
+function remove(it) { S.items = S.items.filter(x => x !== it); balls = balls.filter(b => b.it !== it); if (picked === it) picked = null; ui(); }
+function sort() { // decide who stays; anything that fits again is dropped back in
+  const f = week.fits(S.items, week.free(S.sleep));
+  for (const b of balls) { b.fits = f[S.items.indexOf(b.it)]; if (b.fits && b.out && jar) { b.out = false; b.x = b.px = jar.x + jar.w / 2; b.y = b.py = -b.r; } }
+}
+function step() {
+  for (const b of balls) {
+    const vx = (b.x - b.px) * .992, vy = (b.y - b.py) * .992; b.px = b.x; b.py = b.y; b.x += vx; b.y += vy + .55; b.r += (b.want - b.r) * .08;
+  }
+  for (let n = 0; n < 10; n++) {
+    for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+      const a = balls[i], b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d;
+      if (o > 0 && a.out === b.out) { // spilled balls pass in front of the glass
+        const m = b.r * b.r / (a.r * a.r + b.r * b.r), ux = dx / d * o * .9, uy = dy / d * o * .9; a.x -= ux * m; a.y -= uy * m; b.x += ux * (1 - m); b.y += uy * (1 - m); }
+    }
+    for (const b of balls) {
+      const L = jar.x, R = jar.x + jar.w, F = jar.y + jar.h;
+      if (b.fits || (!b.out && b.y > jar.y)) { b.x = Math.max(L + b.r, Math.min(R - b.r, b.x)); if (b.y + b.r > F) { b.y = F - b.r; b.px += (b.x - b.px) * .2; } }
+      else if (!b.out && b.y <= jar.y && b.y + b.r > jar.y) for (const px of [L, R]) { const dx = b.x - px, dy = b.y - jar.y, d = Math.hypot(dx, dy) || .01; if (d < b.r) { b.x += dx / d * (b.r - d); b.y += dy / d * (b.r - d); } }
+      if (!b.fits && !b.out && b.y < jar.y + b.r && b.y > -b.r) b.x += b.x < (L + R) / 2 ? -.16 : .16; // no room: rolls towards the rim
+      if (!b.fits && !b.out && (b.x < L - 2 || b.x > R + 2)) b.out = true;
+      if (b.out) { // spilled: rests on the table, outside the glass
+        const left = b.x < jar.x + jar.w / 2; if (b.y > jar.y) b.x = left ? Math.min(b.x, L - b.r - 8) : Math.max(b.x, R + b.r + 8);
+        b.x = Math.max(b.r + 2, Math.min(W - b.r - 2, b.x)); // stays on the table, in view
+        if (b.y + b.r > H - 20) { b.y = H - 20 - b.r; b.px += (b.x - b.px) * .1; }
+      }
+    }
+  }
+}
+const ink = c => { const n = parseInt(c.slice(1), 16), l = (n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114; return l > 140 ? '#0c2340' : '#fff'; };
+function text(b) {
+  const words = b.it.name.split(' '), s = Math.max(9, Math.min(30, b.r * .3)); if (b.r < 20) return;
+  let fs = s; cx.font = `800 ${fs}px Manrope`; const rows = []; let row = '';
+  for (const w of words) { const t = row ? row + ' ' + w : w; if (cx.measureText(t).width > b.r * 1.55 && row) { rows.push(row); row = w; } else row = t; } rows.push(row);
+  const wide = Math.max(...rows.map(r => cx.measureText(r).width)); if (wide > b.r * 1.65) { fs *= b.r * 1.65 / wide; }
+  if (fs < 8) return;
+  cx.fillStyle = ink(b.it.col); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  const all = rows.length + .85, y0 = b.y - (all - 1) * fs * .55; cx.font = `800 ${fs}px Manrope`; rows.forEach((r, i) => cx.fillText(r, b.x, y0 + i * fs * 1.1));
+  cx.font = `600 ${fs * .8}px Manrope`; cx.fillText(b.it.hours + 'h', b.x, y0 + rows.length * fs * 1.12);
+}
+let last = 0, owed = 0;
+function draw(ms = 0) {
+  owed = Math.min(12, owed + (ms - last) * .06); last = ms; if (calm) owed = 60; while (owed >= 1) { step(); owed--; }
+  const { x, y, w, h } = jar, over = week.used(S.items) > week.free(S.sleep); cx.clearRect(0, 0, W, H);
+  cx.fillStyle = '#a9ccf2'; cx.fillRect(0, H - 22, W, 22);
+  cx.beginPath(); cx.roundRect(x - 9, y, w + 18, h + 10, [0, 0, 44, 44]); cx.fillStyle = '#ffffff7a'; cx.fill();
+  const ball = b => {
+    cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 7); cx.fillStyle = b.it.col; cx.fill();
+    cx.save(); cx.clip(); cx.fillStyle = '#0000001c'; cx.beginPath(); cx.arc(b.x - b.r * .16, b.y - b.r * .2, b.r * 1.02, 0, 7); cx.rect(b.x + b.r * 2, b.y - b.r * 2, -b.r * 4, b.r * 4); cx.fill('evenodd');
+    cx.fillStyle = '#ffffff70'; cx.beginPath(); cx.ellipse(b.x - b.r * .45, b.y - b.r * .55, b.r * .24, b.r * .12, -.7, 0, 7); cx.fill(); cx.restore();
+    if (b.it === picked) { cx.lineWidth = 5; cx.strokeStyle = '#0c2340'; cx.beginPath(); cx.arc(b.x, b.y, b.r - 2, 0, 7); cx.stroke(); }
+    text(b);
+  };
+  balls.filter(b => !b.out).forEach(ball);
+  cx.lineWidth = 7; cx.strokeStyle = over ? '#b3121f' : '#fff'; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(x - 20, y); cx.quadraticCurveTo(x - 6, y, x - 6, y + 16); cx.lineTo(x - 6, y + h - 34); cx.quadraticCurveTo(x - 6, y + h + 6, x + 34, y + h + 6); cx.lineTo(x + w - 34, y + h + 6); cx.quadraticCurveTo(x + w + 6, y + h + 6, x + w + 6, y + h - 34); cx.lineTo(x + w + 6, y + 16); cx.quadraticCurveTo(x + w + 6, y, x + w + 20, y); cx.stroke();
+  cx.lineWidth = 9; cx.strokeStyle = '#ffffff9c'; cx.beginPath(); cx.moveTo(x + 16, y + 44); cx.lineTo(x + 16, y + h * .5); cx.stroke(); balls.filter(b => b.out).forEach(ball);
+  requestAnimationFrame(draw);
+}
+function ui() {
+  sort();  store.set('overflow', S); const v = week.verdict(week.free(S.sleep), week.used(S.items));
+  $('#big').textContent = v.big; $('#big').classList.toggle('over', !!v.over); $('#small').textContent = v.small; $('#sv').textContent = S.sleep + ' hours';
+  $('#sel').hidden = !picked; if (picked) { $('#sn').textContent = `Say no to “${picked.name}”`; $('#st').textContent = week.no(picked.name); }
+  $('#ul').replaceChildren(...S.items.map(it => { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = `${it.name}, ${it.hours}h`; b.onclick = () => { picked = it; ui(); }; li.append(b); return li; }));
+}
+$('#f').onsubmit = e => {
+  e.preventDefault(); const el = $('#name'), raw = el.value.trim() || el.placeholder, hours = Math.min(168, Math.max(.5, +$('#hrs').value || 1));
+  const it = { name: raw[0].toUpperCase() + raw.slice(1), hours, id: id++, col: cols[id % cols.length] }; S.items.push(it); add(it);
+  const n = ideas[id % ideas.length]; el.value = ''; el.placeholder = n[0]; $('#hrs').value = n[1]; ui();
+};
+$('#sleep').value = S.sleep; $('#sleep').oninput = e => { S.sleep = +e.target.value; rescale(); ui(); };
+$('#cv').onclick = e => { const b = [...balls].reverse().find(b => Math.hypot(b.x - e.offsetX, b.y - e.offsetY) < b.r); picked = b ? b.it : null; ui(); };
+$('#copy').onclick = e => copyText($('#st').textContent, e.target); $('#drop').onclick = () => remove(picked);
+S.items.forEach((it, i) => add(it, i)); sort(); for (let i = 0; i < 900; i++) step(); ui(); requestAnimationFrame(draw);
+</script>
+</body>
+</html>

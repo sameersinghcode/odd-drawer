@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Town: paste a spreadsheet, get a city</title>
+<meta name="description" content="Paste rows from Excel or Sheets and they become a small 3D city. Height is the number. Spin it, switch to night, save the picture.">
+<meta property="og:title" content="Table Town"><meta property="og:description" content="Your spreadsheet, but you can walk around it."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/table-town/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/table-town/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f7b7a3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2317131f%22/><rect x=%225%22 y=%2210%22 width=%2222%22 height=%2213%22 rx=%222.5%22 fill=%22%23ffc93c%22/><circle cx=%2216%22 cy=%2216.5%22 r=%222.6%22 fill=%22%2317131f%22/></svg>">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+body{--a:#f9c6b0;--ink:#2b1a3a;background:var(--a);color:var(--ink);font-family:Manrope,system-ui,sans-serif;height:100dvh;overflow:hidden;transition:background .8s,color .8s}
+body.night{--a:#141237;--ink:#f5eefc}
+.bar{position:relative;z-index:2}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#cv:active{cursor:grabbing}
+.side{position:absolute;z-index:2;left:clamp(18px,4vw,44px);top:76px;width:310px}
+h1{font-size:clamp(46px,5vw,68px);line-height:.9;font-weight:800;letter-spacing:-.05em}
+.side p{margin:12px 0 18px;font-size:18px}
+textarea{width:100%;height:170px;border:0;border-radius:16px;background:#ffffffc9;color:#2b1a3a;padding:14px 16px;font:500 14px/1.6 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;resize:vertical;tab-size:11}
+.ctl{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ctl button,.ctl select{border:0;border-radius:12px;background:var(--ink);color:var(--a);font-weight:700;padding:12px 16px;font-size:16px;max-width:100%}
+.tip{position:fixed;z-index:3;pointer-events:none;background:#2b1a3a;color:#fff;border-radius:12px;padding:9px 14px;font-size:16px;font-weight:600;transform:translate(-50%,-130%);max-width:280px}
+.tip b{display:block;font-size:22px;letter-spacing:-.02em}
+.note{font-size:15px!important;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:760px){body{overflow:auto;height:auto;min-height:100dvh}#cv{position:relative;display:block;height:58vh}.side{position:relative;left:auto;top:auto;width:auto;padding:0 18px 40px}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<canvas id="cv" role="img" aria-label="A city built from your table. Drag to turn it."></canvas>
+<section class="side">
+  <h1>Table Town</h1><p>Paste rows from any spreadsheet. Each row becomes a building.</p>
+  <label class="sr" for="t">Table rows</label><textarea id="t" spellcheck="false"></textarea>
+  <div class="ctl"><label class="sr" for="col">Height shows</label><select id="col"></select><button id="night">Night</button><button id="save">Save picture</button></div>
+  <p class="note" id="note" role="status"></p>
+</section>
+<div class="tip" id="tip" hidden></div>
+<script src="../../shared/kit.js"></script><script src="logic.js"></script>
+<script>
+$('#t').value = `City\tOrders\tReturns
+Mumbai\t1840\t62
+Delhi\t1615\t71
+Bengaluru\t1490\t38
+Hyderabad\t980\t29
+Pune\t875\t22
+Chennai\t790\t31
+Kolkata\t655\t40
+Jaipur\t510\t18
+Ahmedabad\t480\t15
+Lucknow\t395\t21
+Chandigarh\t360\t9
+Indore\t310\t12
+Karnal\t285\t4
+Kochi\t240\t7
+Surat\t225\t11
+Nagpur\t190\t8
+Bhopal\t150\t6
+Patna\t140\t9
+Goa\t95\t2
+Shimla\t60\t1`;
+const pal = [['#ff8562', '#e0603f', '#ffb199'], ['#ffc75a', '#e3a233', '#ffe09c'], ['#5fb8a5', '#3f9684', '#97dccd'], ['#7a86e8', '#5661c4', '#a9b2f7'], ['#f27fa5', '#cf5b83', '#fbb0c9'], ['#fff3e2', '#e2cfb6', '#ffffff']];
+const nightPal = [['#4b3a7c', '#38295f', '#66529c'], ['#3d3f86', '#2c2e68', '#5658a6'], ['#56397a', '#402861', '#74529b']];
+let table, B = [], W = 0, H = 0, spin = -.6, vs = 0, drag = null, grow = 0, night = false, hover = null, max = 1, ring = 1, hit = [], idle = 0;
+const cv = $('#cv'), hash = n => { const x = Math.sin(n * 91.7) * 43758.5; return x - Math.floor(x); };
+let cx = fitCanvas(cv, (w, h) => { W = w; H = h; });
+function build(keep) {
+  table = town.parse($('#t').value); const sel = $('#col'), was = sel.value;
+  sel.replaceChildren(...table.nums.map(c => new Option('Height: ' + table.heads[c], c))); if (keep && [...sel.options].some(o => o.value === was)) sel.value = was; sel.hidden = !table.nums.length;
+  if (!table.nums.length) { B = []; $('#note').textContent = 'I need at least one column of numbers.'; return; }
+  let L = town.lots(table, +sel.value); const cutOff = L.length - town.MAX; L = L.slice(0, town.MAX);
+  max = Math.max(1e-9, ...L.map(b => Math.abs(b.v))); const S = town.spiral(L.length), X = S.map(p => p[0]), Y = S.map(p => p[1]), mid = a => (Math.min(...a) + Math.max(...a)) / 2, ox = mid(X), oy = mid(Y);
+  ring = Math.max(1, ...X.map(x => x - ox), ...Y.map(y => y - oy)) + .5;
+  B = L.map((b, i) => ({ ...b, gx: S[i][0] - ox, gy: S[i][1] - oy, i, w: .66 + hash(i) * .16 })); grow = calm ? 1 : 0;
+  const neg = L.filter(b => b.v < 0).length;
+  $('#note').textContent = cutOff > 0 ? `Showing the ${town.MAX} largest of ${L.length + cutOff} rows.` : neg ? `${neg} below zero: those are the red pits.` : '';
+}
+function scene(c, w, h) {
+  const phone = innerWidth <= 760, cxm = phone ? w / 2 : w / 2 + Math.min(150, w * .11), U = Math.min(w * (phone ? .84 : .62), h * 1.12) / (ring * 2 * 1.42), top = h * (phone ? .5 : .46), cy = h * (phone ? .7 : .66);
+  const ca = Math.cos(spin), sa = Math.sin(spin), P = (x, y, z) => [cxm + (x * ca - y * sa) * U, cy + (x * sa + y * ca) * U * .52 - z], depth = b => b.gx * sa + b.gy * ca;
+  const poly = (p, f) => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.fillStyle = f; c.fill(); };
+  const g = ring + .35, slab = [[-g, -g], [g, -g], [g, g], [-g, g]], lift = U * .2;
+  for (let i = 0; i < 4; i++) { const a = slab[i], b = slab[(i + 1) % 4], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; if (mx * sa + my * ca > 0) poly([P(...a, 0), P(...b, 0), P(...b, -lift), P(...a, -lift)], night ? '#0b0a24' : '#b9705c'); }
+  poly(slab.map(q => P(...q, 0)), night ? '#25225a' : '#f2a58c');
+  for (let i = -ring; i <= ring + .01; i++) { const s = .035; poly([P(i - s, -g, 0), P(i + s, -g, 0), P(i + s, g, 0), P(i - s, g, 0)], night ? '#3a367c' : '#ffd0bd'); poly([P(-g, i - s, 0), P(g, i - s, 0), P(g, i + s, 0), P(-g, i + s, 0)], night ? '#3a367c' : '#ffd0bd'); }
+  const boxes = []; const tall = [];
+  for (const b of [...B].sort((p, q) => depth(p) - depth(q))) {
+    const e = Math.max(0, Math.min(1, grow * 2.2 - b.i / B.length)), ez = 1 - Math.pow(1 - e, 4), k = b.w / 2, cs = [[-k, -k], [k, -k], [k, k], [-k, k]].map(q => [b.gx + q[0], b.gy + q[1]]);
+    const p = night ? nightPal[b.i % 3] : pal[Math.floor(hash(b.i + 3) * pal.length)], on = hover === b;
+    if (b.v < 0) { poly(cs.map(q => P(...q, 0)), '#7c1428'); const m = .72; poly(cs.map(q => P(b.gx + (q[0] - b.gx) * m, b.gy + (q[1] - b.gy) * m, -U * .1)), on ? '#ff4d5e' : '#c02239'); boxes.push({ b, pts: cs.map(q => P(...q, 0)) }); continue; }
+    const z = b.v / max * top * ez;
+    if (!night) { const s = .22; poly([P(cs[0][0] + s, cs[0][1] + s, 0), P(cs[1][0] + s, cs[1][1] + s, 0), P(cs[2][0] + s, cs[2][1] + s, 0), P(cs[3][0] + s, cs[3][1] + s, 0)], '#8e3f3a2e'); }
+    const out = [];
+    for (let i = 0; i < 4; i++) {
+      const a = cs[i], d = cs[(i + 1) % 4], nx = (a[0] + d[0]) / 2 - b.gx, ny = (a[1] + d[1]) / 2 - b.gy; if (nx * sa + ny * ca <= 0) continue;
+      const light = nx * ca - ny * sa < 0, A = P(...a, 0), D = P(...d, 0); poly([A, D, [D[0], D[1] - z], [A[0], A[1] - z]], on ? (light ? '#fff' : '#e9dff5') : light ? p[0] : p[1]);
+      const wide = Math.abs(D[0] - A[0]), rows = Math.min(40, Math.floor(z / Math.max(7, U * .2))), n = 3;
+      if (wide > 9) for (let r = 0; r < rows; r++) for (let q = 0; q < n; q++) {
+        const lit = hash(b.i * 31 + r * 7 + q + i * 3) > .42; if (night && !lit) continue;
+        const u0 = (q + .25) / n, u1 = (q + .75) / n, zz = (r + .35) * z / rows, zh = z / rows * .42, at = (u, v) => [A[0] + (D[0] - A[0]) * u, A[1] + (D[1] - A[1]) * u - v];
+        poly([at(u0, zz), at(u1, zz), at(u1, zz + zh), at(u0, zz + zh)], night ? '#ffd76b' : light ? '#ffffff8c' : '#ffffff52');
+      }
+      out.push(A, D);
+    }
+    const roof = cs.map(q => P(...q, z)); poly(roof, on ? '#fff' : p[2]);
+    boxes.push({ b, pts: roof, base: cs.map(q => P(...q, 0)) }); if (b.i < (phone ? 3 : 6) && grow > .8) tall.push([b, P(b.gx, b.gy, z)]);
+  }
+  c.textAlign = 'center'; const used = [];
+  for (const [b, [x, y]] of tall) { // name the tallest, skip any label that would touch another
+    c.font = '800 16px Manrope'; const tw = c.measureText(b.name).width / 2 + 8, box = [x - tw, y - 40, x + tw, y - 12]; if (used.some(u => box[0] < u[2] && box[2] > u[0] && box[1] < u[3] && box[3] > u[1])) continue; used.push(box);
+    c.strokeStyle = night ? '#141237' : '#f9c6b0'; c.lineWidth = 5; c.lineJoin = 'round'; c.strokeText(b.name, x, y - 20); c.fillStyle = night ? '#fff' : '#2b1a3a'; c.fillText(b.name, x, y - 20);
+  }
+  return boxes;
+}
+const inside = (p, x, y) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) r = !r; return r; };
+function pick(x, y) { for (const h of [...hit].reverse()) { if (inside(h.pts, x, y)) return h.b; if (h.base) { const xs = h.pts.map(p => p[0]), t = Math.min(...h.pts.map(p => p[1])), f = Math.max(...h.base.map(p => p[1])); if (x > Math.min(...xs) && x < Math.max(...xs) && y > (t + Math.max(...h.pts.map(p => p[1]))) / 2 && y < f && y > t) return h.b; } } return null; }
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); drag = e.clientX; vs = 0; };
+cv.onpointermove = e => {
+  idle = performance.now(); if (drag !== null) { vs = (e.clientX - drag) * -.006; spin += vs; drag = e.clientX; }
+  const r = cv.getBoundingClientRect(); hover = pick(e.clientX - r.left, e.clientY - r.top); const tip = $('#tip'); tip.hidden = !hover;
+  if (hover) { tip.replaceChildren(hover.name, Object.assign(document.createElement('b'), { textContent: hover.text })); tip.style.left = Math.max(90, Math.min(innerWidth - 90, e.clientX)) + 'px'; tip.style.top = Math.max(90, e.clientY) + 'px'; }
+};
+cv.onpointerup = cv.onpointercancel = () => { drag = null; }; cv.onpointerleave = () => { hover = null; $('#tip').hidden = true; };
+$('#t').onkeydown = e => { if (e.key === 'Tab' && !e.shiftKey && e.altKey) { e.preventDefault(); document.execCommand('insertText', false, '\t'); } };
+let timer; $('#t').oninput = () => { clearTimeout(timer); timer = setTimeout(build, 350); }; $('#col').onchange = () => build(true);
+$('#night').onclick = e => { night = !night; document.body.classList.toggle('night', night); e.target.textContent = night ? 'Day' : 'Night'; $('meta[name=theme-color]').content = night ? '#141237' : '#f9c6b0'; };
+$('#save').onclick = () => {
+  const o = document.createElement('canvas'); o.width = 2000; o.height = 1500; const c = o.getContext('2d'); c.scale(2, 2); c.fillStyle = night ? '#141237' : '#f9c6b0'; c.fillRect(0, 0, 1000, 750); const h = hover; hover = null; scene(c, 1000, 750); hover = h;
+  o.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'table-town.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
+};
+let then = 0;
+(function loop(ms) { const dt = Math.min(6, (ms - then) * .06); then = ms; grow = Math.min(1, grow + .011 * dt); if (drag === null) { vs *= .94; spin += vs; if (!calm && ms - idle > 2500) spin += .0022 * dt; } cx.clearRect(0, 0, W, H); hit = scene(cx, W, H); requestAnimationFrame(loop); })(0);
+build();
+</script>
+</body>
+</html>

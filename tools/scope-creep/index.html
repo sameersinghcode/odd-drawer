@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scope Creep: feed it one more quick thing</title>
+<meta name="description" content="A monster that grows every time a client asks for one more quick thing. See what free extras cost you, then send the polite message that shrinks it.">
+<meta property="og:title" content="Scope Creep"><meta property="og:description" content="Every free 'quick thing' makes it bigger."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/scope-creep/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/scope-creep/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffc93c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2317131f%22/><rect x=%225%22 y=%2210%22 width=%2222%22 height=%2213%22 rx=%222.5%22 fill=%22%23ffc93c%22/><circle cx=%2216%22 cy=%2216.5%22 r=%222.6%22 fill=%22%2317131f%22/></svg>">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+:root{--sun:#ffc93c;--ink:#24123f;--fur:#6a35d8;--room:#fff1c4;--pink:#ff6f91}
+body{background:var(--sun);color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;font-size:18px;font-weight:500}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:clamp(24px,4vw,64px);padding:0 clamp(18px,4vw,44px) 56px;max-width:1360px;margin:auto;align-items:start}
+.stage{position:sticky;top:16px}
+canvas{display:block;width:100%;height:min(66vh,620px)}
+h1{font-size:clamp(46px,6.2vw,86px);line-height:.88;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.sub{margin:14px 0 26px;font-size:20px;max-width:34ch;line-height:1.35}
+.job{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px}
+label{display:block;font-size:15px;font-weight:600}
+input,select{width:100%;border:0;border-bottom:3px solid var(--ink);background:transparent;padding:4px 0;font-size:24px;font-weight:700;border-radius:0;height:46px}
+select{width:auto;padding-right:4px}
+input::placeholder{color:#24123f94;font-weight:500}
+form{margin-top:28px;background:var(--ink);color:#fff;border-radius:26px;padding:20px 22px 22px}
+form input{border-color:#fff;font-size:21px}form input::placeholder{color:#cfc2e6}
+.feed{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.feed button{flex:1 1 70px;border:0;border-radius:16px;background:var(--sun);color:var(--ink);font-weight:700;padding:10px 6px;font-size:18px;transition:transform .15s}
+.feed button:hover{transform:translateY(-3px)}.feed button:active{transform:scale(.94)}
+.num{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;font-weight:800;font-size:clamp(24px,3vw,38px);line-height:1.1;text-align:center;font-variant-numeric:tabular-nums}
+.num s{opacity:.55;text-decoration-thickness:3px;font-weight:600}
+.lost{text-align:center;font-size:19px;min-height:28px}
+ul{list-style:none;padding:0;margin-top:22px}
+li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:2px solid #24123f2e;line-height:1.2}
+li.paid .n{text-decoration:line-through;opacity:.6}
+li button{border:2px solid var(--ink);background:none;border-radius:12px;padding:4px 12px;font-weight:700;font-size:16px}
+li.paid button{background:var(--ink);color:#fff}
+.out{margin-top:26px;background:#fff;border-radius:26px;padding:20px 22px}
+.out pre{font:inherit;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 16px}
+.out button{border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;padding:12px 22px;font-size:18px}
+.reset{background:none;border:0;text-decoration:underline;text-underline-offset:4px;margin-top:22px;font-size:16px;padding:6px 0}
+[hidden]{display:none!important}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.stage{position:static;order:-1}canvas{height:46vh}h1{font-size:54px}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section class="stage" aria-label="The creature">
+    <canvas id="cv" role="img" aria-label="A furry monster in a box. It grows with every free extra."></canvas>
+    <p class="num" aria-live="polite"><s id="was"></s><span id="now"></span></p>
+    <p class="lost" id="lost" aria-live="polite"></p>
+  </section>
+  <section>
+    <h1>Scope Creep</h1>
+    <p class="sub">It lives in your project. It eats “one more quick thing.”</p>
+    <div class="job">
+      <label>Currency<br><select id="cur"><option>₹</option><option>$</option><option>€</option><option>£</option></select></label>
+      <label>Agreed price<input id="price" type="number" min="0" inputmode="decimal"></label>
+      <label>Agreed hours<input id="hours" type="number" min="1" inputmode="decimal"></label>
+    </div>
+    <form id="f">
+      <label>What did they ask for?<input id="what" maxlength="80" placeholder="Can you just change the logo?" autocomplete="off"></label>
+      <div class="feed" role="group" aria-label="How long will it take?">
+        <button value="0.25">15 min</button><button value="0.5">30 min</button><button value="1">1 hour</button><button value="3">3 hours</button>
+      </div>
+    </form>
+    <ul id="list" aria-label="Extras so far"></ul>
+    <div class="out" id="out" hidden>
+      <strong>The message that shrinks it</strong>
+      <pre id="msg"></pre><button id="copy">Copy message</button>
+    </div>
+    <button class="reset" id="reset" hidden>Start a new project</button>
+  </section>
+</main>
+<script src="../../shared/kit.js"></script><script src="logic.js"></script>
+<script>
+const fresh = () => ({ cur: '₹', price: 40000, hours: 40, extras: [] });
+let job = store.get('scope', fresh());
+const money = n => job.cur + Math.round(n).toLocaleString(job.cur === '₹' ? 'en-IN' : 'en-US');
+const asks = ['Can you just change the logo?', 'One tiny extra page', 'Make it pop', 'A version for the CEO’s wife', 'Same thing, but in blue', 'Quick call to discuss the call'];
+for (const k of ['cur', 'price', 'hours']) {
+  $('#' + k).value = job[k];
+  $('#' + k).oninput = e => { job[k] = k === 'cur' ? e.target.value : Math.max(0, +e.target.value || 0); draw(); };
+}
+$('#f').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#what').value.trim() || $('#what').placeholder;
+  job.extras.push({ name, hours: +(e.submitter?.value || .5), paid: false });
+  $('#what').value = ''; $('#what').placeholder = asks[job.extras.length % asks.length];
+  chew = 1; draw();
+};
+$('#copy').onclick = e => copyText($('#msg').textContent, e.target);
+$('#reset').onclick = () => { if (confirm('Clear this project and its extras?')) { job = { ...fresh(), cur: job.cur }; $('#price').value = job.price; $('#hours').value = job.hours; draw(); } };
+let target = 0, chew = 0;
+function draw() {
+  store.set('scope', job);
+  const s = scope.sum(job); target = s.size;
+  $('#was').textContent = s.free ? money(s.rate) : ''; $('#now').textContent = money(s.now) + ' an hour';
+  $('#lost').textContent = s.free ? `${scope.hrs(s.free)} of free work, worth ${money(s.lost)}. ${scope.mood(s.size)}.` : scope.mood(0) + '. Keep it that way.';
+  $('#list').replaceChildren(...job.extras.map(e => {
+    const li = document.createElement('li'); li.className = e.paid ? 'paid' : '';
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = e.name;
+    const h = document.createElement('span'); h.textContent = scope.hrs(e.hours);
+    const b = document.createElement('button'); b.textContent = e.paid ? 'Paid' : 'Got paid'; b.setAttribute('aria-pressed', e.paid);
+    b.onclick = () => { e.paid = !e.paid; draw(); };
+    li.append(n, h, b); return li;
+  }));
+  const m = scope.message(job, money); $('#out').hidden = !m; $('#msg').textContent = m; $('#reset').hidden = !job.extras.length;
+}
+// ---- the creature ----
+let W = 0, H = 0, r = 0, v = 0, last = 0, owed = 0, look = { x: 0, y: 0 }, eyesOpen = [];
+const cx = fitCanvas($('#cv'), (w, h) => { W = w; H = h; });
+addEventListener('pointermove', e => { const b = $('#cv').getBoundingClientRect(); look = { x: (e.clientX - b.left - W / 2) / innerWidth * 2, y: (e.clientY - b.top - H / 2) / innerHeight * 2 }; });
+const hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+function frame(ms) {
+  const t = calm ? 0 : ms / 1000, count = job.extras.filter(e => !e.paid).length;
+  // spring towards the size the extras justify; radius ~ sqrt so AREA tracks hours
+  const want = .2 + .8 * Math.min(1.25, Math.sqrt(target));
+  owed = Math.min(10, owed + (ms - last) * .06); last = ms;
+  if (calm) { r = want; chew = 0; } else while (owed >= 1) { v = (v + (want - r) * .06) * .82; r += v; chew = Math.max(0, chew - .016); owed--; }
+  cx.clearRect(0, 0, W, H);
+  const bw = Math.min(W - 40, 640), bh = H - 40, L = (W - bw) / 2, T = 16, strain = Math.max(0, r - .86) * 90;
+  const shake = strain && !calm ? Math.sin(t * 34) * Math.min(3, strain * .14) : 0;
+  // the room is the agreed project: its walls bulge when the extras outgrow it
+  cx.beginPath(); cx.moveTo(L, T);
+  cx.quadraticCurveTo(W / 2, T - strain * .3, L + bw, T); cx.quadraticCurveTo(L + bw + strain, T + bh / 2, L + bw, T + bh);
+  cx.lineTo(L, T + bh); cx.quadraticCurveTo(L - strain, T + bh / 2, L, T); cx.closePath();
+  cx.fillStyle = '#fff1c4'; cx.fill(); cx.lineWidth = 7; cx.lineJoin = 'round'; cx.strokeStyle = '#24123f'; cx.stroke();
+  cx.save(); cx.clip();
+  cx.fillStyle = '#ffdf8a'; cx.fillRect(L - 40, T + bh * .84, bw + 80, bh);
+  const hw = bw / 2 - 12, breath = 1 + Math.sin(t * (count ? 2.2 : 1.1)) * .018;
+  const R = r * Math.max(bw, bh) * .62 * breath, X = W / 2 + shake, floor = T + bh - 10;
+  const Y = Math.max(floor - R * .92, T + bh * .5), n = 150, pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, spike = i % 2 ? 1 : 1.075 + hash(i) * .06, w = 1 + Math.sin(a * 3 + t * 1.6) * .018 + Math.sin(a * 5 - t) * .012;
+    let x = Math.cos(a) * R * 1.04 * w * spike, y = Math.sin(a) * R * w * spike;
+    x = Math.max(-hw - (i % 2) * -7, Math.min(hw - (i % 2) * 7, x));
+    y = Math.max(T + 12 + (i % 2) * 7 - Y, Math.min(floor - Y - (i % 2) * 2, y));
+    pts.push([X + x, Y + y]);
+  }
+  const body = new Path2D(); pts.forEach((p, i) => i ? body.lineTo(...p) : body.moveTo(...p)); body.closePath();
+  cx.fillStyle = '#6a35d8'; cx.fill(body); cx.save(); cx.clip(body);
+  cx.fillStyle = '#5525bd'; cx.beginPath(); cx.ellipse(X, Y + R * .95, R * 1.5, R * .62, 0, 0, 7); cx.fill();
+  cx.strokeStyle = '#8a5cf0'; cx.lineWidth = Math.max(2, R * .013); cx.lineCap = 'round';
+  for (let i = 0; i < 70; i++) { const a = hash(i) * 6.28, d = Math.sqrt(hash(i + 99)) * .92, x = X + Math.cos(a) * d * Math.min(R, hw), y = Y + Math.sin(a) * d * Math.min(R, bh * .5), l = R * .055; cx.beginPath(); cx.moveTo(x, y); cx.quadraticCurveTo(x + l * .3, y + l * .6, x + Math.sin(t + i) * l * .3, y + l * 1.3); cx.stroke(); }
+  cx.restore();
+  // one more eye per unpaid extra
+  const eyes = Math.min(9, 1 + count), U = Math.min(R, bh * .5, hw), s = U * (eyes < 3 ? .3 : eyes < 6 ? .235 : .19);
+  const slots = [[0, -.3], [-.42, -.34], [.42, -.3], [-.2, -.66], [.24, -.68], [-.66, -.02], [.68, .02], [-.6, -.66], [.63, -.64]];
+  const place = eyes === 2 ? [[-.31, -.3], [.31, -.34]] : slots;
+  for (let i = 0; i < 9; i++) {
+    const on = i < eyes ? 1 : 0; eyesOpen[i] = (eyesOpen[i] || 0) + (on - (eyesOpen[i] || 0)) * (calm ? 1 : .12);
+    if (eyesOpen[i] < .02) continue;
+    const e = s * (1 - hash(i + 4) * .25) * eyesOpen[i], ex = X + place[i % place.length][0] * U, ey = Y + place[i % place.length][1] * U;
+    const lid = !count ? .97 : Math.sin(t * .9 + i * 1.7) > .985 ? .95 : target < .1 ? .3 : 0;
+    cx.save(); cx.beginPath(); cx.arc(ex, ey, e, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.clip();
+    cx.fillStyle = '#24123f'; cx.beginPath(); cx.arc(ex + look.x * e * .42, ey + look.y * e * .42 + e * .06, e * .5, 0, 7); cx.fill();
+    cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(ex + look.x * e * .42 + e * .16, ey + look.y * e * .42 - e * .13, e * .14, 0, 7); cx.fill();
+    cx.fillStyle = '#5525bd'; cx.fillRect(ex - e, ey - e, e * 2, e * 2 * lid); cx.restore();
+    if (!count) { cx.strokeStyle = '#24123f'; cx.lineWidth = 4; cx.beginPath(); cx.arc(ex, ey - e * .1, e * .8, .5, 2.64); cx.stroke(); }
+  }
+  // mouth: a sleepy line, then teeth
+  const my = Y + U * .3, mw = U * (count ? .3 + Math.min(.32, target * .4) : .12), mh = count ? Math.min(U * (.1 + Math.min(.26, target * .3)), (floor - my) * .4) * (1 + Math.abs(Math.sin(chew * 18)) * chew * 1.4) : 3;
+  cx.beginPath(); cx.moveTo(X - mw, my); cx.quadraticCurveTo(X, my + mh * .3, X + mw, my); cx.quadraticCurveTo(X + mw * .8, my + mh * 2, X, my + mh * 2); cx.quadraticCurveTo(X - mw * .8, my + mh * 2, X - mw, my); cx.closePath();
+  cx.fillStyle = '#24123f'; cx.fill(); cx.save(); cx.clip();
+  if (count) { cx.fillStyle = '#ff6f91'; cx.beginPath(); cx.ellipse(X, my + mh * 2.1, mw * .55, mh * .7, 0, 0, 7); cx.fill(); cx.fillStyle = '#fff'; for (let i = -3; i < 4; i++) { const tx = X + i * mw * .29; cx.beginPath(); cx.moveTo(tx - mw * .13, my - 4); cx.lineTo(tx + mw * .13, my - 4); cx.lineTo(tx, my + mh * .75); cx.fill(); } }
+  cx.restore();
+  if (!count && !calm) { cx.fillStyle = '#24123f'; for (let i = 0; i < 3; i++) { const k = (t * .35 + i / 3) % 1; cx.globalAlpha = Math.sin(k * 3.14); cx.font = `800 ${18 + k * 26}px "Baloo 2"`; cx.fillText('z', X + R * .8 + k * 50, Y - R * .7 - k * 90); } cx.globalAlpha = 1; }
+  cx.restore();
+  if (!calm || Math.abs(want - r) > .001) requestAnimationFrame(frame); else setTimeout(() => requestAnimationFrame(frame), 120);
+}
+draw(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

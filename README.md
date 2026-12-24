@@ -1,0 +1,44 @@
+# Odd Drawer
+
+**Try them: https://odd-drawer.pages.dev**
+
+Small browser tools that finish one job in seconds. Free, open source, no sign-up.
+
+| Tool | What it does |
+|---|---|
+| [Split Bill](tools/split-bill) | Photograph a receipt, tap who had what, send everyone their exact share. The photo is read on your device |
+| [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
+| [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
+| [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
+| [Table Town](tools/table-town) | Paste rows from a spreadsheet and get a 3D city |
+| [Word Bill](tools/word-bill) | An itemised receipt for the reading time your message costs a team |
+| [Gut Coin](tools/gut-coin) | A coin flip that asks what you are hoping for, and times your answer |
+
+## Privacy
+
+Everything runs in your browser. No analytics, no accounts, no outside requests. Some tools save your last entry in your own browser's storage. The one exception is Nudge Dial's WhatsApp button, which opens WhatsApp with your message when you press it.
+
+## Run it
+
+There is nothing to install or build. Open any `index.html`, or:
+
+```
+python3 -m http.server 8815
+```
+
+## Tests
+
+```
+node test.js                       # the maths and wording
+node dev/check.mjs /tmp/shots      # uses every tool in Chrome, desktop and phone (needs the server above)
+```
+
+Each tool is one folder: `index.html` for the page and `logic.js` for the part worth testing.
+
+## Where the numbers come from
+
+Word Bill uses 238 words a minute, the average silent reading speed for English non-fiction in Brysbaert's 2019 review of 190 studies.
+
+## Licence
+
+Code: MIT. Receipt reading uses [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), bundled in `tools/split-bill/ocr`. Fonts in `shared/fonts` (Baloo 2, Funnel Display, Manrope): SIL Open Font License 1.1, subset to Latin.

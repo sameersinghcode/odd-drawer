@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Bill: what your message costs everyone</title>
+<meta name="description" content="Paste a long message and get an itemised receipt for the reading time it costs the whole team. Strike out lines and watch the total drop.">
+<meta property="og:title" content="Word Bill"><meta property="og:description" content="A receipt for your long message."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/word-bill/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/word-bill/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f04e37">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2317131f%22/><rect x=%225%22 y=%2210%22 width=%2222%22 height=%2213%22 rx=%222.5%22 fill=%22%23ffc93c%22/><circle cx=%2216%22 cy=%2216.5%22 r=%222.6%22 fill=%22%2317131f%22/></svg>">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+body{background:#f04e37;color:#1d0b07;font-family:"Funnel Display",system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:clamp(28px,6vw,96px);max-width:1220px;margin:auto;padding:14px clamp(18px,4vw,44px) 0;align-items:start}
+h1{font-size:clamp(48px,7vw,96px);line-height:.9;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
+.sub{font-size:21px;margin:18px 0 28px;max-width:32ch;font-weight:500}
+textarea{width:100%;height:min(44vh,400px);border:0;border-radius:22px;background:#ffd9cf;padding:22px;font-size:18px;line-height:1.5;resize:vertical}
+.set{display:flex;gap:26px;margin:20px 0 40px;flex-wrap:wrap}
+label{font-size:16px;font-weight:600}
+.set input{display:block;width:150px;background:none;border:0;border-bottom:3px solid #1d0b07;border-radius:0;font-size:32px;font-weight:700;padding:2px 0}
+.printer{position:relative;padding-top:20px}
+.slot{height:20px;border-radius:12px;background:#1d0b07;position:absolute;left:-14px;right:-14px;top:8px}
+.clip{overflow:hidden;position:relative;padding-bottom:50px}
+.paper{background:#fffdf6;padding:26px 24px 46px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;line-height:1.4;--z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.print .paper{animation:out 1.1s steps(22) both}@keyframes out{from{transform:translateY(-100%)}}
+.paper h2{font-size:19px;text-align:center;letter-spacing:.02em}.paper .c{text-align:center}
+hr{border:0;border-top:2px dashed #1d0b07;margin:10px 0;opacity:.5}
+.it{display:grid;grid-template-columns:1fr auto;gap:12px;width:100%;text-align:left;background:none;border:0;padding:4px;border-radius:4px}
+.it:hover{background:#ffe9c7}.it b{font-weight:600;white-space:nowrap}
+.it.cut span,.it.cut b{text-decoration:line-through;opacity:.42}
+.it.fill:not(.cut) span{background:linear-gradient(#ffe169,#ffe169) 0 60%/100% 80% no-repeat}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:16px}
+.tot.big{font-size:34px;letter-spacing:-.04em;line-height:1.15}
+.btns{display:grid;gap:10px;margin-top:18px}
+.btns button{font:600 16px "Funnel Display",sans-serif;border:0;border-radius:12px;background:#1d0b07;color:#fff;padding:13px}
+.btns .alt{background:none;box-shadow:inset 0 0 0 2px #1d0b07;color:#1d0b07}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}textarea{height:210px}.set{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Word Bill</h1>
+    <p class="sub">Your message is free to send. Here’s what it costs to read.</p>
+    <label class="sr" for="t">Your message</label><textarea id="t" spellcheck="false" placeholder="Paste the long message here"></textarea>
+    <div class="set"><label>People reading<input id="n" type="number" min="1" max="100000" inputmode="numeric"></label></div>
+  </section>
+  <section class="printer" aria-label="Receipt"><div class="slot"></div><div class="clip" id="clip"><div class="paper">
+    <h2>YOUR MESSAGE</h2><p class="c" id="meta"></p><hr><div id="items"></div><hr>
+    <p class="tot"><span>One reader</span><span id="one"></span></p>
+    <p class="tot big" aria-live="polite"><span>TOTAL</span><span id="total"></span></p>
+    <p class="tot" id="savedRow"><span>You gave back</span><span id="saved"></span></p><hr>
+    <p class="c">Tap a line to strike it out.<br>Yellow lines say nothing.</p>
+    <div class="btns"><button id="fill">Strike the yellow lines</button><button id="copy" class="alt">Copy the shorter message</button></div>
+  </div></div></section>
+</main>
+<script src="../../shared/kit.js"></script><script src="logic.js"></script>
+<script>
+const demo = `Hi everyone. Hope you are all doing well! I just wanted to quickly circle back on the thing we discussed on the call last week. As you may already know, the launch date has been a topic of some conversation between several of us. After a lot of back and forth, we are moving the launch from Tuesday to Thursday. Please send me your final files by Wednesday at 5 pm. Please feel free to reach out if you have any questions at all. Thank you so much for your patience and understanding!`;
+let lines = [], cut = new Set(), timer;
+$('#t').value = demo; $('#n').value = 38;
+function build() { lines = bill.lines($('#t').value); cut = new Set(); draw(); const c = $('#clip'); c.classList.remove('print'); void c.offsetWidth; c.classList.add('print'); }
+function draw() {
+  const n = Math.max(1, Math.round(+$('#n').value || 1)), sum = a => a.reduce((x, l) => x + l.words, 0), all = sum(lines), left = sum(lines.filter((_, i) => !cut.has(i)));
+  $('#meta').textContent = `${all} words × ${n.toLocaleString()} ${n === 1 ? 'person' : 'people'}`;
+  $('#items').replaceChildren(...lines.map((l, i) => {
+    const b = document.createElement('button'), s = document.createElement('span'), p = document.createElement('b');
+    b.className = 'it' + (l.filler ? ' fill' : '') + (cut.has(i) ? ' cut' : ''); b.setAttribute('aria-pressed', cut.has(i));
+    s.textContent = l.text; p.textContent = bill.time(bill.secs(l.words, n)); b.append(s, p);
+    b.onclick = () => { cut.has(i) ? cut.delete(i) : cut.add(i); draw(); $('#items').children[i].focus(); }; return b;
+  }));
+  if (!lines.length) $('#items').textContent = 'Nothing to charge for. Lovely.';
+  $('#one').textContent = bill.time(bill.secs(left, 1)); $('#total').textContent = bill.time(bill.secs(left, n));
+  $('#savedRow').style.visibility = cut.size ? '' : 'hidden'; $('#saved').textContent = bill.time(bill.secs(all - left, n));
+  $('#fill').hidden = !lines.some((l, i) => l.filler && !cut.has(i)); $('#copy').hidden = !left;
+}
+$('#t').oninput = () => { clearTimeout(timer); timer = setTimeout(build, 450); };
+$('#n').oninput = draw;
+$('#fill').onclick = () => { let k = 0; lines.forEach((l, i) => { if (l.filler && !cut.has(i)) setTimeout(() => { cut.add(i); draw(); }, calm ? 0 : 160 * k++); }); };
+$('#copy').onclick = e => copyText(lines.filter((_, i) => !cut.has(i)).map(l => l.text).join(' '), e.target);
+build();
+</script>
+</body>
+</html>
