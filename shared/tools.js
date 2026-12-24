@@ -1,0 +1,46 @@
+// Every tool, the words people use for it, and the files it takes. The home page search and "More tools" links read this.
+// takes: image, images (several at once), video, audio, text. The first tools listed for a file are the likeliest.
+const Tools = (() => {
+  const T = (slug, name, group, takes, words) => ({ slug, name, group, takes: takes.split(' ').filter(Boolean), words });
+  const ALL = [
+    T('under-kb', 'Under KB', 'photo', 'image', 'compress reduce shrink smaller file size kb mb limit form upload exam job application government resize photo jpg jpeg chota kam फोटो छोटा'),
+    T('clean-scan', 'Clean Scan', 'paper', 'image images', 'scan scanner document page paper pdf photo to pdf jpg to pdf image to pdf shadow notes homework assignment certificate camscanner aadhaar convert कागज स्कैन'),
+    T('hide-it', 'Hide It', 'photo', 'image', 'blur hide censor redact cover pixelate mosaic face number address private screenshot location exif chupana dhundhla छुपाना'),
+    T('passport-sheet', 'Passport Sheet', 'photo', 'image', 'passport size photo visa id print 35x45 2x2 stamp size 4x6 a4 sheet studio पासपोर्ट फोटो'),
+    T('every-size', 'Every Size', 'photo', 'image', 'resize crop social media instagram youtube thumbnail linkedin facebook whatsapp dp story reel banner cover dimensions ratio post'),
+    T('split-bill', 'Split Bill', 'shop', 'image', 'split receipt restaurant hotel dinner lunch friends share divide equally tip tax who owes hisab khana party trip expense बिल हिसाब'),
+    T('photo-to-table', 'Photo to Table', 'paper', 'image', 'excel spreadsheet sheet table csv xlsx ocr extract text list photo to excel image to excel price list stock list convert google sheets एक्सेल'),
+    T('paper-scrap', 'Paper Scrap', 'video', 'image', 'paper crumple crumpled torn animation transparent clip overlay davinci premiere final cut video editing edit effect mov prores collage'),
+    T('sign-lift', 'Sign Lift', 'paper', 'image', 'signature sign transparent png remove background autograph contract document stamp hastakshar दस्तखत हस्ताक्षर'),
+    T('long-shot', 'Long Shot', 'photo', 'images image', 'long scrolling screenshot join stitch merge combine chat whole page several screenshots one picture jodna'),
+    T('wall-poster', 'Wall Poster', 'paper', 'image', 'big giant large poster print printer a4 pages tile wall decoration banner room blow up enlarge पोस्टर'),
+    T('catalogue-maker', 'Catalogue Maker', 'shop', 'images image', 'catalogue catalog product price list pdf whatsapp order shop business brochure menu rate list dukaan कैटलॉग दुकान'),
+    T('frame-grab', 'Frame Grab', 'video', 'video', 'video to photo picture frame screenshot still thumbnail capture extract sharp best image from video convert reel'),
+    T('tight-cut', 'Tight Cut', 'video', 'audio video', 'silence remove pauses gaps cut trim audio sound voice recording podcast voiceover wav mp3 mp4 video to audio convert shorten'),
+    T('any-qr', 'Any QR', 'shop', '', 'qr code qrcode generator upi payment pay wifi wi-fi password link url website whatsapp number sign print scan paytm phonepe gpay क्यूआर'),
+    T('quick-bill', 'Quick Bill', 'shop', '', 'invoice bill make create gst receipt upi qr payment customer business freelancer pdf estimate quotation बिल'),
+    T('label-sheet', 'Label Sheet', 'shop', 'text', 'label labels sticker price tag tags print names jars plants shelf shop parcel stationery a4 लेबल स्टिकर'),
+    T('chat-to-calendar', 'Chat to Calendar', 'text', '', 'calendar reminder remind alarm event meeting appointment date time message whatsapp ics google schedule yaad याद'),
+    T('slide-post', 'Slide Post', 'text', 'text', 'carousel instagram linkedin slides post text quote notes design caption content creator slideshow'),
+    T('nudge-dial', 'Nudge Dial', 'text', '', 'payment reminder polite message late overdue client money due unpaid ask udhaar paisa उधार पैसे'),
+    T('word-bill', 'Word Bill', 'text', 'text', 'long message email shorten reading time words meeting cost team cut write'),
+    T('table-town', 'Table Town', 'fun', 'text', 'spreadsheet data chart graph city 3d csv excel numbers visual sales'),
+    T('scope-creep', 'Scope Creep', 'fun', '', 'freelance freelancer client extra work free changes revision hours scope project'),
+    T('overflow', 'Overflow', 'fun', '', 'time week hours busy plan planner management balance commitments yes no'),
+    T('gut-coin', 'Gut Coin', 'fun', '', 'decide decision choose choice coin flip toss confused option'),
+  ];
+  const GROUPS = { photo: 'Photos', video: 'Video and sound', paper: 'Paper and PDF', shop: 'Bills and shop', text: 'Messages and posts', fun: 'Just for fun' };
+  const cut = s => s.toLowerCase().normalize('NFC').split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean), SKIP = new Set('a an the to of for in on my me i we is it and or with from into need want how do can make please tool app online free some that this get give help ka ki ke ko se hai karna karo chahiye banana mujhe mera meri'.split(' '));
+  function near(a, b) { // one slip: a wrong, missing, extra or swapped letter
+    if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; let x = a.length, y = b.length; while (x > i && y > i && a[x - 1] === b[y - 1]) x--, y--; return Math.max(x - i, y - i) <= 1 || (x - i === 2 && y - i === 2 && a[i] === b[i + 1] && a[i + 1] === b[i]);
+  }
+  function hit(q, w) { return w === q ? 3 : q.length > 1 && w.startsWith(q) ? 2 : q.length > 4 && w.length > 3 && q.startsWith(w) ? 1.5 : q.length > 4 && near(q, w) ? 1 : 0; }
+  function search(text) { const all = cut(text), q = all.filter(t => !SKIP.has(t)), use = q.length ? q : all; if (!use.length) return []; const r = ALL.map((t, i) => { const n = cut(t.name), w = cut(t.words); let s = 0, got = 0; for (const x of use) { const v = Math.max(1.6 * Math.max(...n.map(y => hit(x, y))), ...w.map(y => hit(x, y))); s += v; if (v) got++; } return { t, i, s: s * got / use.length }; }).filter(x => x.s), top = Math.max(0, ...r.map(x => x.s)); return r.filter(x => x.s >= top * .34).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.t); }
+  function kind(f) { const e = (f.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '', m = f.type || ''; return m.startsWith('image/') || /^(jpe?g|png|webp|gif|heic|heif|avif|bmp)$/.test(e) ? 'image' : m.startsWith('video/') || /^(mp4|mov|m4v|webm|mkv)$/.test(e) ? 'video' : m.startsWith('audio/') || /^(mp3|wav|m4a|aac|ogg|opus|flac)$/.test(e) ? 'audio' : /^text\/(plain|csv|markdown|tab)/.test(m) || /^(txt|csv|tsv|md)$/.test(e) ? 'text' : ''; }
+  function forFiles(files) { // the file name often says what it is
+    const ks = new Set(files.map(kind)); if (ks.size !== 1 || ks.has('')) return []; const k = [...ks][0], many = files.length > 1, n = files.map(f => f.name).join(' ').toLowerCase(), list = ALL.filter(t => t.takes.includes(k) || (k === 'image' && t.takes.includes('images'))), up = s => { const t = list.find(x => x.slug === s); if (t) { list.splice(list.indexOf(t), 1); list.unshift(t); } };
+    if (k === 'text') up(/\.(csv|tsv)/.test(n) ? 'table-town' : 'slide-post'); if (k === 'video') up('frame-grab'); if (many && k === 'image') { const m = list.filter(t => t.takes.includes('images')); list.splice(0, list.length, ...m); } if (/screen ?shot|screenshot/.test(n)) up(many ? 'long-shot' : 'hide-it'); if (/scan|doc|page|certificate|marksheet/.test(n)) up('clean-scan'); if (/sign/.test(n)) up('sign-lift'); if (/receipt|bill/.test(n) && !many) up('split-bill'); return list;
+  }
+  return { ALL, GROUPS, search, kind, forFiles };
+})();
+if (typeof module !== 'undefined') module.exports = Tools;

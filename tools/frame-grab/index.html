@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame Grab: video in, its sharpest photos out</title>
+<meta name="description" content="Drop in a video and get its sharpest, most different moments as full-size photos for thumbnails and posts. The video never leaves your device.">
+<meta property="og:title" content="Frame Grab"><meta property="og:description" content="Video in. Its sharpest moments as full-size photos, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/frame-grab/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/frame-grab/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff4f9a">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#141021;--ink:#ff9d2e;--card:#2a2340}body{color:#f7f0ff}.main{color:#141021}.opts button{color:#f7f0ff}.opts button[aria-pressed=true]{color:#141021}
+#shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;align-items:start}#shots button{border:4px solid #0000;border-radius:14px;overflow:hidden;padding:0;background:var(--card);color:#f7f0ff;text-align:left;width:100%}#shots button[aria-pressed=true]{border-color:var(--ink)}#shots img{width:100%;display:block}#shots span{display:block;padding:8px 12px;font-weight:600;font-size:15px}#none{font-size:20px;opacity:.75;max-width:34ch}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Frame Grab</h1>
+    <p class="sub">Video in. Its sharpest moments as full-size photos, out.</p>
+    <label class="main"><span>Choose a video</span><input class="sr" id="file" type="file" accept="video/*"></label>
+    <h2>How many</h2><div class="opts" id="many"><button value="6" aria-pressed="false">6</button><button value="12" aria-pressed="true">12</button><button value="24" aria-pressed="false">24</button></div>
+    <progress id="bar" max="1" hidden></progress>
+    <button class="main" id="save" style="margin-top:20px" disabled>Download photos</button>
+    <p class="state" id="state" role="status">The video stays on your device and is never uploaded.</p>
+  </section>
+  <section><p id="none">Your photos will appear here. Tap the ones you want to keep.</p><div id="shots"></div></section>
+</main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="grab.js"></script>
+</body>
+</html>

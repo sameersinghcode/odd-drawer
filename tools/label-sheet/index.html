@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Label Sheet: paste a list, print a sheet of price labels</title>
+<meta name="description" content="Paste names and prices from anywhere and get a print-ready A4 sheet of labels for shelves, jars, plants or parcels. Nothing is uploaded.">
+<meta property="og:title" content="Label Sheet"><meta property="og:description" content="A list in. A print-ready sheet of labels out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/label-sheet/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/label-sheet/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff6b57">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ff6b57;--ink:#2d0703;--card:#ffc7bf}
+.f textarea{min-height:230px;resize:vertical;line-height:1.5;font-size:17px}#sheets{display:grid;gap:22px;justify-items:center}#sheets canvas{width:100%;max-width:600px;background:#fff;box-shadow:0 18px 30px #2d070338;display:block}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Label Sheet</h1>
+    <p class="sub">A list in. A print-ready sheet of labels, out.</p>
+    <label class="f">One label a line: name, price, how many<textarea id="list" spellcheck="false"></textarea></label>
+    <h2>Labels on an A4 page</h2><div class="opts" id="size"><button value="3x8" aria-pressed="true">24 small</button><button value="2x7" aria-pressed="false">14 medium</button><button value="2x4" aria-pressed="false">8 big</button></div>
+    <h2>Style</h2><div class="opts" id="look"><button value="price" aria-pressed="true">Big price</button><button value="name" aria-pressed="false">Big name</button></div>
+    <button class="main" id="save" style="margin-top:20px">Download to print (PDF)</button>
+    <p class="state" id="state" role="status">Print at 100% size on plain or sticker paper.</p>
+  </section>
+  <section id="sheets" aria-label="Preview"></section>
+</main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="labels.js"></script>
+</body>
+</html>

@@ -17,6 +17,14 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Tight Cut](tools/tight-cut) | Remove the pauses from a recording |
 | [Sign Lift](tools/sign-lift) | Photo of a signature to a transparent PNG |
 | [Every Size](tools/every-size) | One photo cropped for eleven social media sizes, in one ZIP |
+| [Hide It](tools/hide-it) | Screenshot in, Safe copy with the private parts gone, out |
+| [Photo to Table](tools/photo-to-table) | Photo of a printed list in, Excel sheet out |
+| [Quick Bill](tools/quick-bill) | Items and prices in, A proper bill with a pay QR out |
+| [Label Sheet](tools/label-sheet) | A list in, A print-ready sheet of labels out |
+| [Long Shot](tools/long-shot) | Several screenshots in, One long picture out |
+| [Frame Grab](tools/frame-grab) | Video in, Its sharpest photos out |
+| [Wall Poster](tools/wall-poster) | Any picture in, A giant poster on A4 pages out |
+| [Slide Post](tools/slide-post) | Your text in, A ready-to-post carousel out |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |

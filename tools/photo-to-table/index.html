@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo to Table: photo of a printed list in, Excel sheet out</title>
+<meta name="description" content="Take a photo of a printed price list, stock list or table and get rows and columns you can open in Excel or Google Sheets. Read on your device, never uploaded.">
+<meta property="og:title" content="Photo to Table"><meta property="og:description" content="Photo of a printed list in. Excel sheet out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/photo-to-table/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/photo-to-table/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1e7a46">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#d9f2df;--ink:#0c3b20;--card:#fff}
+#grid{overflow:auto;background:#fff;border-radius:12px;box-shadow:0 16px 30px #0c3b2022;max-height:calc(100dvh - 130px)}table{border-collapse:collapse;min-width:100%}td,th{border:1px solid #cfe5d5;padding:0;font-size:16px}th{background:#0c3b20;color:#fff;font-weight:600;padding:6px 10px}td input{border:0;background:none;padding:10px 12px;width:100%;min-width:90px;font-weight:500}td.n input{text-align:right;font-variant-numeric:tabular-nums}td input:focus{outline:3px solid #1e9a55;outline-offset:-3px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Photo to Table</h1>
+    <p class="sub">Photo of a printed list in. Excel sheet out.</p>
+    <label class="main"><span>Add list photo</span><input class="sr" id="file" type="file" accept="image/*"></label>
+    <button class="link" id="demo">Try an example</button>
+    <progress id="bar" max="1" hidden></progress>
+    <button class="main" id="save" disabled>Download Excel file</button><button class="main two" id="copy" style="margin-top:10px" disabled>Copy for Google Sheets</button>
+    <p class="state" id="state" role="status">Reads printed English and numbers, not handwriting. The photo stays on your device.</p>
+  </section>
+  <section id="grid" aria-label="The table. Tap any cell to fix it."></section>
+</main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../split-bill/ocr/tesseract.min.js"></script><script src="../clean-scan/logic.js"></script><script src="logic.js"></script><script src="table.js"></script>
+</body>
+</html>

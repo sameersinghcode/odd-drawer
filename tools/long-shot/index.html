@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long Shot: several screenshots in, one long screenshot out</title>
+<meta name="description" content="Scroll, screenshot, repeat, then drop them all here. The overlaps are found for you and joined into one long picture. Nothing is uploaded.">
+<meta property="og:title" content="Long Shot"><meta property="og:description" content="Several scrolling screenshots in. One long picture out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/long-shot/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/long-shot/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f8b8d">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#0f8b8d;--ink:#fff8e7;--card:#0b6f71}.main{color:#0b5557}.main.two{color:#fff8e7}
+#view{display:grid;place-items:start center;max-height:calc(100dvh - 110px);overflow:auto;border-radius:12px;background:#0b6f71;padding:20px}#view canvas{width:min(100%,360px);display:block;border-radius:8px}#thumbs{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin-top:14px}#thumbs img{height:110px;display:block;border-radius:6px}#thumbs button{border:0;padding:0;background:none}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Long Shot</h1>
+    <p class="sub">Several scrolling screenshots in. One long picture out.</p>
+    <label class="main"><span>Add screenshots</span><input class="sr" id="file" type="file" accept="image/*" multiple></label>
+    <ul id="thumbs"></ul>
+    <button class="link" id="flip">Reverse the order</button> &nbsp; <button class="link" id="clear">Start again</button>
+    <button class="main" id="save">Download long picture</button>
+    <p class="state" id="state" role="status">This is an example made from three screenshots.</p>
+  </section>
+  <section id="view"><canvas id="out" role="img" aria-label="The joined picture"></canvas></section>
+</main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="shot.js"></script>
+</body>
+</html>

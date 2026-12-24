@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick Bill: items and prices in, a proper bill with a pay QR out</title>
+<meta name="description" content="Make a clean PDF bill or GST invoice in a minute, with a UPI QR so customers can scan and pay the exact amount. No sign-up, nothing uploaded.">
+<meta property="og:title" content="Quick Bill"><meta property="og:description" content="Items and prices in. A proper bill with a pay QR out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/quick-bill/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/quick-bill/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffd84d">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ffd84d;--ink:#2a2205;--card:#fff3c0}
+main{align-items:start}#items{display:grid;gap:8px}.it{display:grid;grid-template-columns:minmax(0,1fr) 58px 88px 32px;gap:6px}.it input{border:0;border-radius:10px;background:var(--card);padding:11px 10px;font-size:16px;font-weight:600;min-width:0;width:100%}.it button{border:0;background:none;font-size:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#bill{width:100%;max-width:640px;margin:auto;display:block;box-shadow:0 20px 36px #2a220530;background:#fff}details{margin-top:14px}summary{font-weight:700;font-size:17px;cursor:pointer;padding:8px 0}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Quick Bill</h1>
+    <p class="sub">Items and prices in. A proper bill with a pay QR, out.</p>
+    <h2>Items: name, quantity, price</h2><div id="items"></div><button class="link" id="add">Add an item</button>
+    <div class="row"><label class="f">Customer<input id="to" maxlength="60"></label><label class="f">Bill number<input id="no" maxlength="16"></label></div>
+    <details open><summary>Your details (saved on this device)</summary>
+      <label class="f">Business name<input id="biz" maxlength="50"></label><label class="f">Address or phone<input id="addr" maxlength="90"></label><label class="f">UPI ID, for the pay QR<input id="upi" placeholder="name@bank"></label></details>
+    <details><summary>GST</summary><div class="row"><label class="f">Rate<select id="rate"><option value="0">No GST</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option><option value="40">40%</option></select></label><label class="f">Customer is in<select id="state"><option value="in">My state</option><option value="out">Another state</option></select></label></div><label class="f">Your GSTIN<input id="gstin" maxlength="15"></label></details>
+    <button class="main" id="save" style="margin-top:18px">Download bill (PDF)</button><p class="state" id="msg" role="status"></p>
+  </section>
+  <section><canvas id="bill" role="img" aria-label="Preview of the bill"></canvas></section>
+</main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../any-qr/qrcode.js"></script><script src="../any-qr/logic.js"></script><script src="logic.js"></script><script src="bill.js"></script>
+</body>
+</html>

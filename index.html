@@ -9,23 +9,35 @@
 <link rel="stylesheet" href="shared/kit.css">
 <style>
 body{background:#f3f1f7;color:#17131f;font-family:"Funnel Display",system-ui,sans-serif}
-header{padding:clamp(40px,8vh,100px) clamp(18px,4vw,56px) clamp(30px,5vh,60px);max-width:1500px;margin:auto}
-h1{font-size:clamp(64px,13vw,208px);line-height:.84;letter-spacing:-.06em;font-weight:700}
-header p{font-size:clamp(20px,2vw,28px);margin-top:28px;max-width:34ch;line-height:1.3;text-wrap:balance}
-ul{list-style:none;padding:0 clamp(18px,4vw,56px) 80px;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,26px);max-width:1500px;margin:auto}
-li{grid-column:span 6}li:first-child{grid-column:1/-1}li:first-child .p{height:clamp(300px,42vw,620px)}
-a.t{display:block;color:inherit;text-decoration:none}
-.p{border-radius:26px;overflow:hidden;height:clamp(230px,31vw,470px);background:var(--c)}
-.p img{width:100%;height:100%;object-fit:contain;padding:var(--g,18px);display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+header{padding:clamp(30px,6vh,72px) clamp(18px,4vw,56px) 0;max-width:1500px;margin:auto}
+h1{font-size:clamp(54px,8.4vw,132px);line-height:.86;letter-spacing:-.06em;font-weight:700}
+header p{font-size:clamp(19px,1.7vw,24px);margin-top:18px;max-width:46ch;line-height:1.35;text-wrap:balance}
+#find{position:sticky;top:0;z-index:2;background:#f3f1f7;padding:22px clamp(18px,4vw,56px) 14px;max-width:1500px;margin:auto}
+.bar{display:flex;gap:10px;background:#fff;border-radius:24px;padding:10px;border:3px solid #17131f}.bar:focus-within{border-color:#6a3df0}.drag .bar{border-color:#6a3df0;background:#ffc93c}
+#q{flex:1;min-width:0;border:0;background:none;font-family:inherit;font-weight:600;font-size:clamp(19px,2.2vw,30px);line-height:1.2;color:inherit;padding:12px 14px;outline:0}#q::placeholder{color:#6d6678;opacity:1}#q::-webkit-search-cancel-button{display:none}
+.bar label,.bar button{flex:none;display:grid;place-items:center;border:0;border-radius:16px;background:#17131f;color:#ffc93c;font-family:inherit;font-weight:600;font-size:19px;line-height:1.2;padding:14px 24px;cursor:pointer}.bar button{background:#e6e1ee;color:inherit;padding:14px 18px}.bar label:focus-within{outline:3px solid #6a3df0;outline-offset:3px}
+#kinds{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}#kinds button{flex:none;border:0;border-radius:99px;background:#e6e1ee;color:inherit;font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;padding:12px 18px;cursor:pointer}#kinds button[aria-pressed=true]{background:#17131f;color:#fff}
+#say{font-size:19px;font-weight:600;padding-top:12px;overflow-wrap:anywhere}#say:empty{display:none}#say a{color:inherit;text-underline-offset:4px}
+ul{list-style:none;padding:14px clamp(18px,4vw,56px) 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px clamp(14px,1.6vw,24px);max-width:1500px;margin:auto;min-height:60vh;align-content:start}
+li[hidden],.bar button[hidden]{display:none}a.t{display:block;color:inherit;text-decoration:none}
+.p{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--c)}
+.p img{width:100%;height:100%;object-fit:contain;padding:calc(var(--g,18px)*.7);display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 a.t:hover img{transform:scale(1.035)}
-h2{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.03em;font-weight:700;margin-top:14px;line-height:1.1}
-li p{font-size:18px;max-width:40ch}
+h2{font-size:25px;letter-spacing:-.03em;font-weight:700;margin-top:12px;line-height:1.1}
+li p{font-size:17px;line-height:1.35;margin-top:4px;max-width:36ch}
 footer{padding:0 clamp(18px,4vw,56px) 60px;max-width:1500px;margin:auto;font-size:17px;display:flex;gap:28px;flex-wrap:wrap}footer a{color:inherit;text-underline-offset:4px;padding:6px 0}
-@media(max-width:760px){li,li:nth-child(n){grid-column:1/-1}.p{height:62vw}}
+@media(max-width:640px){ul{grid-template-columns:1fr 1fr;gap:22px 12px}h2{font-size:20px}li p{font-size:15px}.p{border-radius:16px}.bar{border-radius:20px;padding:7px}.bar label{padding:12px 14px;font-size:17px}#q{padding:10px 8px}#find{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){.p img{transition:none}}
 </style>
 </head>
 <body>
-<header><h1>Odd Drawer</h1><p>Small tools that finish one job in seconds. Free, open source, and nothing you type leaves your device.</p></header>
+<header><h1>Odd Drawer</h1><p>Small tools that finish one job in seconds. Free, no sign-up, and your files never leave your device.</p></header>
+<search id="find">
+<div class="bar"><input id="q" type="search" placeholder="Type a need or drop a file" aria-label="Search tools" autocomplete="off" enterkeyhint="search"><button id="x" hidden aria-label="Clear">Clear</button><label><span>Add a file</span><input class="sr" id="f" type="file" multiple></label></div>
+<div id="kinds" role="group" aria-label="Kinds of tool"></div>
+<p id="say" role="status"></p>
+</search>
 <main><ul>
 <li><a class="t" href="tools/split-bill/"><div class="p" style="--c:#bfe8cf;--g:26px 0 0"><img src="tools/split-bill/tile.png" alt="A receipt with coloured initials beside each dish"></div><h2>Split Bill</h2><p>Photo of the receipt in. Who owes what, out.</p></a></li>
 <li><a class="t" href="tools/paper-scrap/"><div class="p" style="--c:#17614a;--g:0"><img loading="lazy" src="tools/paper-scrap/tile.png" alt="A torn paper photo of hills at sunset"></div><h2>Paper Scrap</h2><p>Photo in. A paper ball that opens into it, with no background, out.</p></a></li>
@@ -38,6 +50,14 @@ footer{padding:0 clamp(18px,4vw,56px) 60px;max-width:1500px;margin:auto;font-siz
 <li><a class="t" href="tools/tight-cut/"><div class="p" style="--c:#17181c;--g:30px"><img loading="lazy" src="tools/tight-cut/tile.png" alt="A bright sound wave with the pauses removed"></div><h2>Tight Cut</h2><p>Recording in. Same recording without the pauses, out.</p></a></li>
 <li><a class="t" href="tools/sign-lift/"><div class="p" style="--c:#f1e6cf;--g:26px"><img loading="lazy" src="tools/sign-lift/tile.png" alt="A signature on a line"></div><h2>Sign Lift</h2><p>Photo of your signature in. Clean PNG, no background, out.</p></a></li>
 <li><a class="t" href="tools/every-size/"><div class="p" style="--c:#ff8f45;--g:26px 26px 0"><img loading="lazy" src="tools/every-size/tile.png" alt="One picture cropped to many shapes"></div><h2>Every Size</h2><p>One photo in. Every social media size out.</p></a></li>
+<li><a class="t" href="tools/hide-it/"><div class="p" style="--c:#1d3b33;--g:20px 20px 0"><img loading="lazy" src="tools/hide-it/tile.png" alt="A chat with the address covered by blocks"></div><h2>Hide It</h2><p>Screenshot in. Safe copy with the private parts gone, out.</p></a></li>
+<li><a class="t" href="tools/photo-to-table/"><div class="p" style="--c:#d9f2df;--g:26px"><img loading="lazy" src="tools/photo-to-table/tile.png" alt="Rows of products in a spreadsheet"></div><h2>Photo to Table</h2><p>Photo of a printed list in. Excel sheet out.</p></a></li>
+<li><a class="t" href="tools/quick-bill/"><div class="p" style="--c:#ffd84d;--g:26px 26px 0"><img loading="lazy" src="tools/quick-bill/tile.png" alt="A clean bill with a total"></div><h2>Quick Bill</h2><p>Items and prices in. A proper bill with a pay QR out.</p></a></li>
+<li><a class="t" href="tools/label-sheet/"><div class="p" style="--c:#ff6b57;--g:26px 26px 0"><img loading="lazy" src="tools/label-sheet/tile.png" alt="A page of price labels"></div><h2>Label Sheet</h2><p>A list in. A print-ready sheet of labels out.</p></a></li>
+<li><a class="t" href="tools/long-shot/"><div class="p" style="--c:#0f8b8d;--g:20px 20px 0"><img loading="lazy" src="tools/long-shot/tile.png" alt="Screenshots joined into one tall picture"></div><h2>Long Shot</h2><p>Several screenshots in. One long picture out.</p></a></li>
+<li><a class="t" href="tools/frame-grab/"><div class="p" style="--c:#141021;--g:22px"><img loading="lazy" src="tools/frame-grab/tile.png" alt="Nine frames picked from a video"></div><h2>Frame Grab</h2><p>Video in. Its sharpest photos out.</p></a></li>
+<li><a class="t" href="tools/wall-poster/"><div class="p" style="--c:#f6b7d2;--g:18px"><img loading="lazy" src="tools/wall-poster/tile.png" alt="A cat poster divided into nine pages"></div><h2>Wall Poster</h2><p>Any picture in. A giant poster on A4 pages out.</p></a></li>
+<li><a class="t" href="tools/slide-post/"><div class="p" style="--c:#ffe3cf;--g:22px"><img loading="lazy" src="tools/slide-post/tile.png" alt="Coral and cream carousel slides"></div><h2>Slide Post</h2><p>Your text in. A ready-to-post carousel out.</p></a></li>
 <li><a class="t" href="tools/scope-creep/"><div class="p" style="--c:#ffc93c"><img src="tools/scope-creep/tile.png" alt="A purple monster filling a small room"></div><h2>Scope Creep</h2><p>A monster that eats every free “one more quick thing.”</p></a></li>
 <li><a class="t" href="tools/nudge-dial/"><div class="p" style="--c:#f6b93b"><img src="tools/nudge-dial/tile.png" alt="A large black dial"></div><h2>Nudge Dial</h2><p>Turn a payment reminder from warm to final.</p></a></li>
 <li><a class="t" href="tools/overflow/"><div class="p" style="--c:#cfe6ff"><img loading="lazy" src="tools/overflow/tile.png" alt="A glass jar with coloured balls spilling out"></div><h2>Overflow</h2><p>Your week is a jar. Every yes is a ball.</p></a></li>
@@ -46,5 +66,6 @@ footer{padding:0 clamp(18px,4vw,56px) 60px;max-width:1500px;margin:auto;font-siz
 <li><a class="t" href="tools/gut-coin/"><div class="p" style="--c:#0d2b24;--g:52px"><img loading="lazy" src="tools/gut-coin/tile.png" alt="A gold coin"></div><h2>Gut Coin</h2><p>A coin flip that shows what you already want.</p></a></li>
 </ul></main>
 <footer><a href="https://github.com/sameersinghcode/odd-drawer">Source on GitHub</a><a href="https://github.com/sameersinghcode/odd-drawer/issues/new">Suggest a tool</a><span>Made by Sameer Singh</span></footer>
+<script src="shared/tools.js"></script><script src="shared/kit.js"></script><script src="shared/home.js"></script>
 </body>
 </html>

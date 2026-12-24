@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hide It: cover numbers, faces and names before you share a screenshot</title>
+<meta name="description" content="Drag over anything private in a photo or screenshot and save a safe copy. The hidden part is really gone, and so is the photo’s location data.">
+<meta property="og:title" content="Hide It"><meta property="og:description" content="Screenshot in. Safe copy with the private parts really gone, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/hide-it/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/hide-it/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1d3b33">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#1d3b33;--ink:#ffe9a8;--card:#2b5146}.main{color:#1d3b33}.main.two{color:#ffe9a8}
+#wrap{display:grid;place-items:center}#pic{max-width:100%;max-height:calc(100dvh - 130px);display:block;touch-action:none;cursor:crosshair;border-radius:6px;box-shadow:0 20px 40px #0005}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Hide It</h1>
+    <p class="sub">Drag over anything private. Save a copy where it is really gone.</p>
+    <label class="main"><span>Choose a photo or screenshot</span><input class="sr" id="file" type="file" accept="image/*"></label>
+    <h2>Cover with</h2><div class="opts" id="how"><button value="blocks" aria-pressed="true">Blocks</button><button value="bar" aria-pressed="false">Black bar</button></div>
+    <button class="link" id="undo">Undo last</button>
+    <button class="main" id="save">Download safe copy</button><button class="main two" id="copy" style="margin-top:10px">Copy picture</button>
+    <p class="state" id="state" role="status">This is an example. Try dragging over the phone number.</p>
+  </section>
+  <section id="wrap"><canvas id="pic" role="img" aria-label="Your picture. Drag over the parts to hide."></canvas></section>
+</main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="hide.js"></script>
+</body>
+</html>
