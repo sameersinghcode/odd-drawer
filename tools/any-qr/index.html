@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Any QR: payment, Wi-Fi or link in, print-ready QR sign out</title>
+<meta name="description" content="Make a QR sign for UPI payments, Wi-Fi, WhatsApp or any link. Print it or send it. It never expires, because nothing sits between the code and you.">
+<meta property="og:title" content="Any QR"><meta property="og:description" content="UPI, Wi-Fi, WhatsApp or a link in. Print-ready sign out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/any-qr/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/any-qr/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff7eb6">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ff7eb6;--ink:#2b0719;--card:#ffd3e5}
+#sign{width:100%;max-width:520px;max-height:calc(100dvh - 120px);object-fit:contain;display:block;margin:auto;filter:drop-shadow(0 20px 24px #2b071940)}
+.sw{display:flex;gap:10px}.sw button{width:46px;height:46px;border-radius:50%;border:3px solid #0000;background:var(--c);box-shadow:inset 0 0 0 3px #ff7eb6}.sw button[aria-pressed=true]{border-color:var(--ink)}
+.two{margin-top:10px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Any QR</h1>
+    <p class="sub">Payment, Wi-Fi or link in. Print-ready sign out. It never expires.</p>
+    <div class="opts" id="kind"><button value="upi" aria-pressed="true">UPI</button><button value="wifi" aria-pressed="false">Wi-Fi</button><button value="wa" aria-pressed="false">WhatsApp</button><button value="link" aria-pressed="false">Link or text</button></div>
+    <form id="form" autocomplete="off"></form>
+    <label class="f">Headline on the sign<input id="head" maxlength="40"></label>
+    <h2>Colour</h2><div class="sw" id="col"></div>
+    <p class="state" id="state" role="status"></p>
+    <button class="main" id="pdf">Download to print (PDF)</button><button class="main two" id="png">Download picture</button>
+  </section>
+  <canvas id="sign" width="1240" height="1748" role="img" aria-label="Preview of your QR sign"></canvas>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="qrcode.js"></script><script src="logic.js"></script><script src="qr.js"></script>
+</body>
+</html>

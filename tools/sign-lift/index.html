@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign Lift: photo of your signature in, transparent PNG out</title>
+<meta name="description" content="Sign on paper, take a photo, and get your signature as a clean PNG with no background, ready for documents. Your signature never leaves your device.">
+<meta property="og:title" content="Sign Lift"><meta property="og:description" content="Photo of your signature in. Clean PNG with no background, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/sign-lift/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/sign-lift/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f1e6cf">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#f1e6cf;--ink:#16265c;--card:#fffaf0}
+#sheet{background:var(--card);border-radius:10px;padding:clamp(20px,4vw,60px);box-shadow:0 20px 40px #16265c22;position:relative;min-height:300px;display:grid;place-items:center}#sheet canvas{max-width:100%;max-height:52vh;position:relative;display:block}#sheet::after{content:"";position:absolute;left:8%;right:8%;bottom:22%;border-bottom:3px solid #16265c40}
+#sheet.dark{background:#24304f}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Sign Lift</h1>
+    <p class="sub">Photo of your signature in. Clean PNG with no background, out.</p>
+    <label class="main"><span>Add signature photo</span><input class="sr" id="file" type="file" accept="image/*"></label>
+    <h2>Ink</h2><div class="opts" id="ink"><button value="own" aria-pressed="true">My pen</button><button value="#111111" aria-pressed="false">Black</button><button value="#1a3fb0" aria-pressed="false">Blue</button><button value="#ffffff" aria-pressed="false">White</button></div>
+    <h2>Line</h2><div class="opts" id="line"><button value="0.62" aria-pressed="false">Thin</button><button value="0.74" aria-pressed="true">Normal</button><button value="0.86" aria-pressed="false">Bold</button></div>
+    <button class="main" id="save" style="margin-top:20px">Download PNG</button>
+    <p class="state" id="state" role="status">This is an example. Your signature never leaves this device.</p>
+  </section>
+  <section id="sheet"><canvas id="out" role="img" aria-label="Your signature without its background"></canvas></section>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../clean-scan/logic.js"></script><script src="sign.js"></script>
+</body>
+</html>

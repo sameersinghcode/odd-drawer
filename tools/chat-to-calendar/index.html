@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat to Calendar: paste a message, get a calendar event with a reminder</title>
+<meta name="description" content="Paste any message like “lunch Friday 1pm at Haveli” and add it to your phone calendar, with a real reminder. Understands Hindi and Hinglish too.">
+<meta property="og:title" content="Chat to Calendar"><meta property="og:description" content="Paste a message. Get a calendar event with a real reminder."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/chat-to-calendar/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/chat-to-calendar/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#9adcf3">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#9adcf3;--ink:#062c3a;--card:#d8f3fc}
+.f textarea{min-height:150px;resize:vertical;line-height:1.4}
+#leaf{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 36px #062c3a2e;max-width:560px}
+#top{background:#e8432f;color:#fff;padding:14px 26px;font-size:22px;font-weight:700;display:flex;justify-content:space-between}#day{font-size:clamp(120px,19vw,210px);line-height:.86;font-weight:700;letter-spacing:-.07em;padding:26px 26px 6px}#when{font-size:28px;font-weight:700;padding:0 26px;letter-spacing:-.02em}
+.edit{padding:4px 26px 28px}.edit .f input,.edit .f select{background:#eaf7fc}.row{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}.go{display:grid;gap:10px;margin-top:20px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Chat to Calendar</h1>
+    <p class="sub">Paste a message. Get a calendar event, so your phone does the reminding.</p>
+    <label class="f">The message<textarea id="msg" placeholder="kal shaam 5 baje dentist"></textarea></label>
+    <h2>Try one</h2><div class="opts" id="eg"><button>Lunch on Friday 1pm at Haveli</button><button>Kal shaam 5 baje dentist</button><button>Call the bank in 2 hours</button></div>
+    <p class="state" id="state" role="status"></p>
+  </section>
+  <section id="leaf">
+    <div id="top"><span id="mon"></span><span id="wk"></span></div><div id="day"></div><p id="when"></p>
+    <div class="edit"><label class="f">What<input id="what"></label><div class="row"><label class="f">Date<input id="date" type="date"></label><label class="f">Time<input id="time" type="time"></label></div><div class="row"><label class="f">Remind me<select id="rem"><option value="0">At the time</option><option value="15">15 minutes before</option><option value="60" selected>1 hour before</option><option value="1440">1 day before</option></select></label><label class="f">Lasts<select id="len"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select></label></div>
+    <div class="go"><button class="main" id="ics">Add to my calendar</button><a class="main two" id="goog" target="_blank" rel="noopener">Open in Google Calendar</a></div></div>
+  </section>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="cal.js"></script>
+</body>
+</html>

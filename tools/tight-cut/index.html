@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tight Cut: recording in, same recording without the pauses out</title>
+<meta name="description" content="Drop in a voice note, podcast or talking video and get the audio back with every long pause removed. Works on your device, nothing is uploaded.">
+<meta property="og:title" content="Tight Cut"><meta property="og:description" content="Recording in. Same recording without the pauses, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/tight-cut/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/tight-cut/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#17181c">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#17181c;--ink:#d8f64b;--card:#2a2c33}body{color:#f3f5ea}.main{color:#17181c}.main.two{color:#f3f5ea}.opts button{color:#f3f5ea}.opts button[aria-pressed=true]{color:#17181c}
+#wave{width:100%;height:clamp(200px,38vh,380px);display:block;cursor:pointer}
+#nums{display:flex;gap:clamp(24px,5vw,64px);flex-wrap:wrap;margin-bottom:18px}#nums b{display:block;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}#nums div:last-child b{color:var(--ink)}
+.play{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Tight Cut</h1>
+    <p class="sub">Recording in. Same recording without the pauses, out.</p>
+    <label class="main"><span>Choose audio or video</span><input class="sr" id="file" type="file" accept="audio/*,video/*"></label>
+    <h2>How tight</h2><div class="opts" id="gap"><button value="0.45" aria-pressed="false">Relaxed</button><button value="0.25" aria-pressed="true">Natural</button><button value="0.12" aria-pressed="false">Fast</button></div>
+    <h2>What counts as silence</h2><div class="opts" id="cut"><button value="0.22" aria-pressed="false">Only silence</button><button value="0.36" aria-pressed="true">Normal</button><button value="0.52" aria-pressed="false">Breaths too</button></div>
+    <button class="main" id="save" style="margin-top:20px" disabled>Download audio (WAV)</button>
+    <p class="state" id="state" role="status">This is an example. The recording stays on your device.</p>
+  </section>
+  <section>
+    <div id="nums"><div><b id="was"></b>before</div><div><b id="is"></b>after</div></div>
+    <canvas id="wave" role="img" aria-label="Sound wave. Removed pauses are dark, kept speech is bright."></canvas>
+    <div class="play"><button class="main two" id="old">Play original</button><button class="main" id="new">Play tight cut</button></div>
+  </section>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="cut.js"></script>
+</body>
+</html>

@@ -7,6 +7,16 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | Tool | What it does |
 |---|---|
 | [Split Bill](tools/split-bill) | Photograph a receipt, tap who had what, send everyone their exact share. The photo is read on your device |
+| [Paper Scrap](tools/paper-scrap) | Turn a photo into a crumpled paper ball that opens into it. Exports a ProRes 4444 clip with a clear background for DaVinci Resolve, Premiere and Final Cut |
+| [Catalogue Maker](tools/catalogue-maker) | Product photos, names and prices to a PDF catalogue with WhatsApp order buttons |
+| [Any QR](tools/any-qr) | UPI, Wi-Fi, WhatsApp or link to a print-ready QR sign that never expires |
+| [Clean Scan](tools/clean-scan) | Phone photos of pages to one flat, shadow-free PDF |
+| [Chat to Calendar](tools/chat-to-calendar) | Paste a message in English, Hindi or Hinglish and get a calendar event with a reminder |
+| [Under KB](tools/under-kb) | The best looking version of a photo under 20, 50 or any number of KB, at exact pixels if a form asks |
+| [Passport Sheet](tools/passport-sheet) | Exact-size passport photos on a 4×6 or A4 sheet with cutting lines |
+| [Tight Cut](tools/tight-cut) | Remove the pauses from a recording |
+| [Sign Lift](tools/sign-lift) | Photo of a signature to a transparent PNG |
+| [Every Size](tools/every-size) | One photo cropped for eleven social media sizes, in one ZIP |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
@@ -16,20 +26,21 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 
 ## Privacy
 
-Everything runs in your browser. No analytics, no accounts, no outside requests. Some tools save your last entry in your own browser's storage. The one exception is Nudge Dial's WhatsApp button, which opens WhatsApp with your message when you press it.
+Everything runs in your browser. No analytics, no accounts, no outside requests. Some tools save your last entry in your own browser's storage. The exceptions are buttons that open another app when you press them: WhatsApp in Nudge Dial and Split Bill, and Google Calendar in Chat to Calendar.
 
 ## Run it
 
 There is nothing to install or build. Open any `index.html`, or:
 
 ```
-python3 -m http.server 8815
+python3 dev/serve.py
 ```
 
 ## Tests
 
 ```
 node test.js                       # the maths and wording
+node dev/prores.mjs                # reads Paper Scrap's clip back with ffmpeg
 node dev/check.mjs /tmp/shots      # uses every tool in Chrome, desktop and phone (needs the server above)
 ```
 
@@ -41,4 +52,4 @@ Word Bill uses 238 words a minute, the average silent reading speed for English 
 
 ## Licence
 
-Code: MIT. Receipt reading uses [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), bundled in `tools/split-bill/ocr`. Fonts in `shared/fonts` (Baloo 2, Funnel Display, Manrope): SIL Open Font License 1.1, subset to Latin.
+Code: MIT. Receipt reading uses [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), bundled in `tools/split-bill/ocr`. QR codes use [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT). Fonts in `shared/fonts` (Baloo 2, Funnel Display, Manrope): SIL Open Font License 1.1, subset to Latin.

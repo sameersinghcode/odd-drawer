@@ -29,4 +29,22 @@ A.deepEqual(r.items, [{ name: 'Paneer Tikka', amt: 32000 }, { name: '2 × Masala
 A.equal(b.parse('Butter Naan           El 50.00 200.00').items[0].name, 'Butter Naan');
 A.deepEqual(b.share(100, [1, 1, 1]), [34, 33, 33]); A.equal(sum(b.share(-1001, [3, 0, 4])), -1001);
 for (let i = 0; i < 300; i++) { const n = 2 + i % 6, its = Array.from({ length: 1 + i % 9 }, (_, k) => ({ amt: 1 + (i * 7919 + k * 104729) % 90000, who: [k % n, (k * 3) % n].filter((v, j, a) => a.indexOf(v) === j) })), w = b.work(its, [{ amt: i * 13 - 900 }], n, i % 2); A.equal(sum(w.each), w.bill + w.ext); } // shares always equal the bill
-console.log('all tools ok');
+
+const c = L('chat-to-calendar'), at = new Date(2026, 11, 24, 14, 0), when = m => { const r = c.read(m, at), d = r.at; return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${c.pad(d.getMinutes())} ${r.title}`; };
+for (const [m, w] of [['Lunch on Friday 1pm at Haveli', '12/25 13:00 Lunch at Haveli'], ['Kal shaam 5 baje dentist', '12/25 17:00 Dentist'], ['कल सुबह 10 बजे डॉक्टर', '12/25 10:00 डॉक्टर'], ['Site visit 3/1 at 4', '1/3 16:00 Site visit'], ['Call the bank in 2 hours', '12/24 16:00 Call the bank'], ['parson raat 9 baje dinner', '12/26 21:00 Dinner'], ['raat 12 baje cake', '12/25 0:00 Cake'], ['exam monday 9:30 to 11:30 am', '12/28 9:30 Exam'], ['flight 15 Jan 2027 06:45', '1/15 6:45 Flight'], ['pay rent on 5th', '1/5 10:00 Pay rent']]) A.equal(when(m), w);
+A(!c.read('Buy 2 milk packets', at).time); for (const l of c.ics({ title: 'कॉल, '.repeat(30), at, len: 60, remind: 15, note: 'a;b\nc' }, 'x', at).split('\r\n')) A(Buffer.byteLength(l) <= 75);
+
+const q = L('any-qr'); A.equal(q.make('upi', { id: 'ab@bank', name: 'Ram & Co', amt: '1,200' }).text, 'upi://pay?pa=ab@bank&pn=Ram%20%26%20Co&am=1200.00&cu=INR'); A(q.make('upi', { id: 'nope' }).error); A(q.make('upi', { id: 'ab@bank', amt: '-5' }).error);
+A.equal(q.make('wifi', { ssid: 'A;B', pass: 'p"1' }).text, 'WIFI:T:WPA;S:A\\;B;P:p\\"1;;'); A.equal(q.make('wa', { num: '98765 43210' }).text, 'https://wa.me/919876543210'); A.equal(q.make('link', { url: 'a.com/x?y=1' }).text, 'https://a.com/x?y=1'); A.equal(q.make('link', { url: 'hello there' }).text, 'hello there');
+
+const z = L('every-size'); A.deepEqual(z.crop(1000, 500, 100, 100, 0, .5), [0, 0, 500, 500]); A.deepEqual(z.crop(1000, 500, 100, 100, .9, .5), [500, 0, 500, 500]);
+const v = L('clean-scan'), f = v.warp([[0, 0], [10, 0], [12, 20], [-2, 20]]); for (const [i, u] of [[0, [0, 0]], [1, [1, 0]], [2, [1, 1]], [3, [0, 1]]]) f(...u).forEach((x, k) => A(Math.abs(x - [[0, 0], [10, 0], [12, 20], [-2, 20]][i][k]) < 1e-9)); A.deepEqual(v.shape([[0, 0], [100, 0], [100, 140], [0, 140]], 1754), [1240, 1754]);
+{ const G = new Uint8Array(100 * 80).fill(40); for (let y = 20; y < 60; y++) for (let x = 25; x < 75; x++) G[y * 100 + x] = 220; v.corners(G, 100, 80).forEach((p, i) => { A(Math.abs(p[0] - [.25, .75, .75, .25][i]) < .02 && Math.abs(p[1] - [.25, .25, .75, .75][i]) < .02); }); for (let y = 0; y < 80; y++) for (let x = 0; x < 100; x++) G[y * 100 + x] *= 1.1 - Math.hypot(x - 50, y - 40) / 62; v.corners(G, 100, 80).forEach((p, i) => { A(Math.abs(p[0] - [.25, .75, .75, .25][i]) < .02 && Math.abs(p[1] - [.25, .25, .75, .75][i]) < .02, 'shadowed corners'); }); A.equal(v.corners(new Uint8Array(8000).fill(9), 100, 80)[0][0], .03); }
+
+const k = L('tight-cut'), R = 8000, tone = new Float32Array(R * 6); for (let i = 0; i < tone.length; i++) { const t = i / R; tone[i] = (t > 1 && t < 2) || (t > 4 && t < 5) ? Math.sin(i * .3) * .5 : Math.sin(i * 7.7) * .001; }
+const ps = k.keep(tone, R, .2), secs = ps.reduce((a, [x, y]) => a + y - x, 0) / R; A.equal(ps.length, 2); A(secs > 2.2 && secs < 2.6); A.deepEqual(k.keep(new Float32Array(R), R), [[0, R]]); A.equal(k.join([tone], ps, R)[0].length, Math.round(secs * R)); A.equal(k.wav([tone, tone], R).length, 44 + tone.length * 4);
+const pp = L('passport-sheet'); for (const pa of ['4x6', 'a4']) for (const [, w1, h1] of pp.KINDS) { const y = pp.layout(pa, w1, h1); A(y.at.length >= 2); for (const [a, b1] of y.at) A(a >= 2.9 && b1 >= 2.9 && a + w1 <= y.W - 2.9 && b1 + h1 <= y.H - 2.9); }
+const kb = L('under-kb'), fake = async (s, q1) => Math.round(9e5 * s * s * q1 * q1 + 700); (async () => {
+  for (const m of [2e4, 5e4, 2e5, 5e6]) { const r = await kb.best(fake, m); A(await fake(r.s, r.q) <= m); A(m > 9e5 || await fake(r.s, r.q) > m * .8); } A.equal(await kb.best(fake, 600, true), null);
+  console.log('all tools ok');
+})();

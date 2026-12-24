@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Under KB: any photo in, a file under the limit out</title>
+<meta name="description" content="Online form wants a photo under 50 KB? Pick the limit and get the best looking photo that fits. For exam, passport, visa and job forms. Nothing is uploaded.">
+<meta property="og:title" content="Under KB"><meta property="og:description" content="Any photo in. A file under the form’s limit, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/under-kb/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/under-kb/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2246e0">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#2246e0;--ink:#fff;--card:#1835b3}
+.main.two{color:#fff}#kb{max-width:170px;color:#fff}.px{display:grid;grid-template-columns:1fr 1fr;gap:12px}.px input::placeholder{color:#ffffffb0}
+#big{font-size:clamp(90px,17vw,240px);line-height:.85;font-weight:700;letter-spacing:-.07em;font-variant-numeric:tabular-nums}#big small{font-size:.32em;letter-spacing:-.03em;margin-left:.12em}#info{font-size:20px;margin:14px 0 24px}#prev{max-width:100%;max-height:46vh;display:block;border-radius:10px;background:#fff}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Under KB</h1>
+    <p class="sub">Any photo in. The best looking file under the form’s limit, out.</p>
+    <label class="main"><span>Choose a photo</span><input class="sr" id="file" type="file" accept="image/*"></label>
+    <h2>The limit</h2><div class="opts" id="lim"><button value="20" aria-pressed="false">20 KB</button><button value="50" aria-pressed="true">50 KB</button><button value="100" aria-pressed="false">100 KB</button><button value="200" aria-pressed="false">200 KB</button></div>
+    <label class="f">Or type it (KB)<input id="kb" type="number" min="5" max="20000" inputmode="numeric"></label>
+    <h2>Exact pixels, if the form asks</h2><div class="px"><label class="f" style="margin:0">Width<input id="w" type="number" min="20" max="6000" inputmode="numeric" placeholder="Any"></label><label class="f" style="margin:0">Height<input id="h" type="number" min="20" max="6000" inputmode="numeric" placeholder="Any"></label></div>
+    <button class="main" id="save" style="margin-top:20px">Download JPG</button>
+    <p class="state" id="state" role="status">This is an example. Your photo is never uploaded.</p>
+  </section>
+  <section><div id="big" aria-live="polite"></div><p id="info"></p><img id="prev" alt="Preview of the smaller photo"></section>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="kb.js"></script>
+</body>
+</html>

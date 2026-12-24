@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passport Sheet: one photo in, a printable sheet of passport photos out</title>
+<meta name="description" content="Line up your photo once and print a 4×6 or A4 sheet of exact-size passport photos with cutting lines. India, US, UK, Schengen and PAN sizes. Nothing is uploaded.">
+<meta property="og:title" content="Passport Sheet"><meta property="og:description" content="One photo in. A printable sheet of passport photos out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/passport-sheet/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/passport-sheet/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#b7e06a">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#b7e06a;--ink:#1a2b06;--card:#e4f6c4}
+@media(min-width:861px){main{grid-template-columns:minmax(0,360px) minmax(0,1fr)}}.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}.work h2{margin-top:0}
+#box{position:relative;touch-action:none;cursor:grab;user-select:none}#box canvas,#sheet{width:100%;display:block;background:#fff}#sheet{box-shadow:0 16px 30px #1a2b0633}#box svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}@media(max-width:1000px){.work{grid-template-columns:minmax(0,1fr)}#box{max-width:340px}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Passport Sheet</h1>
+    <p class="sub">One photo in. A printable sheet of passport photos out.</p>
+    <label class="main"><span>Choose a photo</span><input class="sr" id="file" type="file" accept="image/*"></label>
+    <label class="f">Photo size<select id="kind"></select></label>
+    <h2>Paper</h2><div class="opts" id="paper"><button value="4x6" aria-pressed="true">4 × 6 inch</button><button value="a4" aria-pressed="false">A4</button></div>
+    <button class="main" id="pdf" style="margin-top:20px">Download to print (PDF)</button><button class="main two" id="jpg" style="margin-top:10px">Download one photo (JPG)</button>
+    <p class="state" id="state" role="status">Print at 100% size, never “fit to page”. Check your office’s own photo rules too.</p>
+  </section>
+  <div class="work">
+    <section><h2>Drag to line up the face</h2><div id="box" tabindex="0" role="application" aria-label="Photo. Drag or use the arrow keys to move it, plus and minus to zoom."><canvas id="one"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse id="oval" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/><ellipse id="oval2" fill="none" stroke="#1a2b06" stroke-width="2" stroke-dasharray="7 7" vector-effect="non-scaling-stroke"/></svg></div><label class="f">Zoom<input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label></section>
+    <section><h2 id="count"></h2><canvas id="sheet" role="img" aria-label="Preview of the printed sheet"></canvas></section>
+  </div>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="pass.js"></script>
+</body>
+</html>

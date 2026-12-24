@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Size: one photo in, every social media size out</title>
+<meta name="description" content="Drop in one photo, tap the part that matters, and get it cropped for Instagram, YouTube, X, LinkedIn and WhatsApp in one ZIP. Nothing is uploaded.">
+<meta property="og:title" content="Every Size"><meta property="og:description" content="One photo in. Every social media size out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/every-size/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/every-size/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff8f45">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ff8f45;--ink:#2a1000;--card:#ffd2b0}
+#pick{position:relative;display:block;width:100%;border:0;padding:0;background:none;cursor:crosshair;margin-top:18px}#pick canvas{width:100%;display:block;border-radius:12px}#dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px var(--ink);pointer-events:none}
+#all{display:flex;flex-wrap:wrap;gap:20px 18px;align-items:flex-end;list-style:none;padding:0}#all canvas{display:block;height:auto;border-radius:6px}#all label{display:block;cursor:pointer;font-weight:600;font-size:15px;line-height:1.25}#all input{width:20px;height:20px;accent-color:var(--ink);vertical-align:-4px;margin-right:6px}#all li:has(input:not(:checked)) canvas{opacity:.25}small{font-weight:400;font-size:14px;display:block}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Every Size</h1>
+    <p class="sub">One photo in. Every social media size out.</p>
+    <label class="main"><span>Choose a photo</span><input class="sr" id="file" type="file" accept="image/*"></label>
+    <button id="pick" aria-label="Tap the part of the photo that must stay in view"><canvas id="src"></canvas><span id="dot"></span></button>
+    <p class="state" id="state" role="status">Tap the part that must stay in every crop.</p>
+    <div class="opts" id="mode"><button value="crop" aria-pressed="true">Fill</button><button value="fit" aria-pressed="false">Show whole photo</button></div>
+    <button class="main" id="save" style="margin-top:16px">Download all (ZIP)</button>
+  </section>
+  <ul id="all"></ul>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="sizes.js"></script>
+</body>
+</html>

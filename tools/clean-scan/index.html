@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean Scan: phone photo of a page in, flat clean PDF out</title>
+<meta name="description" content="Take photos of paper pages and get one straight, clean, small PDF. Shadows removed, edges found for you. Nothing is uploaded.">
+<meta property="og:title" content="Clean Scan"><meta property="og:description" content="Phone photo of a page in. Flat, clean PDF out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/clean-scan/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/clean-scan/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#d5dbe6">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#d5dbe6;--ink:#1c2440;--card:#fff;--font:Manrope,system-ui,sans-serif}h1{font-weight:800}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.work h2{margin-top:0}
+.crop{position:relative;touch-action:none;user-select:none}.crop canvas,#out{width:100%;display:block;border-radius:4px}#out{background:#fff;box-shadow:0 14px 30px #1c244030}
+.crop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.crop polygon{fill:#ff4b3e22;stroke:#ff4b3e;stroke-width:3;vector-effect:non-scaling-stroke}
+.h{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:0;background:radial-gradient(#ff4b3e 0 10px,#fff 11px 14px,#0000 15px);cursor:grab;touch-action:none}
+#pages{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;padding:0;list-style:none}#pages li{position:relative}#pages button.p{border:3px solid #0000;padding:0;background:none;border-radius:6px}#pages button.p[aria-current=true]{border-color:#ff4b3e}#pages img{height:120px;display:block;border-radius:3px;background:#fff}
+.del{position:absolute;right:-8px;top:-8px;width:34px;height:34px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px}
+#tools{margin-top:18px}@media(max-width:600px){.work{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Clean Scan</h1>
+    <p class="sub">Phone photo of a page in. Flat, clean PDF out.</p>
+    <label class="main"><span>Add page photos</span><input class="sr" id="file" type="file" accept="image/*" multiple></label>
+    <button class="link" id="demo">Try an example</button>
+    <div id="tools" hidden>
+      <h2>Look</h2><div class="opts" id="look"><button value="clean" aria-pressed="true">Clean colour</button><button value="ink" aria-pressed="false">Black ink</button><button value="photo" aria-pressed="false">As shot</button></div>
+      <button class="link" id="turn">Turn the page</button>
+      <button class="main" id="save">Download PDF</button>
+    </div>
+    <p class="state" id="state" role="status">Your pages stay on this device and are never uploaded.</p>
+  </section>
+  <section id="desk" hidden>
+    <div class="work"><div><h2>Drag the dots to the page corners</h2><div class="crop" id="crop"><canvas id="src"></canvas><svg preserveAspectRatio="none"><polygon id="poly"/></svg></div></div><div><h2 id="which">Your page</h2><canvas id="out"></canvas></div></div>
+    <ul id="pages"></ul>
+  </section>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="scan.js"></script>
+</body>
+</html>

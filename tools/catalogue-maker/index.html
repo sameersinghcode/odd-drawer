@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue Maker: product photos and prices in, PDF catalogue out</title>
+<meta name="description" content="Add product photos, type names and prices, and get a clean PDF catalogue for WhatsApp. Every product has an order button that opens your chat.">
+<meta property="og:title" content="Catalogue Maker"><meta property="og:description" content="Product photos and prices in. WhatsApp-ready PDF catalogue out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/catalogue-maker/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/catalogue-maker/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#cdbbfa">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#cdbbfa;--ink:#22104a;--card:#eee7ff}
+#list{list-style:none;padding:0;display:grid;gap:10px;margin-top:14px}#list li{display:grid;grid-template-columns:64px minmax(0,1fr) 34px;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px}#list img{width:64px;height:80px;object-fit:cover;border-radius:8px}#list input{width:100%;border:0;background:#fff;border-radius:8px;padding:8px 10px;font-size:16px;font-weight:600;margin:2px 0}#list button{border:0;background:none;font-size:22px;height:44px}
+#book{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}#book canvas{width:100%;display:block;border-radius:8px;box-shadow:0 12px 24px #22104a2b}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Catalogue Maker</h1>
+    <p class="sub">Product photos and prices in. A PDF your customers can order from, out.</p>
+    <label class="f">Shop name<input id="shop" maxlength="40" placeholder="Your shop"></label>
+    <label class="f">WhatsApp number with country code<input id="num" inputmode="tel" placeholder="91 98765 43210"></label>
+    <h2>Products on a page</h2><div class="opts" id="per"><button value="1" aria-pressed="true">One big</button><button value="4" aria-pressed="false">Four</button></div>
+    <label class="main" style="margin-top:18px"><span>Add product photos</span><input class="sr" id="file" type="file" accept="image/*" multiple></label>
+    <ul id="list"></ul>
+    <p class="state" id="state" role="status">Photos stay on this device and are never uploaded.</p>
+    <button class="main" id="save">Download catalogue (PDF)</button>
+  </section>
+  <section id="book" aria-label="Preview"></section>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="book.js"></script>
+</body>
+</html>

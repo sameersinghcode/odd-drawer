@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Scrap: turn a photo into an unfolding paper clip</title>
+<meta name="description" content="Drop in a photo and get a video of a crumpled paper ball opening into it, with a see-through background. Ready for DaVinci Resolve, Premiere and Final Cut.">
+<meta property="og:title" content="Paper Scrap"><meta property="og:description" content="Photo in. Crumpled paper clip with no background, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/paper-scrap/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/paper-scrap/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#17614a">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#17614a;--ink:#f7f2e4;--card:#0f4a38}
+body{background:#17614a linear-gradient(#ffffff17 1px,#0000 1px) 0 0/100% 28px;background-image:linear-gradient(#ffffff14 1px,#0000 1px),linear-gradient(90deg,#ffffff14 1px,#0000 1px);background-size:28px 28px}
+#view{width:100%;max-height:calc(100dvh - 120px);min-height:300px;object-fit:contain;display:block;filter:drop-shadow(0 18px 14px #0006);cursor:pointer}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Odd Drawer</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main>
+  <section>
+    <h1>Paper Scrap</h1>
+    <p class="sub">Photo in. A paper ball that opens into it, out. No background, so it drops straight on your timeline.</p>
+    <label class="main"><span>Choose a photo</span><input class="sr" id="file" type="file" accept="image/*"></label>
+    <h2>Move</h2><div class="opts" id="way"><button value="open" aria-pressed="true">Open up</button><button value="shut" aria-pressed="false">Crumple away</button></div>
+    <h2>Clip size</h2><div class="opts" id="size"><button value="1080x1920" aria-pressed="false">Vertical</button><button value="1080x1080" aria-pressed="false">Square</button><button value="1920x1080" aria-pressed="true">Wide</button></div>
+    <button class="link" id="again">Crumple it differently</button>
+    <button class="main two" id="save">Download clip</button><progress id="bar" max="1" hidden></progress>
+    <p class="state" id="state" role="status">ProRes 4444 .mov with a clear background, for DaVinci, Premiere and Final Cut. Your photo never leaves this device.</p>
+    <button class="link" id="still">Download the torn photo as a PNG</button>
+  </section>
+  <canvas id="view" role="img" aria-label="Preview of the paper opening. Click to replay."></canvas>
+</main>
+<script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="prores.js"></script><script src="paper.js"></script>
+</body>
+</html>
