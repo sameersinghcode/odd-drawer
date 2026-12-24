@@ -14,5 +14,11 @@ const Media = (() => {
     out.addVideoTrack(vs, { frameRate: 24 }); out.addAudioTrack(as); await out.start();
     for (let i = 0; i < 144; i++) { const t = i / 144; c.fillStyle = '#ffcf6b'; c.fillRect(0, 0, W, H); c.fillStyle = '#ff6f4e'; c.beginPath(); c.arc(130 + t * 700, 330 - Math.sin(t * Math.PI) * 210, 74, 0, 7); c.fill(); [['#2f8f83', 360, 46, 210], ['#1d5c63', 430, 34, 150], ['#12343b', 492, 18, 110]].forEach(([f, y, a, l], n) => { c.fillStyle = f; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 8) c.lineTo(x, y + Math.sin(x / l + n * 2 + t * (n + 1) * 1.6) * a); c.lineTo(W, H); c.fill(); }); c.fillStyle = '#12343b'; for (let b = 0; b < 3; b++) { const x = 220 + b * 90 + t * 300, y = 130 + b * 34, f = Math.sin(i * .6 + b) * 14; c.lineWidth = 6; c.strokeStyle = '#12343b'; c.beginPath(); c.moveTo(x - 26, y - f); c.quadraticCurveTo(x - 10, y - 6, x, y + 6); c.quadraticCurveTo(x + 10, y - 6, x + 26, y - f); c.stroke(); } await vs.add(i / 24, 1 / 24); }
     await as.add(ab); await out.finalize(); return new File([out.target.buffer], 'example.mp4', { type: 'video/mp4' }); }
-  return { js, is, isVideo, size, clock, open, aac, mp3, convert, example, at };
+  // A canvas that plays a video with something drawn on it. draw() paints one frame; length() is in seconds.
+  function player({ vid, play, seek, time, draw, length }) {
+    const paint = () => { if (vid.readyState < 2) return; draw(); if (!seek.matches(':active')) seek.value = vid.currentTime; seek.ariaValueText = clock(vid.currentTime); time.textContent = `${clock(vid.currentTime)} / ${clock(length())}`; }, loop = () => { paint(); if (!vid.paused) requestAnimationFrame(loop); };
+    vid.onloadedmetadata = () => { seek.max = length(); vid.currentTime = .01; }; vid.onplay = () => { play.textContent = 'Pause'; loop(); }; vid.onpause = () => { play.textContent = 'Play'; paint(); }; vid.onseeked = vid.onloadeddata = paint; seek.oninput = () => (vid.currentTime = +seek.value); play.onclick = () => vid.paused ? vid.play().catch(() => {}) : vid.pause();
+    return paint;
+  }
+  return { player, js, is, isVideo, size, clock, open, aac, mp3, convert, example, at };
 })();

@@ -1,0 +1,36 @@
+let file, info, parts = [], lines = [], sample = true, job = 0, hold = {}, style = { look: 'white', big: 1, place: 'bottom' }, now = -1, next = 0;
+const say = t => ($('#state').textContent = t), vid = $('#vid'), cv = $('#view'), ctx = cv.getContext('2d'), list = $('#list'), text = $('#text'), base = () => file.name.replace(/\.\w+$/, '');
+const paint = Media.player({ vid, play: $('#play'), seek: $('#seek'), time: $('#time'), length: () => info?.dur || 0, draw() { ctx.drawImage(vid, 0, 0, cv.width, cv.height); const n = Subs.at(lines, vid.currentTime); if (n >= 0) Subs.draw(ctx, cv.width, cv.height, lines[n].text, style); if (n !== now) { now = n; [...list.children].forEach((li, i) => li.classList.toggle('on', i === n)); if (n >= 0 && !vid.paused) { const b = list.children[n]; list.scrollTop = b.offsetTop - list.offsetTop - 60; } } } });
+function times() { Subs.spread(lines, parts, info?.dur || 1); [...list.children].forEach((li, i) => { const b = li.firstChild; b.textContent = Media.clock(lines[i].start); b.ariaLabel = `Line ${i + 1} starts at ${Media.clock(lines[i].start)}. Play from here`; li.classList.toggle('set', lines[i].set); }); next = Math.min(next, lines.length); $('#tap').textContent = !lines.length ? 'Type your lines first' : next < lines.length ? `Line ${next + 1} starts now` : 'Go back to line 1'; $('#tap').disabled = !lines.length; $('#save').disabled = $('#srt').disabled = !file || !lines.length; now = -2; paint(); }
+function put(n) { Subs.place(lines, n, Math.min(vid.currentTime, info.dur - .1)); next = n + 1; times(); }
+function show() { // one row for each line
+  list.replaceChildren(...lines.map((l, i) => { const li = document.createElement('li'), t = document.createElement('button'), s = document.createElement('input'), b = document.createElement('button'); t.className = 't'; t.onclick = () => { vid.currentTime = l.start + .01; next = i + 1; times(); vid.play().catch(() => {}); }; s.value = l.text; s.ariaLabel = `Line ${i + 1}`; s.oninput = () => { l.text = s.value.trim(); text.value = lines.map(x => x.text).join('\n'); now = -2; paint(); }; s.onchange = () => { if (!l.text) typed(); }; b.textContent = 'Start here'; b.ariaLabel = `Line ${i + 1} starts here`; b.onclick = () => put(i); li.append(t, s, b); return li; })); times();
+}
+function typed() { lines = Subs.keep(lines, Subs.read(text.value)); show(); } text.oninput = typed;
+$('#tap').onclick = () => { if (next < lines.length) return put(next); next = 0; vid.currentTime = 0; times(); };
+$('#again').onclick = () => { lines.forEach(l => (l.set = false)); next = 0; times(); say('Lines are spread over the sound again.'); };
+async function listen(i, me) { // where there is sound, at a low rate so long videos stay light
+  if (!i.a) return [[0, i.dur]]; const R = 8000, d = new Float32Array(Math.ceil(i.dur * R) + 1); for await (const { buffer: b, timestamp: t } of new i.m.AudioBufferSink(i.a).buffers()) { if (me !== job) return []; const ch = Array.from({ length: b.numberOfChannels }, (_, k) => b.getChannelData(k)), k = b.sampleRate / R; for (let n = Math.max(0, -Math.round(t * R)), o = Math.round(t * R), e = Math.floor(b.length / k); n < e && o + n < d.length; n++) { let s = 0, q = 0; for (let j = Math.floor(n * k); j < (n + 1) * k && j < b.length; j++) { for (const c of ch) s += c[j]; q++; } d[o + n] = s / ch.length / Math.max(1, q); } }
+  return Cut.keep(d, R, .3).map(([a, b]) => [a / R, Math.min(i.dur, b / R)]);
+}
+async function use(f, ex) {
+  if (!$('#bar').hidden) return say('Still making the last one. Press Stop first.'); say('Opening…');
+  try {
+    const i = await Media.open(f); if (!i.v) throw Error('There is no picture in this file.'); if (ex && !sample) return; const me = ++job, k = Math.min(1, 1280 / Math.max(i.w, i.h)); file = f; info = i; cv.width = Math.round(i.w * k); cv.height = Math.round(i.h * k); vid.pause(); URL.revokeObjectURL(vid.src); vid.src = URL.createObjectURL(f);
+    if (!ex && sample) { sample = false; if (text.value === EX) text.value = ''; } lines = Subs.read(text.value).map(t => ({ text: t, start: 0, set: false })); next = 0; parts = [[0, i.dur]]; show(); say('Listening for speech…'); let deaf; const p = await listen(i, me).catch(() => { deaf = true; return [[0, i.dur]]; }); if (me !== job) return; parts = p; times(); say(ex ? 'This is an example. Choose your own video.' : deaf ? 'The sound could not be read, so lines are spread evenly. Set each start yourself.' : i.a ? 'Ready. Type or paste your lines.' : 'Ready. This video has no sound, so lines are spread evenly.');
+  } catch (e) { say(e.message); }
+}
+Files.pick($('#look'), v => { style.look = v; paint(); }); Files.pick($('#big'), v => { style.big = +v; paint(); }); Files.pick($('#place'), v => { style.place = v; paint(); });
+$('#srt').onclick = () => { Files.save(new Blob(['\ufeff' + Subs.srt(lines.filter(l => l.text))], { type: 'application/x-subrip' }), base() + '.srt'); say('Saved the caption file.'); };
+$('#save').onclick = async () => {
+  const s = $('#save'); if (!$('#bar').hidden) { hold.off = true; hold.stop?.(); return; } const mine = hold = {}, L = lines.filter(l => l.text).map(l => ({ ...l })), look = { ...style }, t0 = performance.now(), fps = Math.min(60, info.fps || 30), k = Math.min(1, 1920 / Math.max(info.w, info.h)), W = Reel.even(info.w * k), H = Reel.even(info.h * k), out = Files.canvas(W, H), c = out.getContext('2d'), name = base() + '-captions.mp4';
+  vid.pause(); $('#bar').hidden = false; $('#bar').value = 0; s.textContent = 'Stop';
+  try {
+    const codec = await Media.aac(), o = await Media.convert(file, 'mp4', { video: { codec: 'avc', frameRate: fps, bitrate: Reel.rate(W, H, fps, file.size * 8 / info.dur), forceTranscode: true, allowTransformationMetadata: false, processedWidth: W, processedHeight: H, process: x => { x.draw(c, 0, 0, W, H); const n = Subs.at(L, x.timestamp + .001); if (n >= 0) Subs.draw(c, W, H, L[n].text, look); return out; } }, audio: { codec, bitrate: 192000 } }, x => { if (mine.off) return mine.stop?.(); $('#bar').value = x; const left = (performance.now() - t0) / 1000 / Math.max(.02, x) * (1 - x); say(`${Math.round(x * 100)}% done${x > .05 ? `, about ${left < 60 ? Math.ceil(left) + ' seconds' : Math.ceil(left / 60) + ' min'} left` : ''}. Keep this page open.`); }, mine);
+    if (mine.off) throw Error('cancel'); Files.save(o, name); say(`Saved: ${W} × ${H}, ${Media.size(o.size)}.${info.a && codec !== 'aac' ? ' This browser could only make Opus sound, which some phones do not play. Chrome or Safari is safer.' : ''}`);
+  } catch (e) { say(mine.off || /cancel/i.test(e?.name + e?.message) ? 'Stopped.' : e.message || 'That did not work. Try a shorter video.'); }
+  $('#bar').hidden = true; s.textContent = 'Download video';
+};
+vid.onerror = () => { if (vid.src) say('This browser cannot play this video. Try Chrome or Safari.'); };
+const EX = 'The sun is up\nचलो बाहर चलते हैं\nand the hills are waiting'; text.value = EX; typed(); document.fonts.load('600 40px Hind', 'aनमस्ते').then(() => { now = -2; paint(); });
+Files.take($('#file'), ([f]) => use(f), Media.isVideo); Media.example().then(f => sample && use(f, true).then(() => { if (sample) vid.currentTime = lines[1].start + .4; })).catch(() => say('Choose a video to start.'));

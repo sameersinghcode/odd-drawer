@@ -1,5 +1,5 @@
 // Every tool, the words people use for it, and the files it takes. The home page search and "More tools" links read this.
-// takes: image, images (several at once), pdf, pdfs, video, audio, text. The first tools listed for a file are the likeliest.
+// takes: image, images (several at once), pdf, pdfs, video, videos, audio, text. The first tools listed for a file are the likeliest.
 const Tools = (() => {
   const T = (slug, name, group, takes, words) => ({ slug, name, group, takes: takes.split(' ').filter(Boolean), words });
   const ALL = [
@@ -9,9 +9,9 @@ const Tools = (() => {
     T('passport-sheet', 'Passport Sheet', 'photo', 'image', 'passport size photo visa id print 35x45 2x2 stamp size 4x6 a4 sheet studio पासपोर्ट फोटो'),
     T('every-size', 'Every Size', 'photo', 'image', 'resize crop social media instagram youtube thumbnail linkedin facebook whatsapp dp story reel banner cover dimensions ratio post'),
     T('split-bill', 'Split Bill', 'shop', 'image', 'split receipt restaurant hotel dinner lunch friends share divide equally tip tax who owes hisab khana party trip expense बिल हिसाब'),
-    T('photo-to-table', 'Photo to Table', 'paper', 'image', 'excel spreadsheet sheet table csv xlsx ocr extract text list photo to excel image to excel price list stock list convert google sheets एक्सेल'),
+    T('photo-to-table', 'Photo to Table', 'paper', 'image', 'excel spreadsheet sheet table csv xlsx ocr extract text list photo to excel image to excel price list convert google sheets एक्सेल'),
     T('paper-scrap', 'Paper Scrap', 'video', 'image', 'paper crumple crumpled torn animation transparent clip overlay davinci premiere final cut video editing edit effect mov prores collage'),
-    T('sign-lift', 'Sign Lift', 'paper', 'image', 'signature sign transparent png remove background autograph contract document stamp hastakshar दस्तखत हस्ताक्षर'),
+    T('sign-lift', 'Sign Lift', 'paper', 'image', 'signature sign transparent png autograph contract document stamp hastakshar दस्तखत हस्ताक्षर'),
     T('long-shot', 'Long Shot', 'photo', 'images image', 'long scrolling screenshot join stitch merge combine chat whole page several screenshots one picture jodna'),
     T('wall-poster', 'Wall Poster', 'paper', 'image', 'big giant large poster print printer a4 pages tile wall decoration banner room blow up enlarge पोस्टर'),
     T('catalogue-maker', 'Catalogue Maker', 'shop', 'images image', 'catalogue catalog product price list pdf whatsapp order shop business brochure menu rate list dukaan कैटलॉग दुकान'),
@@ -34,6 +34,11 @@ const Tools = (() => {
     T('voice-cleaner', 'Voice Cleaner', 'video', 'audio video', 'noise remove removal background noise fan traffic wind hiss clean clear voice audio enhance podcast recording denoise awaaz आवाज'),
     T('sound-out', 'Sound Out', 'video', 'video audio', 'video to mp3 mp4 to mp3 extract audio sound song music convert wav m4a ringtone audio converter'),
     T('heic-to-jpg', 'HEIC to JPG', 'photo', 'image images', 'heic heif iphone photo convert converter jpg jpeg png open image format photo to png webp to jpg'),
+    T('subtitle-maker', 'Subtitle Maker', 'video', 'video', 'subtitle subtitles caption captions srt text on video words hindi add lines burn lyrics type write reel सबटाइटल'),
+    T('reel-shape', 'Reel Shape', 'video', 'video', 'vertical video horizontal landscape portrait 9:16 reel reels shorts story status convert wide tall aspect ratio blur background crop video resize video square 4:5'),
+    T('join-clips', 'Join Clips', 'video', 'videos video', 'join merge combine videos clips together one video two videos add attach mix video joiner merger jodna वीडियो जोड़ना'),
+    T('photo-cutout', 'Photo Cutout', 'photo', 'image', 'remove background background remover cutout cut out transparent png white background bg eraser erase product photo hatana बैकग्राउंड'),
+    T('stock-count', 'Stock Count', 'shop', '', 'stock list inventory count items shop godown warehouse low stock quantity maal track products left स्टॉक'),
     T('nudge-dial', 'Nudge Dial', 'text', '', 'payment reminder polite message late overdue client money due unpaid ask udhaar paisa उधार पैसे'),
     T('word-bill', 'Word Bill', 'text', 'text', 'long message email shorten reading time words meeting cost team cut write'),
     T('table-town', 'Table Town', 'fun', 'text', 'spreadsheet data chart graph city 3d csv excel numbers visual sales'),
@@ -50,8 +55,8 @@ const Tools = (() => {
   function search(text) { const all = cut(text), q = all.filter(t => !SKIP.has(t)), use = q.length ? q : all; if (!use.length) return []; const r = ALL.map((t, i) => { const n = cut(t.name), w = cut(t.words); let s = 0, got = 0; for (const x of use) { const v = Math.max(1.6 * Math.max(...n.map(y => hit(x, y))), ...w.map(y => hit(x, y))); s += v; if (v) got++; } return { t, i, s: s * got / use.length + (all.length > 1 && ` ${w.join(' ')} `.includes(` ${all.join(' ')} `) ? 2 : 0) }; }).filter(x => x.s), top = Math.max(0, ...r.map(x => x.s)); return r.filter(x => x.s >= top * .34).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.t); }
   function kind(f) { const e = (f.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '', m = f.type || ''; return m === 'application/pdf' || e === 'pdf' ? 'pdf' : m.startsWith('image/') || /^(jpe?g|png|webp|gif|heic|heif|avif|bmp)$/.test(e) ? 'image' : m.startsWith('video/') || /^(mp4|mov|m4v|webm|mkv)$/.test(e) ? 'video' : m.startsWith('audio/') || /^(mp3|wav|m4a|aac|ogg|opus|flac)$/.test(e) ? 'audio' : /^text\/(plain|csv|markdown|tab)/.test(m) || /^(txt|csv|tsv|md)$/.test(e) ? 'text' : ''; }
   function forFiles(files) { // the file name often says what it is
-    const ks = new Set(files.map(kind)); if (ks.size === 2 && ks.has('pdf') && ks.has('image')) return ALL.filter(t => t.slug === 'pdf-desk'); if (ks.size !== 1 || ks.has('')) return []; const k = [...ks][0], many = files.length > 1, n = files.map(f => f.name).join(' ').toLowerCase(), list = ALL.filter(t => t.takes.includes(k) || (k === 'image' && t.takes.includes('images'))), up = s => { const t = list.find(x => x.slug === s); if (t) { list.splice(list.indexOf(t), 1); list.unshift(t); } };
-    if (k === 'text') up(/\.(csv|tsv)/.test(n) ? 'table-town' : 'slide-post'); if (k === 'video') up('fit-to-send'); if (many && (k === 'image' || k === 'pdf')) { const m = list.filter(t => t.takes.includes(k + 's')); list.splice(0, list.length, ...m); } if (/screen ?shot|screenshot/.test(n)) up(many ? 'long-shot' : 'hide-it'); if (/scan|doc|page|certificate|marksheet/.test(n)) up('clean-scan'); if (/sign/.test(n)) up('sign-lift'); if (/\.hei[cf]/.test(n)) up('heic-to-jpg'); if (/aadha?ar|pan ?card|licen[cs]e|id ?card/.test(n)) up('two-sides'); if (/receipt|bill/.test(n) && !many) up('split-bill'); return list;
+    const ks = new Set(files.map(kind)); if (ks.size === 2 && ks.has('pdf') && ks.has('image')) return ALL.filter(t => t.slug === 'pdf-desk'); if (ks.size !== 1 || ks.has('')) return []; const k = [...ks][0], many = files.length > 1, n = files.map(f => f.name).join(' ').toLowerCase(), list = ALL.filter(t => t.takes.includes(k) || t.takes.includes(k + 's')), up = s => { const t = list.find(x => x.slug === s); if (t) { list.splice(list.indexOf(t), 1); list.unshift(t); } };
+    if (k === 'text') up(/\.(csv|tsv)/.test(n) ? 'table-town' : 'slide-post'); if (k === 'video') up('fit-to-send'); if (many && (k === 'image' || k === 'pdf' || k === 'video')) { const m = list.filter(t => t.takes.includes(k + 's')); list.splice(0, list.length, ...m); } if (/screen ?shot|screenshot/.test(n)) up(many ? 'long-shot' : 'hide-it'); if (/scan|doc|page|certificate|marksheet/.test(n)) up('clean-scan'); if (/sign/.test(n)) up('sign-lift'); if (/\.hei[cf]/.test(n)) up('heic-to-jpg'); if (/aadha?ar|pan ?card|licen[cs]e|id ?card/.test(n)) up('two-sides'); if (/receipt|bill/.test(n) && !many) up('split-bill'); return list;
   }
   return { ALL, GROUPS, search, kind, forFiles };
 })();

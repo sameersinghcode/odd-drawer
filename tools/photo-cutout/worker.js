@@ -1,0 +1,3 @@
+// Runs the cutout model away from the page, so the page stays usable. Everything it loads sits in this folder.
+importScripts('ort/ort.wasm.min.js'); ort.env.wasm.wasmPaths = new URL('ort/', location.href).href; ort.env.wasm.numThreads = 1; let ready;
+onmessage = async ({ data }) => { try { const s = await (ready ??= ort.InferenceSession.create(new URL('u2netp.onnx', location.href).href)), r = await s.run({ [s.inputNames[0]]: new ort.Tensor('float32', data, [1, 3, 320, 320]) }); postMessage({ out: r[s.outputNames[0]].data }); } catch (e) { ready = null; postMessage({ error: String(e?.message || e) }); } };

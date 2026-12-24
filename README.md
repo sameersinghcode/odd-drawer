@@ -37,6 +37,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Clip It](tools/clip-it) | Long video in → Only the part you want, out |
 | [Sound Out](tools/sound-out) | Video in → Its sound as MP3, out |
 | [HEIC to JPG](tools/heic-to-jpg) | iPhone photos in → JPGs that open anywhere, out |
+| [Subtitle Maker](tools/subtitle-maker) | Type or paste lines in any script, time them to the voice, get the captioned video or an SRT |
+| [Reel Shape](tools/reel-shape) | Wide video to vertical, 4:5 or square, whole picture over a soft copy of itself or a crop you place |
+| [Join Clips](tools/join-clips) | Several videos of any size and frame rate to one MP4, sound in step |
+| [Photo Cutout](tools/photo-cutout) | Photo to the subject alone, as a transparent PNG or on a plain colour, with a brush for fixes |
+| [Stock Count](tools/stock-count) | A small stock list with plus and minus buttons, low-stock warnings and CSV backup, saved on your device |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
@@ -72,4 +77,4 @@ Word Bill uses 238 words a minute, the average silent reading speed for English 
 
 ## Licence
 
-Code: MIT. Receipt reading uses [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), bundled in `tools/split-bill/ocr`. PDF pages are drawn by [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0) and written by [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT), both in `shared/pdf`. Video and sound use [Mediabunny](https://github.com/Vanilagy/mediabunny) and its MP3 encoder (MPL 2.0, with LAME), noise removal uses [rnnoise-wasm](https://github.com/shiguredo/rnnoise-wasm) (Apache 2.0) and HEIC photos use [libheif-js](https://github.com/catdad-experiments/libheif-js) (LGPL 3.0), all unmodified in `shared/media`. QR codes use [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT). Fonts in `shared/fonts` (Baloo 2, Funnel Display, Manrope): SIL Open Font License 1.1, subset to Latin.
+Code: MIT. Receipt reading uses [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), bundled in `tools/split-bill/ocr`. PDF pages are drawn by [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0) and written by [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT), both in `shared/pdf`. Video and sound use [Mediabunny](https://github.com/Vanilagy/mediabunny) and its MP3 encoder (MPL 2.0, with LAME), noise removal uses [rnnoise-wasm](https://github.com/shiguredo/rnnoise-wasm) (Apache 2.0) and HEIC photos use [libheif-js](https://github.com/catdad-experiments/libheif-js) (LGPL 3.0), all unmodified in `shared/media`. Photo Cutout finds the subject with [U²-Net-p](https://github.com/xuebinqin/U-2-Net) (Apache 2.0) run by [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1 (MIT), both unmodified in `tools/photo-cutout`. QR codes use [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT). Fonts in `shared/fonts` (Baloo 2, Funnel Display, Manrope): SIL Open Font License 1.1, subset to Latin. Hind SemiBold by Indian Type Foundry, used for captions: SIL Open Font License 1.1, unmodified.
