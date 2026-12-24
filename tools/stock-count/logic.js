@@ -1,8 +1,8 @@
 const Stock = (() => {
   const num = v => { const s = String(v ?? '').replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966).replace(/[,\s]/g, ''); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Math.round(+s * 1000) / 1000 : NaN; }, key = s => s.trim().toLowerCase().normalize('NFC').replace(/\s+/g, ' ');
   const low = i => i.low > 0 && i.qty <= i.low, change = (i, by) => ({ ...i, qty: Math.max(0, Math.round((i.qty + by) * 1000) / 1000) });
-  function read(text) { // CSV rows, with quotes, line breaks inside quotes, and commas, tabs or semicolons
-    const t = text.replace(/^\ufeff/, ''), head = t.split('\n')[0], sep = ['\t', ';', ','].sort((a, b) => head.split(b).length - head.split(a).length)[0], rows = []; let r = [], c = '', q = false;
+  function read(text, by) { // CSV rows, with quotes, line breaks inside quotes, and commas, tabs or semicolons
+    const t = text.replace(/^\ufeff/, ''), head = t.split('\n')[0], sep = by || ['\t', ';', ','].sort((a, b) => head.split(b).length - head.split(a).length)[0], rows = []; let r = [], c = '', q = false;
     for (let i = 0; i < t.length; i++) { const x = t[i]; if (q) { if (x === '"' && t[i + 1] === '"') { c += '"'; i++; } else if (x === '"') q = false; else c += x; } else if (x === '"' && !c.trim()) { q = true; c = ''; } else if (x === sep) { r.push(c); c = ''; } else if (x === '\n') { r.push(c); rows.push(r); r = []; c = ''; } else if (x !== '\r') c += x; } if (c || r.length) { r.push(c); rows.push(r); }
     return rows.map(a => a.map(v => v.trim())).filter(a => a.some(Boolean));
   }

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop It: turn part of a video into a GIF</title>
+<meta name="description" content="Pick a few seconds of a video and get a clean, looping GIF, with its size shown first. The video never leaves your device.">
+<meta property="og:title" content="Loop It"><meta property="og:description" content="A few seconds of video in. A looping GIF, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/loop-it/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/loop-it/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#00a6ed">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#00a6ed;--ink:#04202f;--card:#6fcff8}#vid{display:block;max-width:100%;max-height:56dvh;margin:auto;border-radius:16px;background:#0002}.two2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}input[type=range]{width:100%;height:44px;accent-color:var(--ink)}.two2 b{font-size:28px;font-variant-numeric:tabular-nums;display:block}#size{font-size:clamp(40px,4.4vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:20px 0 4px;min-height:1em}#len{font-variant-numeric:tabular-nums}#done{margin-top:26px}#out{display:block;max-width:100%;max-height:60dvh;border-radius:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Loop It</h1><p class="sub">A few seconds of video in. A looping GIF, out.</p><label class="main"><span>Choose a video</span><input class="sr" id="file" type="file" accept="video/*,.mov,.mkv,.m4v"></label><h2>Longest side</h2><div class="opts" id="long"><button value="320" aria-pressed="false">320</button><button value="480" aria-pressed="true">480</button><button value="640" aria-pressed="false">640</button><button value="800" aria-pressed="false">800</button></div><h2>Pictures a second</h2><div class="opts" id="fps"><button value="10" aria-pressed="false">10</button><button value="15" aria-pressed="true">15</button><button value="25" aria-pressed="false">25</button></div><h2>Speed</h2><div class="opts" id="speed"><button value="0.5" aria-pressed="false">Half</button><button value="1" aria-pressed="true">Normal</button><button value="2" aria-pressed="false">Double</button></div><p id="size" aria-live="polite">…</p><p>GIF length: <span id="len">0:00.0</span></p><button class="main" id="save" style="margin-top:14px" disabled>Make GIF</button><progress id="bar" max="1" value="0" hidden></progress><p class="state" id="state" role="status">Getting the example ready…</p></section><section><video id="vid" controls playsinline muted preload="auto"></video><div class="two2"><label>Start<b id="ta">0:00.0</b><input id="a" type="range" min="0" max="1" step="0.05" value="0"></label><label>End<b id="tb">0:00.0</b><input id="b" type="range" min="0" max="1" step="0.05" value="1"></label><button class="main two" id="sa">Start here</button><button class="main two" id="sb">End here</button></div><button class="main two" id="try" style="margin-top:12px">Play it as a loop</button><div id="done" hidden><h2>Your GIF</h2><img id="out" alt="The finished GIF"></div></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/media.js"></script><script src="logic.js"></script><script src="loop.js"></script>
+</body>
+</html>

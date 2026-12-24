@@ -21,6 +21,8 @@ const Cutout = (() => {
   // Soft edge pixels still carry the old background's colour. This gives them the colour of the solid subject beside them: RGBA, see-through where nothing changes.
   function edge(px, m, w, h, r) { const n = w * h, s = new Float32Array(n), out = new Uint8ClampedArray(n * 4); for (let i = 0; i < n; i++) s[i] = m[i] > .97 ? 1 : 0; const near = blur(s, w, h, r); for (let c = 0; c < 3; c++) { const v = new Float32Array(n); for (let i = 0; i < n; i++) v[i] = s[i] * px[i * 4 + c]; const b = blur(v, w, h, r); for (let i = 0; i < n; i++) if (near[i] > .004) out[i * 4 + c] = b[i] / near[i]; } for (let i = 0; i < n; i++) if (near[i] > .004 && m[i] > 0) out[i * 4 + 3] = Math.min(1, (1 - m[i]) * 2.5) * 255; return out; }
   const firm = v => { const x = Math.max(0, Math.min(1, (v - .15) / .6)); return x * x * (3 - 2 * x); }; // fewer half-there patches
-  return { S, tensor, level, box, firm, blur, snap, edge };
+  // True when the cutout is not to be trusted. first: the model's own answer for the whole photo; in good photos its half-sure area is under half of the sure area. kept: the final mask, 0..1.
+  function unsure(first, kept) { let sure = 0, half = 0, left = 0; for (const v of first) { if (v > .5) sure++; if (v > .15 && v < .75) half++; } for (const v of kept) if (v > .5) left++; return half > sure * .75 || left < kept.length * .015; }
+  return { S, tensor, level, box, firm, blur, snap, edge, unsure };
 })();
 if (typeof module !== 'undefined') module.exports = Cutout;

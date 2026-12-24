@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen Take: record your screen with your voice</title>
+<meta name="description" content="Record a window, tab or whole screen with your microphone and a round camera picture. The film stays on your computer.">
+<meta property="og:title" content="Screen Take"><meta property="og:description" content="Your screen and voice in. A video to send, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/screen-take/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/screen-take/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#4b2e24">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#4b2e24;--ink:#ffb27a;--card:#664236}body{color:#fff1e3}.main{color:#4b2e24}.main.two{color:#fff1e3}.opts button{color:#fff1e3}.opts button[aria-pressed=true]{color:#4b2e24}.opts button:disabled,.main:disabled{opacity:.5;cursor:default}#demo,#out{display:block;width:100%;max-height:74dvh;object-fit:contain;border-radius:16px}#out{background:#0004}#time{font-size:clamp(54px,7vw,96px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:14px}#time:empty{display:none}body.on{background:#a3201a}body.on .opts{display:none}body.on h2{display:none}.on .main{background:#fff1e3;color:#7a120d}#camNote{font-size:16px;margin-top:8px}#camNote:empty{display:none}#tip{font-size:16px;margin-top:14px;max-width:44ch}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Screen Take</h1><p class="sub">Your screen and voice in. A video to send, out. For computers.</p><h2>Microphone</h2><div class="opts" id="mic"><button value="1" aria-pressed="true">On</button><button value="0" aria-pressed="false">Off</button></div><h2>Camera circle</h2><div class="opts" id="cam"><button value="1" aria-pressed="false">On</button><button value="0" aria-pressed="true">Off</button></div><p id="camNote"></p><div id="corner" hidden><h2>Corner</h2><div class="opts" id="where"><button value="tl" aria-pressed="false">Top left</button><button value="tr" aria-pressed="false">Top right</button><button value="bl" aria-pressed="false">Bottom left</button><button value="br" aria-pressed="true">Bottom right</button></div></div><button class="main" id="go" style="margin-top:22px">Record</button><p id="time" role="timer"></p><button class="main" id="save" style="margin-top:10px" hidden>Download</button><p class="state" id="state" role="status"></p><p id="tip">For the sound of a video or call, tick the sound box when you choose what to share. Keep this page open while you record.</p></section><section><canvas id="demo" width="1280" height="800" role="img" aria-label="Example: a window with a chart, recorded"></canvas><video id="out" controls playsinline hidden></video></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/media.js"></script><script src="logic.js"></script><script src="take.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merge Sheets: put several Excel or CSV files into one</title>
+<meta name="description" content="Join CSV and Excel files into one sheet. Columns are matched by their heading and zeros at the start of codes stay. The files never leave your device.">
+<meta property="og:title" content="Merge Sheets"><meta property="og:description" content="Several CSV or Excel files in. One sheet, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/merge-sheets/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/merge-sheets/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#a7c7a3">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#a7c7a3;--ink:#132b19;--card:#cfe3cb}#sum{font-size:clamp(38px,4.6vw,62px);font-weight:700;letter-spacing:-.04em;line-height:1}#dim{font-size:18px;margin:8px 0 18px;max-width:60ch}#parts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}#parts li{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}#parts b{display:block;overflow-wrap:anywhere;font-size:18px}#parts div{grid-column:1/-1}#parts label{font-size:16px}#parts input{width:68px;border:0;border-radius:9px;background:var(--bg);padding:8px;margin-left:6px;font-weight:600;min-height:42px}#parts button{border:0;background:none;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:16px;min-height:44px;padding:6px}#grid{overflow:auto;max-height:64dvh;border-radius:14px;background:var(--card)}table{border-collapse:collapse;font-size:17px;min-width:100%}th,td{padding:10px 14px;text-align:left;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:1px solid #132b1922;font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:var(--ink);color:var(--card)}#rest{margin-top:8px;min-height:26px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Merge Sheets</h1><p class="sub">Several CSV or Excel files in. One sheet, out.</p><label class="main"><span>Add files</span><input class="sr" id="file" type="file" multiple accept=".csv,.tsv,.txt,.xlsx,.xlsm,text/csv"></label><ul id="parts" aria-label="Files to join"></ul><label class="f">Repeats<select id="same"><option value="">Keep every row</option></select></label><button class="main" id="save" style="margin-top:16px" disabled>Download Excel file</button><button class="main two" id="csv" style="margin-top:10px" disabled>Download CSV</button><p class="state" id="state" role="status"></p></section><section><p id="sum"></p><p id="dim"></p><div id="grid" tabindex="0" role="region" aria-label="The joined sheet"></div><p id="rest"></p></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../stock-count/logic.js"></script><script src="../photo-to-table/logic.js"></script><script src="logic.js"></script><script src="merge.js"></script>
+</body>
+</html>
