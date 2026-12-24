@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent Receipts: monthly rent receipts as one PDF</title>
+<meta name="description" content="Fill one short form and get a rent receipt for every month you paid, with the amount in words and room for the landlord to sign. Nothing leaves your device.">
+<meta property="og:title" content="Rent Receipts"><meta property="og:description" content="One short form in. A receipt for every month paid, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/rent-receipts/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/rent-receipts/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#8fd6d0">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#8fd6d0;--ink:#0a2f33;--card:#c6ece8}.two2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#cv{display:block;width:100%;max-width:640px;margin:auto;border-radius:4px;background:#fff}.chk{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:17px;margin:18px 0 14px;line-height:1.35}.chk input{width:26px;height:26px;flex:none;accent-color:var(--ink)}#nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;font-weight:600}#nav .main{width:auto;min-width:96px;min-height:50px;padding:8px 16px;font-size:18px}option{color:#222;background:#fff}#wrong{margin-top:10px;font-weight:600;font-size:16px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Rent Receipts</h1><p class="sub">One short form in. A receipt for every month paid, out.</p><label class="f">Tenant, who paid<input id="tenant" maxlength="80" autocomplete="off"></label><label class="f">Landlord, who received it<input id="landlord" maxlength="80" autocomplete="off"></label><label class="f">Address of the rented place<input id="address" maxlength="200" autocomplete="off"></label><div class="two2"><label class="f">Rent for a month, ₹<input id="rent" inputmode="decimal" maxlength="14" autocomplete="off"></label><label class="f">Paid by<select id="how"><option value="">Not stated</option><option>Bank transfer</option><option>UPI</option><option>Cash</option><option>Cheque</option></select></label><label class="f">First month<select id="from"></select></label><label class="f">Last month<select id="to"></select></label><label class="f">Paid on day<select id="day"></select></label><label class="f">Landlord’s PAN<input id="pan" maxlength="14" placeholder="Optional" autocomplete="off" autocapitalize="characters"></label></div><label class="chk"><input type="checkbox" id="true">This rent was really paid, and the landlord will sign each receipt.</label><button class="main" id="save" disabled>Download PDF</button><p id="wrong" role="alert"></p><p class="state" id="state" role="status"></p><p class="state">Only for rent already paid. A receipt means something only when the landlord signs it. This page gives no tax advice.</p></section><section><canvas id="cv" width="1654" height="2339" role="img" aria-label="The receipts page"></canvas><div id="nav"><button class="main two" id="prev">Back</button><span id="n"></span><button class="main two" id="next">Next</button></div></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../quick-bill/logic.js"></script><script src="logic.js"></script><script src="rent.js"></script>
+</body>
+</html>
