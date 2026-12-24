@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pace It: make a video faster or slower, voice kept natural</title>
+<meta name="description" content="Speed a video up to 4 times or slow it to half. Voices keep their natural pitch and stay in step with the picture. The video never leaves your device.">
+<meta property="og:title" content="Pace It"><meta property="og:description" content="Video in. A faster or slower one that still sounds right, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/pace-it/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/pace-it/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2f4858">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#2f4858;--ink:#ffd23f;--card:#426173}.main{color:#2f4858}.main.two{color:var(--ink)}#vid{display:block;max-width:100%;max-height:58dvh;margin:auto;border-radius:16px;background:#0004}#len{font-size:clamp(32px,4.4vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin:22px 0 4px;font-variant-numeric:tabular-nums}#x{font-size:clamp(70px,9vw,128px);font-weight:700;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}#speed{width:100%;height:48px;accent-color:var(--ink);margin-top:6px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Pace It</h1><p class="sub">Video in. A faster or slower one that still sounds right, out.</p><label class="main"><span>Choose a video</span><input class="sr" id="file" type="file" accept="video/*,.mov,.mkv,.m4v"></label><h2>Sound</h2><div class="opts" id="snd" role="group" aria-label="Sound"><button value="1" aria-pressed="true">Keep it</button><button value="" aria-pressed="false">No sound</button></div><button class="main" id="save" style="margin-top:22px" disabled>Download video</button><progress id="bar" max="1" value="0" hidden></progress><p class="state" id="state" role="status">Getting the example ready…</p></section><section><p id="x">2×</p><input id="speed" type="range" min="0.5" max="4" step="0.05" value="2" aria-label="Speed"><div class="opts" id="fast" role="group" aria-label="Common speeds"><button value="0.5" aria-pressed="false">0.5×</button><button value="0.75" aria-pressed="false">0.75×</button><button value="1.25" aria-pressed="false">1.25×</button><button value="1.5" aria-pressed="false">1.5×</button><button value="2" aria-pressed="true">2×</button><button value="3" aria-pressed="false">3×</button><button value="4" aria-pressed="false">4×</button></div><p id="len"></p><p class="state" id="note"></p><video id="vid" controls playsinline preload="auto" aria-label="Your video at the chosen speed"></video></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/media.js"></script><script src="../reel-shape/logic.js"></script><script src="logic.js"></script><script src="pace.js"></script>
+</body>
+</html>

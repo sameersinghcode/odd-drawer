@@ -1,13 +1,14 @@
 // Reading pictures, and writing ZIP and PDF files, all in the browser.
 const Files = (() => {
   const enc = s => new TextEncoder().encode(s), table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
-  const crc = b => { let c = ~0; for (const x of b) c = table[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; };
-  function zip(files) { // [{ name, bytes }] stored as is: pictures do not shrink further
+  const roll = (c, b) => { for (const x of b) c = table[(c ^ x) & 255] ^ (c >>> 8); return c; }, crc = b => ~roll(~0, b) >>> 0;
+  async function sum(blob, on) { let c = ~0; const r = blob.stream().getReader(); for (;;) { const { done, value } = await r.read(); if (done) return ~c >>> 0; c = roll(c, value); on?.(value.length); } } // the check number of a big file, without holding the file in memory
+  function zip(files) { // [{ name, bytes }] stored as is: pictures do not shrink further. bytes may be a File if sum is given; when: the file's own date
     const parts = [], dir = []; let at = 0;
-    for (const { name, bytes } of files) {
-      const n = enc(name), h = new DataView(new ArrayBuffer(26)); h.setUint16(0, 20, true); h.setUint16(2, 0x800, true); h.setUint32(6, 0x5C210000, true); h.setUint32(10, crc(bytes), true); h.setUint32(14, bytes.length, true); h.setUint32(18, bytes.length, true); h.setUint16(22, n.length, true);
+    for (const { name, bytes, sum = crc(bytes), when } of files) {
+      const n = enc(name), len = bytes.size ?? bytes.length, h = new DataView(new ArrayBuffer(26)); h.setUint16(0, 20, true); h.setUint16(2, 0x800, true); h.setUint32(6, when && when.getFullYear() >= 1980 && when.getFullYear() < 2108 ? ((when.getFullYear() - 1980) << 25 | (when.getMonth() + 1) << 21 | when.getDate() << 16 | when.getHours() << 11 | when.getMinutes() << 5 | when.getSeconds() >> 1) >>> 0 : 0x5C210000, true); h.setUint32(10, sum, true); h.setUint32(14, len, true); h.setUint32(18, len, true); h.setUint16(22, n.length, true);
       const hb = new Uint8Array(h.buffer), o = new Uint8Array(4); new DataView(o.buffer).setUint32(0, at, true);
-      parts.push(enc('PK\x03\x04'), hb, n, bytes); dir.push(enc('PK\x01\x02'), new Uint8Array([20, 0]), hb, new Uint8Array(10), o, n); at += 30 + n.length + bytes.length;
+      parts.push(enc('PK\x03\x04'), hb, n, bytes); dir.push(enc('PK\x01\x02'), new Uint8Array([20, 0]), hb, new Uint8Array(10), o, n); at += 30 + n.length + len;
     }
     const size = dir.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(18)); e.setUint16(4, files.length, true); e.setUint16(6, files.length, true); e.setUint32(8, size, true); e.setUint32(12, at, true);
     return new Blob([...parts, ...dir, enc('PK\x05\x06'), new Uint8Array(e.buffer)], { type: 'application/zip' });
@@ -41,6 +42,6 @@ const Files = (() => {
     addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); go(e.dataTransfer.files); }); addEventListener('paste', e => go(e.clipboardData.files));
   }
   function pick(box, on) { box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of box.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); on(b.value); }); }
-  return { zip, pdf, picture, canvas, bytes, save, take, pick, crc };
+  return { zip, pdf, picture, canvas, bytes, save, take, pick, crc, sum };
 })();
 if (typeof module !== 'undefined') module.exports = Files;

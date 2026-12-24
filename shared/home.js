@@ -8,7 +8,7 @@ function draw() {
   if (!q) return show(start.filter(s => !group || Tools.ALL.find(t => t.slug === s).group === group)); const l = Tools.search(q); show(l.map(t => t.slug)); if (!l.length) { said.textContent = 'Nothing for that yet. '; ask(q); }
 }
 function ask(q) { const a = document.createElement('a'); a.href = 'https://github.com/sameersinghcode/odd-drawer/issues/new' + (q ? '?title=' + encodeURIComponent('Tool idea: ' + q) : ''); a.textContent = 'Suggest it'; said.append(a); }
-const use = l => { if (!l.length) return; files = [...l].slice(0, 60); box.value = ''; draw(); $('#find').scrollIntoView({ block: 'start' }); };
+const use = l => { if (!l.length) return; files = [...l].slice(0, 5000); box.value = ''; draw(); $('#find').scrollIntoView({ block: 'start' }); };
 box.oninput = draw; box.onkeydown = e => { if (e.key === 'Enter') { const a = [...list.children].find(li => !li.hidden); if (a && (box.value.trim() || files.length)) a.querySelector('a').click(); } else if (e.key === 'Escape') $('#x').click(); };
 $('#x').onclick = () => { box.value = ''; files = []; draw(); box.focus(); }; $('#f').onchange = e => { use(e.target.files); e.target.value = ''; };
 addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drag'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag'); }); addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); use(e.dataTransfer.files); }); addEventListener('paste', e => use(e.clipboardData.files));

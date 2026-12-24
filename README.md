@@ -47,6 +47,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Loop It](tools/loop-it) | A few seconds of video to a looping GIF, with its size shown first |
 | [Merge Sheets](tools/merge-sheets) | Several CSV or Excel files to one sheet, columns matched by heading, codes like 0041 kept |
 | [Screen Take](tools/screen-take) | Record the screen with your voice and a round camera picture, on a computer |
+| [Trip Kitty](tools/trip-kitty) | Who paid for what over a trip or in a shared flat, to the fewest payments that settle everyone. Shares, people who skip, exact paise |
+| [Page Numbers](tools/page-numbers) | Page numbers, a line at the top or bottom, or a light watermark on a PDF. Its own text stays selectable |
+| [Rename Many](tools/rename-many) | A pile of files to a ZIP with tidy names: text, numbers, the date a photo was taken, find and replace |
+| [List Clean](tools/list-clean) | A messy list of names, numbers and emails to one clean list, as CSV or a contacts file. Mistakes are shown, never dropped |
+| [Pace It](tools/pace-it) | A video at half to four times the speed, with voices at their natural pitch |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
