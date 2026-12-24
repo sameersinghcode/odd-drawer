@@ -62,6 +62,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Fold Book](tools/fold-book) | A PDF to booklet order, two pages a side, ready to print, fold and staple. Left to right or right to left, text stays sharp |
 | [Message Merge](tools/message-merge) | A list and one message with blanks like {name} to a personal message for each person. Missing blanks and wrong numbers are flagged, and nothing is sent for you |
 | [Join Notes](tools/join-notes) | Several voice notes or audio files, in your order, to one MP3 with equal loudness and a short gap between them |
+| [Measure It](tools/measure-it) | A photo with an A4 sheet or bank card in it to real lengths of anything on the same flat surface, corrected for the slant, with how far each could be out |
+| [Fill Form](tools/fill-form) | A PDF or photo of a blank form to a filled PDF. Tap to type in any script, tick, cross or add the date |
+| [Swap Sound](tools/swap-sound) | A video and a song or voice to the same video with new sound, or both mixed, going quiet for speech. The picture is copied, not made again |
+| [Cue Cards](tools/cue-cards) | A script to big moving words at a set number of words a minute, mirrored if you like, with front camera recording if you want it |
+| [Seat Plan](tools/seat-plan) | A guest list to tables with families and friends kept together, then a printed plan and an A to Z list. Says who has no seat |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
