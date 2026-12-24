@@ -44,6 +44,6 @@ const Due = (() => {
     const T = time.replace(':', '') + '00', day = o => iso(o).replace(/-/g, ''); return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Find My Tool//Due Dates//EN', 'CALSCALE:GREGORIAN', ...entries.flatMap(e => ['BEGIN:VEVENT', `UID:${id([e.name, iso(e.at), e.k].join('|'))}@due-dates`, 'DTSTAMP:' + stamp, `DTSTART:${day(e.at)}T${T}`, 'DURATION:PT15M', 'SUMMARY:' + esc(e.title), 'DESCRIPTION:' + esc(e.note), 'TRANSP:TRANSPARENT', ...(e.rule ? ['RRULE:' + e.rule] : []), ...e.alarms.flatMap(n => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(n ? `${e.name}: ${n} ${n === 1 ? 'day' : 'days'} left` : e.title), `TRIGGER:${n ? `-P${n}D` : 'PT0S'}`, 'END:VALARM']), 'END:VEVENT']), 'END:VCALENDAR', ''].map(fold).join('\r\n');
   }
   const count = n => n > 0 ? `${n} ${n === 1 ? 'day' : 'days'} left` : n ? `ended ${-n} ${n === -1 ? 'day' : 'days'} ago` : 'ends today';
-  return { line, read, next, plan, ics, left, plus, iso, say, count, num };
+  return { line, read, next, plan, ics, left, plus, iso, say, count, num, FORMS, W };
 })();
 if (typeof module !== 'undefined') module.exports = Due;

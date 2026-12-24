@@ -77,6 +77,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Photo Film](tools/photo-film) | Photos and a song to a smooth MP4 with slow movement and soft joins, upright, square or wide. Pick the part of each photo to keep in view |
 | [Real Rate](tools/real-rate) | Loan, instalment, months and fees, or a quoted flat rate, to the true yearly interest rate and a month-by-month table. Compares two offers. Arithmetic, not advice |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
+| [Save Paper](tools/save-paper) | 2, 4, 6 or 9 pages of a PDF on each sheet, in reading order, with thin borders and page numbers |
+| [Zip Peek](tools/zip-peek) | Look inside a ZIP without unpacking it, then save only the files you want or a smaller ZIP |
+| [Pull Out](tools/pull-out) | Every phone number, email, link, date and amount in a messy text or PDF, as one table or CSV |
+| [Trim Margins](tools/trim-margins) | Cuts the white margins off a PDF so the words fill a phone screen. The text stays selectable |
+| [Listen to It](tools/listen-to-it) | Reads text or a PDF aloud with the device's own voices, the current sentence lit up |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
 | [Table Town](tools/table-town) | Paste rows from a spreadsheet and get a 3D city |

@@ -1,6 +1,7 @@
 const Table = (() => {
   // words: [{ t, x0, x1, y0, y1 }] from the reader. Groups them into rows by height, then into columns by the empty lanes that run down the page.
   function build(words) {
+    words = words.map(w => ({ ...w, t: w.t.replace(/^[Ss](?=\d*(?:kg|gm|ml|mm|cm|pcs)$)/, '5') })); // the reader often takes the 5 in "5kg" for an S
     words = words.filter(w => w.t.trim() && !/^[|_\-—–=~.'`‘’:;]+$/.test(w.t)); if (!words.length) return []; const hs = words.map(w => w.y1 - w.y0).sort((a, b) => a - b), H = hs[hs.length >> 1], rows = [];
     for (const w of [...words].sort((a, b) => a.y0 + a.y1 - b.y0 - b.y1)) { const m = (w.y0 + w.y1) / 2, r = rows.find(r => Math.abs(r.m - m) < H * .6); if (r) { r.w.push(w); r.m += (m - r.m) / r.w.length; } else rows.push({ m, w: [w] }); } rows.sort((a, b) => a.m - b.m);
     const cells = rows.map(r => { const o = []; for (const w of r.w.sort((a, b) => a.x0 - b.x0)) { const l = o[o.length - 1]; if (l && w.x0 - l.x1 < H * .95) { l.t += ' ' + w.t; l.x1 = Math.max(l.x1, w.x1); } else o.push({ t: w.t, x0: w.x0, x1: w.x1 }); } return o; }), body = cells.filter(c => c.length > 1), cols = []; // titles on their own line do not decide the columns
