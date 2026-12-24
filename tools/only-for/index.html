@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Only For: stamp an ID copy with what it is for</title>
+<meta name="description" content="Put a see-through stamp like “Only for hotel check-in” across a photo or PDF of your ID before you share it. English or Hindi. Download a JPG or PDF. Nothing is uploaded.">
+<meta property="og:title" content="Only For"><meta property="og:description" content="A copy of your ID in. The same copy, marked with what it is for, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/only-for/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/only-for/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff7a00">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+@font-face{font-family:Hind;src:url(../../shared/fonts/Hind-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--bg:#ff7a00;--ink:#1b0b4b;--card:#ffe9d2;--font:"Funnel Display",Hind,system-ui,sans-serif}#cv{display:block;width:auto;max-width:100%;max-height:80vh;margin:auto;background:#fff;box-shadow:0 16px 40px #0003}.turn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}.turn button{border:0;border-radius:12px;background:var(--card);font-weight:600;font-size:17px;padding:10px 18px;min-height:50px}.turn button:disabled{opacity:.45;cursor:default}.turn span{font-weight:600;margin:0 6px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair .main{font-size:18px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Only For</h1><p class="sub">A copy of your ID in. The same copy, marked with what it is for, out.</p><label class="main"><span>Choose a photo or PDF</span><input class="sr" id="file" type="file" accept="application/pdf,.pdf,image/*,.heic,.heif"></label><label class="f">What is this copy for?<input id="why" maxlength="60" autocomplete="off" placeholder="hotel check-in"></label><label class="f">Who gets it? (you can leave this empty)<input id="who" maxlength="40" autocomplete="off" placeholder="Example Hotel"></label><label class="f">Date<input id="date" type="date"></label><h2 id="lang-h">Stamp words</h2><div class="opts" id="lang" role="group" aria-labelledby="lang-h"><button value="en" aria-pressed="true">English</button><button value="hi" aria-pressed="false">हिन्दी</button></div><h2 id="see-h">How strong</h2><div class="opts" id="see" role="group" aria-labelledby="see-h"><button value="light" aria-pressed="false">Light</button><button value="medium" aria-pressed="true">Medium</button><button value="strong" aria-pressed="false">Strong</button></div><div class="pair" style="margin-top:22px"><button class="main" id="pdf" disabled>Download PDF</button><button class="main" id="jpg" disabled>Download JPG</button></div><p class="state" id="state" role="status">Getting the example ready…</p><p class="state">This makes a copy harder to use for something else. It cannot make misuse impossible: someone skilled can still edit a picture. Some offices refuse a stamped copy, so ask first.</p><p class="state">The stamp becomes part of the picture. The new file has no camera details, place or old file details in it. Your own file is not changed.</p></section><section><canvas id="cv" role="img" aria-label="Preview of the stamped copy"></canvas><div class="turn"><button id="prev">Back</button><span id="n" role="status"></span><button id="next">Next</button></div></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/pdfs.js"></script><script src="logic.js"></script><script src="only.js"></script>
+</body>
+</html>

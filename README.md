@@ -67,6 +67,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Swap Sound](tools/swap-sound) | A video and a song or voice to the same video with new sound, or both mixed, going quiet for speech. The picture is copied, not made again |
 | [Cue Cards](tools/cue-cards) | A script to big moving words at a set number of words a minute, mirrored if you like, with front camera recording if you want it |
 | [Seat Plan](tools/seat-plan) | A guest list to tables with families and friends kept together, then a printed plan and an A to Z list. Says who has no seat |
+| [Only For](tools/only-for) | A photo or PDF of an ID to the same copy with "Only for hotel check-in" and the date stamped across all of it, as flat pixels with no file details. Makes misuse harder, not impossible |
+| [Album Split](tools/album-split) | One photo of an album page to each print found, straightened and saved as its own picture. Boxes can be fixed or added by hand |
+| [Chat to PDF](tools/chat-to-pdf) | An exported chat, text or ZIP, to a readable PDF you can search, by date and person, with phone numbers hidden if you like. Asks when the day and month could be either way round |
+| [Paper Shuffle](tools/paper-shuffle) | Questions with choices to sets A, B, C and D in different orders, with an answer key for each. Mistakes are shown by line number |
+| [Trace Sheet](tools/trace-sheet) | A name, words or letters in English or Hindi to a handwriting sheet: dotted or light letters to trace, then empty lines |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
