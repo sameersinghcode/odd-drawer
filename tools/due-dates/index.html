@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Due Dates: calendar reminders before insurance, licence or passport runs out</title>
+<meta name="description" content="List your insurance, licence, passport, warranty and rent agreement with their end dates. Get one calendar file with reminders before each, and a one-page list to print. Nothing is uploaded.">
+<meta property="og:title" content="Due Dates"><meta property="og:description" content="Things that run out, in. Calendar reminders before each one, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/due-dates/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/due-dates/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#b9f3e4">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+@font-face{font-family:Hind;src:url(../../shared/fonts/Hind-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--bg:#b9f3e4;--ink:#7a003c;--card:#e6fcf6;--font:"Funnel Display",Hind,system-ui,sans-serif}#text{min-height:180px;resize:vertical;line-height:1.5}.f select{appearance:auto;min-height:52px}.opts button{min-height:46px}
+#ask{background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px 20px;margin-top:16px}#ask p{font-size:19px;font-weight:600;margin-bottom:12px}#ask button{border:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:18px;padding:12px 18px;margin:0 8px 8px 0;min-height:52px}
+#list{list-style:none;padding:0;display:grid;gap:10px}#list li{background:#fff;border-radius:18px;padding:14px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center}#list b{font-size:23px;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}#list .n{font-size:clamp(34px,4vw,50px);font-weight:700;letter-spacing:-.05em;line-height:1;text-align:right;grid-row:1/3;grid-column:2}#list .n small{display:block;font-size:14px;letter-spacing:0;font-weight:600;margin-top:3px}#list .soon{background:var(--ink);color:#fff}#list .past{opacity:.72}#list span{font-size:17px}#list label{grid-column:1/3;display:flex;gap:9px;align-items:center;font-size:16px;font-weight:600;min-height:40px;margin-top:2px}#list input{width:22px;height:22px;accent-color:var(--ink)}
+.fix{list-style:none;padding:0}.fix li{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:6px;font-size:16px;overflow-wrap:anywhere}.fix b{margin-right:8px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Due Dates</h1><p class="sub">Things that run out, in. Calendar reminders before each one, out.</p><label class="f">What ends, and when. One on each line<textarea id="text" spellcheck="false" autocomplete="off" placeholder="Passport 14 June 2027"></textarea></label><label class="main two" style="margin-top:10px"><span>Or open a list (Excel or CSV)</span><input class="sr" id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,text/csv,text/plain"></label>
+<div id="ask" role="group" aria-labelledby="askt" hidden><p id="askt"></p><button id="dmy"></button><button id="mdy"></button></div>
+<h2 id="dh">Remind me before</h2><div class="opts" id="days" role="group" aria-labelledby="dh"><button value="90" aria-pressed="false">90 days</button><button value="60" aria-pressed="false">60 days</button><button value="30" aria-pressed="true">30 days</button><button value="15" aria-pressed="false">15 days</button><button value="7" aria-pressed="true">7 days</button><button value="1" aria-pressed="true">1 day</button></div><p class="state">And always on the last day.</p><label class="f">At what time<input type="time" id="time" value="09:00"></label>
+<h2 id="mh">In the calendar</h2><div class="opts" id="mode" role="group" aria-labelledby="mh"><button value="1" aria-pressed="true">An entry for each reminder</button><button value="" aria-pressed="false">One entry with alerts</button></div><p class="state" id="modeNote"></p>
+<button class="main" id="save" style="margin-top:20px">Download calendar file</button><button class="main two" id="print" style="margin-top:10px">Download the list to print (PDF)</button><p class="state" id="state" role="status"></p><p class="state"><b>Your phone’s calendar app does the reminding, not this page.</b> Open the file on your phone and tap Add. Then look at one entry in your calendar and check it has an alert.</p></section>
+<section><ul id="list" aria-label="What ends, soonest first"></ul><h2 id="badh"></h2><ul class="fix" id="bad" aria-labelledby="badh"></ul></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/paper.js"></script><script src="../stock-count/logic.js"></script><script src="../merge-sheets/logic.js"></script><script src="logic.js"></script><script src="due.js"></script>
+</body>
+</html>

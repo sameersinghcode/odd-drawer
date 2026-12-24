@@ -72,6 +72,10 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Chat to PDF](tools/chat-to-pdf) | An exported chat, text or ZIP, to a readable PDF you can search, by date and person, with phone numbers hidden if you like. Asks when the day and month could be either way round |
 | [Paper Shuffle](tools/paper-shuffle) | Questions with choices to sets A, B, C and D in different orders, with an answer key for each. Mistakes are shown by line number |
 | [Trace Sheet](tools/trace-sheet) | A name, words or letters in English or Hindi to a handwriting sheet: dotted or light letters to trace, then empty lines |
+| [List to Contacts](tools/list-to-contacts) | A pasted list, Excel or CSV of names and numbers to one VCF file that adds them all to a phone. Asks the country, lists every repeat and bad number, and has a 2-contact file to try first |
+| [Due Dates](tools/due-dates) | Insurance, licence, passport and other end dates to one calendar file with reminders before each, and a one-page list to print. Asks when 03/04 can be read two ways |
+| [Photo Film](tools/photo-film) | Photos and a song to a smooth MP4 with slow movement and soft joins, upright, square or wide. Pick the part of each photo to keep in view |
+| [Real Rate](tools/real-rate) | Loan, instalment, months and fees, or a quoted flat rate, to the true yearly interest rate and a month-by-month table. Compares two offers. Arithmetic, not advice |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |

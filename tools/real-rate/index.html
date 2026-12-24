@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Rate: the true yearly interest on a loan or instalment offer</title>
+<meta name="description" content="Type the loan, the monthly instalment, the months and any fee. See the true yearly interest rate, what you pay in total and a month-by-month table to print. Turn a flat rate into the real one and compare two offers.">
+<meta property="og:title" content="Real Rate"><meta property="og:description" content="A loan offer in. Its true yearly interest, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/real-rate/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/real-rate/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a7038">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#0a7038;--ink:#fff7bd;--card:#085a2d}.f input::placeholder{opacity:.75}main.wide{display:block}.top{display:flex;flex-wrap:wrap;gap:6px 40px;align-items:end;justify-content:space-between}.top .sub{margin:12px 0 6px}
+#offers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.offer{background:var(--ink);color:#0b3d20;border-radius:24px;padding:20px 24px 24px;min-width:0}.offer h2{margin:0 0 10px;font-size:24px}.offer .f input{background:#fff}.offer .in{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:end}.offer .opts button{border-color:#0b3d20}.offer .opts button[aria-pressed=true]{background:#0b3d20;color:var(--ink)}.res{margin-top:18px;border-top:3px solid #0b3d20;padding-top:16px}.big{font-size:clamp(58px,7.4vw,104px);font-weight:700;letter-spacing:-.065em;line-height:.88}.big small{font-size:.32em;letter-spacing:-.02em;margin-left:.2em}.res dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin-top:14px;font-size:17px}.res dt{min-width:0}.res dd{font-weight:700;text-align:right}.why{font-size:19px;font-weight:600}
+#say{font-size:clamp(21px,2.2vw,28px);font-weight:700;line-height:1.25;letter-spacing:-.02em;margin:22px 0 0;max-width:44ch}.words{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;margin-top:22px;font-size:17px;max-width:1100px}.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}.go .main{width:auto;min-width:260px;flex:0 1 auto}
+#tab{overflow:auto;max-height:440px;background:#fff;color:#0b3d20;border-radius:16px;margin-top:14px}#tab table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}#tab th,#tab td{padding:8px 14px;text-align:right;white-space:nowrap}#tab th{position:sticky;top:0;background:#dff0dc}#tab tr:nth-child(even) td{background:#f4faf2}
+@media(max-width:860px){#offers,.words{grid-template-columns:minmax(0,1fr)}.offer{padding:18px}.go .main{width:100%}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main class="wide"><div class="top"><div><h1>Real Rate</h1><p class="sub">A loan offer in. Its true yearly interest, out.</p></div><div><h2 id="gh" class="sr">Write numbers like</h2><div class="opts" id="style" role="group" aria-labelledby="gh"><button value="en-IN" aria-pressed="true">1,00,000</button><button value="en-US" aria-pressed="false">100,000</button></div></div></div>
+<div id="offers"></div><p id="say" role="status"></p><p class="state" id="state" role="status"></p>
+<div class="words"><p><b>Flat rate</b> counts interest on the whole loan for the whole time, even on the part you have already paid back.</p><p><b>Reducing rate</b> counts interest only on what you still owe, so the same loan shows a much higher number: that is the real one.</p></div>
+<div class="go"><div class="opts" id="which" role="group" aria-label="Show the table for"><button value="0" aria-pressed="true">Offer A</button><button value="1" aria-pressed="false">Offer B</button></div><button class="main" id="print">Download the table (PDF)</button></div><p class="state" id="note"></p><div id="tab" tabindex="0" role="region" aria-label="Month by month"></div>
+<p class="state">This is arithmetic only, not financial advice. It takes equal instalments a month apart. Late fees, insurance and rounding by the lender are not in it unless you add them to the fee. The lender’s own paper decides what you owe. What you type stays on this page and is not saved.</p></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/paper.js"></script><script src="logic.js"></script><script src="rate.js"></script>
+</body>
+</html>
