@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Desk: join, split, turn and reorder PDF pages</title>
+<meta name="description" content="Join PDFs and photos into one PDF, remove or turn pages, change their order, or split every page out. Your files never leave your device.">
+<meta property="og:title" content="PDF Desk"><meta property="og:description" content="Join, split, turn and reorder PDF pages."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/pdf-desk/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/pdf-desk/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a2fc2">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#5a2fc2;--ink:#ffe3f1;--card:#7449dc}.main{color:#3d1b93}.main.two{color:#ffe3f1}
+#pages{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;align-items:end}#pages .th{aspect-ratio:1;display:grid;place-items:center}#pages img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 10px 20px #1d085040;transition:transform .25s}
+.row{display:flex;justify-content:center;gap:4px;margin-top:8px}.row button{width:44px;height:44px;border:0;border-radius:12px;background:var(--card);color:inherit;font:600 20px/1 system-ui}.row button:disabled{opacity:.35}#pages b{display:block;text-align:center;font-weight:600;margin-top:8px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>PDF Desk</h1><p class="sub">Join, split, turn and reorder pages. PDFs and photos in, one PDF out.</p><label class="main"><span>Add PDFs or photos</span><input class="sr" id="file" type="file" accept="application/pdf,.pdf,image/*" multiple></label><label class="f">Keep only these pages<input id="keep" inputmode="text" placeholder="1-3, 7" autocomplete="off"></label><button class="link" id="do">Keep them</button> &nbsp; <button class="link" id="clear">Start again</button><button class="main" id="save" style="margin-top:14px">Download one PDF</button><button class="main two" id="split" style="margin-top:10px">Split into single pages</button><p class="state" id="state" role="status">This is an example. Add your own file.</p></section><section><ol id="pages"></ol></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/pdf/pdf-lib.min.js"></script><script src="../../shared/pdfs.js"></script><script src="logic.js"></script><script src="desk.js"></script>
+</body>
+</html>

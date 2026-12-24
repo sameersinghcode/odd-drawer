@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign PDF: put your signature, name and date on a PDF</title>
+<meta name="description" content="Draw or add your signature, type your name or date, drag it into place and download the signed PDF. Nothing is uploaded.">
+<meta property="og:title" content="Sign PDF"><meta property="og:description" content="PDF in. The same PDF with your signature out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/sign-pdf/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/sign-pdf/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#d9e3ff">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#d9e3ff;--ink:#14227a;--card:#f1f5ff}#wrap{display:grid;justify-items:center;gap:14px}#page{position:relative;width:min(100%,680px);box-shadow:0 18px 40px #14227a30;touch-action:pan-y}#page>canvas{width:100%;display:block}.it{position:absolute;border:2px dashed #3454d1;touch-action:none;cursor:move}.it img{width:100%;height:100%;display:block;pointer-events:none}.it button{position:absolute;width:36px;height:36px;border-radius:50%;border:3px solid #fff;background:#14227a;color:#fff;font:700 17px/1 system-ui;touch-action:none;padding:0}.it .x{top:-19px;left:-19px}.it .z{right:-19px;bottom:-19px;cursor:nwse-resize}
+#nav{display:flex;gap:14px;align-items:center;font-weight:600}#nav button{border:0;border-radius:12px;background:var(--card);color:inherit;font:600 17px/1 inherit;padding:14px 18px}dialog{border:0;border-radius:24px;padding:24px;width:min(94vw,640px);color:var(--ink)}dialog::backdrop{background:#14227a99}#pad{width:100%;height:auto;background:#f5f7ff;border-radius:14px;touch-action:none;display:block;margin:12px 0}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Sign PDF</h1><p class="sub">PDF in. The same PDF with your signature, out.</p><label class="main"><span>Choose a PDF</span><input class="sr" id="file" type="file" accept="application/pdf,.pdf" ></label><button class="main two" id="draw" style="margin-top:10px">Draw my signature</button><label class="main two" style="margin-top:10px"><span>Use a photo of it</span><input class="sr" id="pic" type="file" accept="image/*" ></label><label class="f">Name, date or a tick<input id="txt" maxlength="80"></label><button class="link" id="put">Put it on the page</button><button class="main" id="save" style="margin-top:14px">Download signed PDF</button><p class="state" id="state" role="status">This is an example. Add your own file.</p><p class="state">This adds a picture of your signature. It is not a certified digital signature.</p></section><section id="wrap"><div id="page"><canvas id="cv" role="img" aria-label="The page. Drag your signature into place."></canvas></div><div id="nav"><button id="prev">Back</button><span id="n"></span><button id="next">Next</button></div></section></main><dialog id="dlg" aria-label="Draw your signature"><b>Sign with your finger or mouse</b><canvas id="pad" width="1160" height="460"></canvas><button class="main" id="ok">Use this</button><button class="link" id="wipe">Clear</button> &nbsp; <button class="link" id="no">Cancel</button></dialog>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/pdf/pdf-lib.min.js"></script><script src="../../shared/pdfs.js"></script><script src="../clean-scan/logic.js"></script><script src="signpdf.js"></script>
+</body>
+</html>

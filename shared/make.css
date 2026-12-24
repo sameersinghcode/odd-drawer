@@ -14,3 +14,4 @@ progress{width:100%;height:10px;accent-color:var(--ink);display:block;margin-top
 [hidden]{display:none!important}.drag{outline:4px dashed var(--ink);outline-offset:-14px}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:22px}h1{font-size:56px}}
 .more{display:flex;flex-wrap:wrap;gap:6px 22px;padding:26px clamp(18px,4vw,56px) 34px;font-size:17px;font-weight:500}.more span{opacity:.7;padding:8px 0}.more a{color:inherit;text-underline-offset:4px;padding:8px 0}
+::placeholder{color:inherit;opacity:.65}

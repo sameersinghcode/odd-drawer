@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF to Photos: every PDF page as a JPG or PNG</title>
+<meta name="description" content="Turn PDF pages into sharp JPG or PNG pictures you can send or post. Nothing is uploaded.">
+<meta property="og:title" content="PDF to Photos"><meta property="og:description" content="PDF in. Every page as a picture out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/pdf-to-photos/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/pdf-to-photos/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#93e0c3">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#93e0c3;--ink:#07382a;--card:#c9f3e3}#pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;align-items:start}#pages button{border:4px solid #0000;border-radius:12px;padding:0;background:none;color:inherit;font-weight:600;font-size:16px;opacity:.5}#pages button[aria-pressed=true]{border-color:var(--ink);opacity:1}#pages img{width:100%;display:block;border-radius:8px 8px 0 0}#pages span{display:block;padding:7px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>PDF to Photos</h1><p class="sub">PDF in. Every page as a picture, out.</p><label class="main"><span>Choose a PDF</span><input class="sr" id="file" type="file" accept="application/pdf,.pdf" ></label><h2>Quality</h2><div class="opts" id="dpi"><button value="110" aria-pressed="false">Small</button><button value="180" aria-pressed="true">Sharp</button><button value="300" aria-pressed="false">For print</button></div><h2>Type</h2><div class="opts" id="type"><button value="jpeg" aria-pressed="true">JPG</button><button value="png" aria-pressed="false">PNG</button></div><button class="main" id="save" style="margin-top:18px">Download photos</button><p class="state" id="state" role="status">This is an example. Add your own file.</p></section><section id="pages"></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/pdfs.js"></script><script src="photos.js"></script>
+</body>
+</html>

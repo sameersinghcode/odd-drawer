@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shrink PDF: make a PDF smaller than any limit</title>
+<meta name="description" content="Get a PDF under 200 KB, 500 KB, 1 MB or any limit a form or email asks for. The file never leaves your device.">
+<meta property="og:title" content="Shrink PDF"><meta property="og:description" content="Big PDF in. One under the limit out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/shrink-pdf/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/shrink-pdf/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffb4a8">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ffb4a8;--ink:#4a0d12;--card:#ffd9d2}#big{font-size:clamp(74px,13vw,190px);font-weight:700;letter-spacing:-.06em;line-height:.9}#was{font-size:24px;font-weight:600;margin:0 0 6px}#info{font-size:20px;margin-top:12px}#peek{max-width:min(100%,430px);margin-top:26px;box-shadow:0 18px 34px #4a0d1230;display:block}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Shrink PDF</h1><p class="sub">Big PDF in. One under the limit, out.</p><label class="main"><span>Choose a PDF</span><input class="sr" id="file" type="file" accept="application/pdf,.pdf" ></label><h2>The limit</h2><div class="opts" id="lim"><button value="200" aria-pressed="true">200 KB</button><button value="500" aria-pressed="false">500 KB</button><button value="1000" aria-pressed="false">1 MB</button><button value="2000" aria-pressed="false">2 MB</button></div><label class="f">Or type it (KB)<input id="own" inputmode="numeric" maxlength="6"></label><progress id="bar" max="1" hidden></progress><button class="main" id="save" style="margin-top:14px" disabled>Download small PDF</button><p class="state" id="state" role="status">Pages become pictures, so the text can no longer be selected.</p></section><section><p id="was"></p><p id="big"></p><p id="info"></p><canvas id="peek" role="img" aria-label="First page of the smaller PDF"></canvas></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/pdfs.js"></script><script src="logic.js"></script><script src="shrink.js"></script>
+</body>
+</html>

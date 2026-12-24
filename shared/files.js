@@ -28,8 +28,8 @@ const Files = (() => {
   const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
   const bytes = (cv, type = 'image/jpeg', q = .92) => new Promise((ok, no) => cv.toBlob(async b => b ? ok(new Uint8Array(await b.arrayBuffer())) : no(Error('This device ran out of memory. Try a smaller size.')), type, q));
   function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); window.lastSaved = { blob, name }; }
-  function take(input, on) { // file button, drag and drop, and paste
-    const go = l => { const f = [...l].filter(x => x.type.startsWith('image/') || /\.(heic|heif)$/i.test(x.name)); if (f.length) on(f); }; input.addEventListener('change', () => { go(input.files); input.value = ''; });
+  function take(input, on, ok = x => x.type.startsWith('image/') || /\.(heic|heif)$/i.test(x.name)) { // file button, drag and drop, and paste
+    const go = l => { const f = [...l].filter(ok); if (f.length) on(f); }; input.addEventListener('change', () => { go(input.files); input.value = ''; });
     addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drag'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag'); });
     addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('drag'); go(e.dataTransfer.files); }); addEventListener('paste', e => go(e.clipboardData.files));
   }

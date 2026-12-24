@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before After: two photos in, one comparison picture out</title>
+<meta name="description" content="Put a before and an after photo in one clean picture for Instagram, WhatsApp or your website. Nothing is uploaded.">
+<meta property="og:title" content="Before After"><meta property="og:description" content="Two photos in. One before and after picture out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/before-after/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/before-after/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#b5442c">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#b5442c;--ink:#ffeeda;--card:#cc5c43}.main{color:#8c2f1a}.main.two{color:#ffeeda}#out{max-width:100%;max-height:calc(100dvh - 130px);display:block;margin:auto;border-radius:10px;touch-action:none;cursor:grab;box-shadow:0 20px 40px #3b0f0650}.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Before After</h1><p class="sub">Two photos in. One clear comparison, out.</p><div class="two2"><label class="main"><span>Before</span><input class="sr" id="file" type="file" accept="image/*" multiple></label><label class="main"><span>After</span><input class="sr" id="after" type="file" accept="image/*" ></label></div><div class="two2"><label class="f">Label<input id="la" maxlength="24" value="Before"></label><label class="f">Label<input id="lb" maxlength="24" value="After"></label><label class="f">Zoom<input id="za" type="range" min="100" max="300" value="100"></label><label class="f">Zoom<input id="zb" type="range" min="100" max="300" value="100"></label></div><h2>Shape</h2><div class="opts" id="shape"><button value="1350" aria-pressed="true">Post</button><button value="1080" aria-pressed="false">Square</button><button value="1920" aria-pressed="false">Story</button></div><h2>Arrange</h2><div class="opts" id="way"><button value="side" aria-pressed="true">Side by side</button><button value="stack" aria-pressed="false">One above the other</button></div><button class="main" id="save" style="margin-top:18px">Download picture</button><p class="state" id="state" role="status">This is an example. Drag a photo to move it.</p></section><section><canvas id="out" role="img" aria-label="The comparison picture. Drag each half to move it."></canvas></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="ba.js"></script>
+</body>
+</html>

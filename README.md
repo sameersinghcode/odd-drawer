@@ -1,4 +1,4 @@
-# Odd Drawer
+# Find My Tool
 
 **Try them: https://odd-drawer.pages.dev**
 
@@ -25,6 +25,13 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Frame Grab](tools/frame-grab) | Video in, Its sharpest photos out |
 | [Wall Poster](tools/wall-poster) | Any picture in, A giant poster on A4 pages out |
 | [Slide Post](tools/slide-post) | Your text in, A ready-to-post carousel out |
+| [PDF Desk](tools/pdf-desk) | Join, split, turn and reorder PDF pages |
+| [Sign PDF](tools/sign-pdf) | PDF in, The same PDF with your signature out |
+| [Shrink PDF](tools/shrink-pdf) | Big PDF in, One under the limit out |
+| [PDF to Photos](tools/pdf-to-photos) | PDF in, Every page as a picture out |
+| [Two Sides](tools/two-sides) | Both sides of an ID card in, One A4 page out |
+| [Mark It](tools/mark-it) | Many photos in, All with your name or logo out |
+| [Before After](tools/before-after) | Two photos in, One clear comparison out |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
@@ -60,4 +67,4 @@ Word Bill uses 238 words a minute, the average silent reading speed for English 
 
 ## Licence
 
-Code: MIT. Receipt reading uses [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), bundled in `tools/split-bill/ocr`. QR codes use [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT). Fonts in `shared/fonts` (Baloo 2, Funnel Display, Manrope): SIL Open Font License 1.1, subset to Latin.
+Code: MIT. Receipt reading uses [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), bundled in `tools/split-bill/ocr`. PDF pages are drawn by [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0) and written by [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT), both in `shared/pdf`. QR codes use [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT). Fonts in `shared/fonts` (Baloo 2, Funnel Display, Manrope): SIL Open Font License 1.1, subset to Latin.
