@@ -87,6 +87,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Meet Time](tools/meet-time) | Cities and working hours to the hours that suit everybody, daylight saving included, with a message to copy and a calendar file. If none do, the closest three |
 | [Sub Shift](tools/sub-shift) | An SRT or VTT file moved by any number of seconds, or stretched to fit two matched lines, checked over your own video. Everything but the times stays as it was |
 | [Sticker Sheet](tools/sticker-sheet) | Photos or cut-out PNGs to a sheet of stickers with a white border that follows the shape and a thin cut line, at the size you choose |
+| [Tile Count](tools/tile-count) | Floor or wall size, doors and windows, tile, gap and pattern to a drawing to scale with the cut tiles marked, the tiles and boxes to buy, and the cost |
+| [Room Fit](tools/room-fit) | Room and furniture sizes to a plan you drag and turn, with overlaps, door swings and walking space checked, and a PDF or PNG to scale |
+| [Best Pack](tools/best-pack) | Prices and pack sizes, with offers like "20% extra" or "buy 2 get 1", to the cheapest for the same amount |
+| [Split Talk](tools/split-talk) | A long recording to MP3 parts, cut at the pauses near the length or number of parts you choose |
+| [Cook For](tools/cook-for) | A recipe, in English or Hindi, resized for more or fewer people in amounts a cup, spoon or scale can measure |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
 | [Table Town](tools/table-town) | Paste rows from a spreadsheet and get a 3D city |

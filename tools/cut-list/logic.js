@@ -12,7 +12,8 @@ const Cut = (() => {
     while (said && (m = ONE.exec(s.slice(at))) && m[2] && U[unit(m[2])] < U[u]) { u = unit(m[2]); v += value(m[1]) * U[u]; at += m[0].length; }
     return isFinite(v) ? { v: Math.round(v), rest: s.slice(at), said } : null;
   }
-  const whole = (s, by) => { const l = length(clean(s), by); return l && !l.rest.trim() ? l.v : NaN; };
+  const whole = (s, by) => { const l = length(clean(s).replace(/^(\d+)\s*'\s*(\d+(?:\.\d+)?)$/, '$1 ft $2 in'), by); // 10'6 on its own is feet and inches
+    return l && !l.rest.trim() ? l.v : NaN; };
   const COUNT = new RegExp(`^\\s*(?:x|,|;|\\t)\\s*(\\d+)(?![\\d./])(?!\\s*(?:${UNIT})(?![\\p{L}]))\\s*(?:pcs?|pieces?|nos?)?(?![\\p{L}])`, 'iu'), tidy = s => s.replace(/^[\s,;:\-–]+|[\s,;]+$/g, '').slice(0, 40);
   function sized(s, by) {
     const two = /^\s*(\d+)\s*x\s*(.+)$/i.exec(s), l = length(s, by); if (!l) return null;
@@ -31,7 +32,7 @@ const Cut = (() => {
   const letter = i => (i >= 26 ? letter(Math.floor(i / 26) - 1) : '') + String.fromCharCode(65 + i % 26);
   const gcd = (a, b) => b ? gcd(b, a % b) : a, trim = (n, d) => String(+n.toFixed(d));
   function inches(v) { const n = v / (U.in / 64), k = Math.round(n); if (Math.abs(n - k) > .001) return trim(v / U.in, 2); const w = Math.floor(k / 64), r = k % 64, g = gcd(r, 64); return r ? `${w ? w + ' ' : ''}${r / g}/${64 / g}` : String(w); }
-  function say(v, by) { if (by === 'mm') return trim(v / U.mm, 1) + ' mm'; if (by === 'cm') return trim(v / U.cm, 2) + ' cm'; if (by === 'in') return inches(v) + ' in'; let f = Math.floor(v / U.ft), r = inches(v - f * U.ft); if (r === '12') { f++; r = '0'; } return !f ? r + ' in' : r === '0' ? f + ' ft' : `${f} ft ${r} in`; }
+  function say(v, by) { if (by === 'mm') return trim(v / U.mm, 1) + ' mm'; if (by === 'cm') return trim(v / U.cm, 2) + ' cm'; if (by === 'm') return trim(v / U.m, 3) + ' m'; if (by === 'in') return inches(v) + ' in'; let f = Math.floor(v / U.ft), r = inches(v - f * U.ft); if (r === '12') { f++; r = '0'; } return !f ? r + ' in' : r === '0' ? f + ' ft' : `${f} ft ${r} in`; }
 
   // Packs widths w (largest first, n of each) into bins of size C. Largest first into the first bin with room, then a search for a plan with fewer bins.
   function floor(w, n, C) { // no plan can use fewer bins than this (Martello and Toth, 1990)

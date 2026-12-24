@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Best Pack: which pack is really the cheapest</title>
+<meta name="description" content="Type two or more packs with their price and size, like 6 x 200 g, 20% extra or buy 2 get 1. See the cheapest per kilo, litre or piece and how much you save. Nothing is uploaded.">
+<meta property="og:title" content="Best Pack"><meta property="og:description" content="Two or more packs in. The one that costs least for what you get, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/best-pack/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/best-pack/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#d62246">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+@font-face{font-family:Hind;src:url(../../shared/fonts/Hind-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--bg:#d62246;--font:"Funnel Display",Hind,system-ui,sans-serif;--ink:#fff;--card:#ab1234}#sum{font-size:clamp(34px,4.6vw,62px);font-weight:700;letter-spacing:-.04em;line-height:1;overflow-wrap:anywhere}#dim{font-size:18px;margin:10px 0 18px;max-width:62ch}#sum{margin-bottom:12px}#dim{font-size:20px;font-weight:500;margin-bottom:22px}
+#rows{display:grid;gap:12px}.row{border:0;background:var(--card);border-radius:16px;padding:12px 14px 14px;min-width:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 10px}.row legend{float:left;grid-column:1/-1;width:100%;display:flex}.row .top{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between}.row .top input{flex:1;min-width:0;border:0;background:none;font-weight:700;font-size:19px;min-height:44px;border-bottom:2px solid #ffffff40;padding:0}.row .link{min-height:44px;min-width:44px;color:inherit}.row .f{margin-top:8px}.row .f input{background:#fff;color:#4d0515}.row .no{grid-column:1/-1;font-weight:600;font-size:16px;margin-top:9px;background:#fff;color:#8b0a28;border-radius:10px;padding:8px 12px}.row .no:empty{display:none}
+#warn{background:#ffe45c;color:#3d0410;border-radius:16px;padding:16px 18px;font-size:19px;font-weight:600;margin-bottom:20px}.shelf{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}.shelf li{background:#fff;color:#4d0515;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:end}.shelf .win{background:#ffe45c}.shelf b{font-size:21px;line-height:1.2;overflow-wrap:anywhere}.shelf strong{font-size:clamp(28px,3.4vw,42px);line-height:1;letter-spacing:-.03em;text-align:right;grid-row:span 2}.shelf strong small{display:block;font-size:15px;letter-spacing:0;font-weight:600;margin-top:4px}.shelf span{font-size:16px;font-weight:500}.shelf i{grid-column:1/-1;height:10px;border-radius:9px;background:#d62246;margin-top:10px;min-width:8px}.shelf .win i{background:#4d0515}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Best Pack</h1><p class="sub">Two or more packs in. The one that costs least for what you get, out.</p><div id="rows"></div><button class="main two" id="add" style="margin-top:12px">Add a pack</button><button class="link" id="clear" style="color:inherit;min-height:44px">Clear and start my own</button><p class="state" id="state" role="status"></p><p class="state">You can write 500 g, 6 x 200 ml, 1 dozen, 1 kg + 20% extra, 200 g buy 2 get 1, or 10% off.</p><p class="state">“20% extra” is added to the size you type. If the pack already prints the bigger size, type that and leave the extra out. Fluid ounces are US ones. A cheaper kilo is only a saving if you finish it, and quality is yours to judge.</p></section><section><p id="sum" role="status"></p><p id="dim"></p><p id="warn" role="alert" hidden></p><div id="out"></div><button class="main" id="copy" style="max-width:360px">Copy the result</button></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="pack.js"></script>
+</body>
+</html>
