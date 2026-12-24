@@ -57,6 +57,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Rent Receipts](tools/rent-receipts) | One short form to a receipt for each month of rent already paid, with the amount in words and room to sign |
 | [Photo Proof](tools/photo-proof) | Many photos to copies with the date, time and a note stamped on, and location data removed. Says where each date came from |
 | [Duty Chart](tools/duty-chart) | Names, shifts and days off to a fair weekly or monthly roster, as PDF, Excel or a chat message. Says so when a shift cannot be filled |
+| [Black Out](tools/black-out) | A PDF to a safe copy with chosen words or areas truly removed. Pages become pictures, and the new file is opened again and checked for anything left behind |
+| [Twin Finder](tools/twin-finder) | A pile of photos to groups of duplicates and near-duplicates, best one suggested, and a ZIP of the keepers. Deletes nothing |
+| [Fold Book](tools/fold-book) | A PDF to booklet order, two pages a side, ready to print, fold and staple. Left to right or right to left, text stays sharp |
+| [Message Merge](tools/message-merge) | A list and one message with blanks like {name} to a personal message for each person. Missing blanks and wrong numbers are flagged, and nothing is sent for you |
+| [Join Notes](tools/join-notes) | Several voice notes or audio files, in your order, to one MP3 with equal loudness and a short gap between them |
 | [Scope Creep](tools/scope-creep) | A monster grows with every free extra a client asks for, then writes the polite message that shrinks it |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
@@ -66,7 +71,7 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 
 ## Privacy
 
-Everything runs in your browser. No analytics, no accounts, no outside requests. Some tools save your last entry in your own browser's storage. The exceptions are buttons that open another app when you press them: WhatsApp in Nudge Dial and Split Bill, Google Calendar in Chat to Calendar, and your phone's share menu in Trip Kitty.
+Everything runs in your browser. No analytics, no accounts, no outside requests. Some tools save your last entry in your own browser's storage. The exceptions are buttons that open another app when you press them: WhatsApp in Nudge Dial, Split Bill and Message Merge (one person at a time, with that number and message in the link), Google Calendar in Chat to Calendar, and your phone's share menu in Trip Kitty.
 
 ## Run it
 

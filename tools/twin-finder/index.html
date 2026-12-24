@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twin Finder: find duplicate and near-duplicate photos</title>
+<meta name="description" content="Add a pile of photos and see the duplicates and near-duplicates side by side, with the sharpest and largest suggested. Download the keepers as a ZIP. Nothing is uploaded or deleted.">
+<meta property="og:title" content="Twin Finder"><meta property="og:description" content="A pile of photos in. Only the keepers, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/twin-finder/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/twin-finder/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#00695c">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#00695c;--ink:#ffd3e6;--card:#0b8072}#sum{font-size:clamp(34px,4.6vw,62px);font-weight:700;letter-spacing:-.04em;line-height:1}#dim,#alone{font-size:18px;margin:8px 0 6px}#groups{list-style:none;padding:0}#groups h2{margin:20px 0 10px}.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.set button{display:flex;flex-direction:column;justify-content:flex-start;border:0;background:var(--card);border-radius:16px;padding:0 0 12px;text-align:left;overflow:hidden;min-width:0;outline-offset:3px}.set button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}.set button[aria-pressed=false] img{opacity:.42}.set img{display:block;flex:none;width:100%;aspect-ratio:4/3;object-fit:contain;background:#00453c}.set b,.set span,.set em{display:block;padding:0 13px;font-size:15px;font-style:normal}.set b{font-size:21px;margin:9px 0 2px}.set .name{overflow-wrap:anywhere}.set em{font-weight:700;margin-top:5px}@media(max-width:480px){.set{grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Twin Finder</h1><p class="sub">A pile of photos in. Only the keepers, out.</p><label class="main"><span>Choose photos</span><input class="sr" id="file" type="file" multiple accept="image/*,.heic,.heif"></label><h2>Put together</h2><div class="opts" id="how"><button value="same" aria-pressed="true">Same picture</button><button value="like" aria-pressed="false">Similar shots too</button></div><button class="main" id="save" style="margin-top:22px" disabled>Download keepers</button><progress id="bar" max="1" value="0" hidden></progress><p class="state" id="state" role="status">Getting the example ready…</p><button class="link" id="clear">Start again</button><p class="state">Nothing on your device is deleted or changed. The ZIP holds untouched copies of the photos you keep. It can miss turned, mirrored or heavily cropped copies, and it cannot judge smiles or closed eyes.</p></section><section><p id="sum"></p><p id="dim"></p><p id="alone"></p><ul id="groups" aria-label="Groups of twins"></ul></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="twin.js"></script>
+</body>
+</html>

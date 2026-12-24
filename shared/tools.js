@@ -1,5 +1,5 @@
 // Every tool, the words people use for it, and the files it takes. The home page search and "More tools" links read this.
-// takes: image, images (several at once), pdf, pdfs, video, videos, audio, text, texts, sheet, sheets. The first tools listed for a file are the likeliest.
+// takes: image, images (several at once), pdf, pdfs, video, videos, audio, text, texts, sheet, sheets, audios. The first tools listed for a file are the likeliest.
 const Tools = (() => {
   const T = (slug, name, group, takes, words) => ({ slug, name, group, takes: takes.split(' ').filter(Boolean), words });
   const ALL = [
@@ -32,7 +32,7 @@ const Tools = (() => {
     T('fit-to-send', 'Fit to Send', 'video', 'video', 'whatsapp video compress compressor reduce shrink small smaller size mb limit email send big too large status mp4 mov convert chota'),
     T('clip-it', 'Clip It', 'video', 'video', 'trim video cut video part section shorten mute remove sound from video start end crop time kaatna'),
     T('voice-cleaner', 'Voice Cleaner', 'video', 'audio video', 'noise remove removal background noise fan traffic wind hiss clean clear voice audio enhance podcast recording denoise awaaz आवाज'),
-    T('sound-out', 'Sound Out', 'video', 'video audio', 'video to mp3 mp4 to mp3 extract audio sound song music convert wav m4a ringtone audio converter'),
+    T('sound-out', 'Sound Out', 'video', 'video audio audios', 'video to mp3 mp4 to mp3 extract audio sound song music convert wav m4a ringtone audio converter'),
     T('heic-to-jpg', 'HEIC to JPG', 'photo', 'image images', 'heic heif iphone photo convert converter jpg jpeg png open image format photo to png webp to jpg'),
     T('subtitle-maker', 'Subtitle Maker', 'video', 'video', 'subtitle subtitles caption captions srt text on video words hindi add lines burn lyrics type write reel सबटाइटल'),
     T('reel-shape', 'Reel Shape', 'video', 'video', 'vertical video horizontal landscape portrait 9:16 reel reels shorts story status convert wide tall aspect ratio blur background crop video resize video square 4:5'),
@@ -54,6 +54,11 @@ const Tools = (() => {
     T('rent-receipts', 'Rent Receipts', 'paper', '', 'rent receipt kiraya house tenant landlord monthly receipts pdf generator hra pan signature किराया रसीद makaan'),
     T('photo-proof', 'Photo Proof', 'photo', 'image images', 'timestamp time stamp date stamp on photo add date time note place site work delivery meter reading geotag camera many photos bulk तारीख समय फोटो tareekh'),
     T('duty-chart', 'Duty Chart', 'shop', '', 'duty roster rota shift schedule staff employees guards nurses weekly monthly timetable planner night shift days off fair generator ड्यूटी शिफ्ट रोस्टर'),
+    T('black-out', 'Black Out', 'paper', 'pdf', 'redact redaction black out blackout hide remove words name number pdf censor private confidential aadhaar account cover permanently safe copy metadata sensitive chupana mitana छुपाना मिटाना काला करना'),
+    T('twin-finder', 'Twin Finder', 'photo', 'images', 'duplicate duplicates photos find same similar identical twin double copies cleanup clean gallery best sharpest blurry burst storage full ek jaisi photo डुप्लीकेट एक जैसी फोटो'),
+    T('fold-book', 'Fold Book', 'paper', 'pdf', 'booklet print pdf book fold folded imposition two pages per sheet saddle stitch staple zine duplex both sides brochure magazine kitab chapna किताब पुस्तिका छापना'),
+    T('message-merge', 'Message Merge', 'text', 'sheet text', 'mail merge personal message bulk names list excel csv whatsapp template customers parents students invite reminder each person personalised sabko message bhejna सबको संदेश नाम सूची'),
+    T('join-notes', 'Join Notes', 'video', 'audios audio', 'join merge combine voice notes audio files mp3 m4a ogg opus wav one together whatsapp recordings songs joiner same volume loudness awaaz jodna आवाज जोड़ना ऑडियो'),
     T('nudge-dial', 'Nudge Dial', 'text', '', 'payment reminder polite message late overdue client money due unpaid ask udhaar paisa उधार पैसे'),
     T('word-bill', 'Word Bill', 'text', 'text', 'long message email shorten reading time words meeting cost team cut write'),
     T('table-town', 'Table Town', 'fun', 'text', 'spreadsheet data chart graph city 3d csv excel numbers visual sales'),
@@ -71,7 +76,7 @@ const Tools = (() => {
   function kind(f) { const e = (f.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '', m = f.type || ''; return m === 'application/pdf' || e === 'pdf' ? 'pdf' : m.startsWith('image/') || /^(jpe?g|png|webp|gif|heic|heif|avif|bmp)$/.test(e) ? 'image' : m.startsWith('video/') || /^(mp4|mov|m4v|webm|mkv)$/.test(e) ? 'video' : m.startsWith('audio/') || /^(mp3|wav|m4a|aac|ogg|opus|flac)$/.test(e) ? 'audio' : (/^text\/(plain|csv|markdown|tab)/.test(m) && !/^xls/.test(e)) || /^(txt|csv|tsv|md)$/.test(e) ? 'text' : /^xls[xm]?$/.test(e) || /spreadsheetml|ms-excel/.test(m) ? 'sheet' : ''; }
   function forFiles(files) { // the file name often says what it is
     const ks = new Set(files.map(kind)); if (ks.size === 2 && ks.has('pdf') && ks.has('image')) return ALL.filter(t => t.slug === 'pdf-desk' || t.slug === 'rename-many'); if (ks.size === 2 && ks.has('text') && ks.has('sheet')) return ALL.filter(t => t.slug === 'merge-sheets' || t.slug === 'rename-many'); const extra = files.length > 1 ? ALL.filter(t => t.slug === 'rename-many') : []; /* takes a pile of anything */ if (ks.size !== 1 || ks.has('')) return extra; const k = [...ks][0], many = files.length > 1, n = files.map(f => f.name).join(' ').toLowerCase(), list = ALL.filter(t => t.takes.includes(k) || t.takes.includes(k + 's')), up = s => { const t = list.find(x => x.slug === s); if (t) { list.splice(list.indexOf(t), 1); list.unshift(t); } };
-    if (k === 'text') up(/\.(csv|tsv)/.test(n) ? 'table-town' : 'slide-post'); if (k === 'video') up('fit-to-send'); if (many && (k === 'image' || k === 'pdf' || k === 'video' || (k === 'text' && files.every(f => /\.[ct]sv$/i.test(f.name))))) { const m = list.filter(t => t.takes.includes(k + 's')); list.splice(0, list.length, ...m); } if (/screen ?shot|screenshot/.test(n)) up(many ? 'long-shot' : 'hide-it'); if (/scan|doc|page|certificate|marksheet/.test(n)) up('clean-scan'); if (/sign/.test(n)) up('sign-lift'); if (/\.hei[cf]/.test(n)) up('heic-to-jpg'); if (/aadha?ar|pan ?card|licen[cs]e|id ?card/.test(n)) up('two-sides'); if (/receipt|bill/.test(n) && !many) up('split-bill'); return [...list, ...extra];
+    if (k === 'text') up(/\.(csv|tsv)/.test(n) ? 'table-town' : 'slide-post'); if (k === 'video') up('fit-to-send'); if (many && (k === 'image' || k === 'pdf' || k === 'video' || k === 'audio' || (k === 'text' && files.every(f => /\.[ct]sv$/i.test(f.name))))) { const m = list.filter(t => t.takes.includes(k + 's')); list.splice(0, list.length, ...m); } if (/screen ?shot|screenshot/.test(n)) up(many ? 'long-shot' : 'hide-it'); if (/scan|doc|page|certificate|marksheet/.test(n)) up('clean-scan'); if (/sign/.test(n)) up('sign-lift'); if (/\.hei[cf]/.test(n)) up('heic-to-jpg'); if (/aadha?ar|pan ?card|licen[cs]e|id ?card/.test(n)) up('two-sides'); if (/receipt|bill/.test(n) && !many) up('split-bill'); return [...list, ...extra];
   }
   return { ALL, GROUPS, search, kind, forFiles };
 })();

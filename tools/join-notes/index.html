@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join Notes: several voice notes into one MP3</title>
+<meta name="description" content="Put voice notes and audio files in order and get one MP3, with every voice at the same loudness and a short gap between them. MP3, M4A, OGG, Opus and WAV. Nothing is uploaded.">
+<meta property="og:title" content="Join Notes"><meta property="og:description" content="Several voice notes in. One MP3, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/join-notes/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/join-notes/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#5a6600">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#5a6600;--ink:#fcffd0;--card:#737f1a}#sum{font-size:clamp(34px,4.6vw,62px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:18px}#list{list-style:none;padding:0;display:grid;gap:12px}#list li{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}#list b{font-size:19px;overflow-wrap:anywhere;line-height:1.25}#list span{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}#list audio,#done{width:100%;height:44px;display:block}#done{margin-bottom:18px}.row{display:flex;gap:6px}.row button{border:0;border-radius:10px;background:var(--bg);font-weight:600;font-size:16px;padding:9px 14px;min-height:44px}.row button:disabled{opacity:.4;cursor:default}@media(max-width:560px){#list audio,.row{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Join Notes</h1><p class="sub">Several voice notes in. One MP3, out.</p><label class="main"><span>Add voice notes</span><input class="sr" id="file" type="file" multiple accept="audio/*,video/*,.mp3,.m4a,.ogg,.oga,.opus,.wav,.aac,.flac"></label><h2>Loudness</h2><div class="opts" id="level"><button value="1" aria-pressed="true">Make them equal</button><button value="" aria-pressed="false">Leave as it is</button></div><h2>Gap between notes</h2><div class="opts" id="gap"><button value="0" aria-pressed="false">None</button><button value="0.5" aria-pressed="true">Half a second</button><button value="1" aria-pressed="false">1 second</button><button value="2" aria-pressed="false">2 seconds</button></div><button class="main" id="save" style="margin-top:22px" disabled>Join and download</button><progress id="bar" max="1" value="0" hidden></progress><p class="state" id="state" role="status">Getting the example ready…</p><p class="state">Equal loudness also raises the background noise of a quiet note. It does not clean it: use <a href="../voice-cleaner/" style="color:inherit">Voice Cleaner</a> for that.</p></section><section><p id="sum"></p><audio id="done" controls hidden aria-label="Listen to the joined file"></audio><ol id="list" aria-label="Notes in order"></ol><button class="link" id="sort" hidden>Sort by name</button></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/media.js"></script><script src="logic.js"></script><script src="join.js"></script>
+</body>
+</html>
