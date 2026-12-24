@@ -29,6 +29,11 @@ const Tools = (() => {
     T('two-sides', 'Two Sides', 'paper', 'image images', 'id card aadhaar aadhar pan licence license voter front back both sides one page a4 photocopy copy xerox print kyc hotel sim आधार'),
     T('mark-it', 'Mark It', 'photo', 'image images', 'watermark logo name number stamp brand protect photos bulk batch many copyright shop text on photo'),
     T('before-after', 'Before After', 'photo', 'image images', 'before after compare comparison side by side collage two photos transformation salon gym renovation progress'),
+    T('fit-to-send', 'Fit to Send', 'video', 'video', 'whatsapp video compress compressor reduce shrink small smaller size mb limit email send big too large status mp4 mov convert chota'),
+    T('clip-it', 'Clip It', 'video', 'video', 'trim video cut video part section shorten mute remove sound from video start end crop time kaatna'),
+    T('voice-cleaner', 'Voice Cleaner', 'video', 'audio video', 'noise remove removal background noise fan traffic wind hiss clean clear voice audio enhance podcast recording denoise awaaz आवाज'),
+    T('sound-out', 'Sound Out', 'video', 'video audio', 'video to mp3 mp4 to mp3 extract audio sound song music convert wav m4a ringtone audio converter'),
+    T('heic-to-jpg', 'HEIC to JPG', 'photo', 'image images', 'heic heif iphone photo convert converter jpg jpeg png open image format photo to png webp to jpg'),
     T('nudge-dial', 'Nudge Dial', 'text', '', 'payment reminder polite message late overdue client money due unpaid ask udhaar paisa उधार पैसे'),
     T('word-bill', 'Word Bill', 'text', 'text', 'long message email shorten reading time words meeting cost team cut write'),
     T('table-town', 'Table Town', 'fun', 'text', 'spreadsheet data chart graph city 3d csv excel numbers visual sales'),
@@ -46,7 +51,7 @@ const Tools = (() => {
   function kind(f) { const e = (f.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase() || '', m = f.type || ''; return m === 'application/pdf' || e === 'pdf' ? 'pdf' : m.startsWith('image/') || /^(jpe?g|png|webp|gif|heic|heif|avif|bmp)$/.test(e) ? 'image' : m.startsWith('video/') || /^(mp4|mov|m4v|webm|mkv)$/.test(e) ? 'video' : m.startsWith('audio/') || /^(mp3|wav|m4a|aac|ogg|opus|flac)$/.test(e) ? 'audio' : /^text\/(plain|csv|markdown|tab)/.test(m) || /^(txt|csv|tsv|md)$/.test(e) ? 'text' : ''; }
   function forFiles(files) { // the file name often says what it is
     const ks = new Set(files.map(kind)); if (ks.size === 2 && ks.has('pdf') && ks.has('image')) return ALL.filter(t => t.slug === 'pdf-desk'); if (ks.size !== 1 || ks.has('')) return []; const k = [...ks][0], many = files.length > 1, n = files.map(f => f.name).join(' ').toLowerCase(), list = ALL.filter(t => t.takes.includes(k) || (k === 'image' && t.takes.includes('images'))), up = s => { const t = list.find(x => x.slug === s); if (t) { list.splice(list.indexOf(t), 1); list.unshift(t); } };
-    if (k === 'text') up(/\.(csv|tsv)/.test(n) ? 'table-town' : 'slide-post'); if (k === 'video') up('frame-grab'); if (many && (k === 'image' || k === 'pdf')) { const m = list.filter(t => t.takes.includes(k + 's')); list.splice(0, list.length, ...m); } if (/screen ?shot|screenshot/.test(n)) up(many ? 'long-shot' : 'hide-it'); if (/scan|doc|page|certificate|marksheet/.test(n)) up('clean-scan'); if (/sign/.test(n)) up('sign-lift'); if (/aadha?ar|pan ?card|licen[cs]e|id ?card/.test(n)) up('two-sides'); if (/receipt|bill/.test(n) && !many) up('split-bill'); return list;
+    if (k === 'text') up(/\.(csv|tsv)/.test(n) ? 'table-town' : 'slide-post'); if (k === 'video') up('fit-to-send'); if (many && (k === 'image' || k === 'pdf')) { const m = list.filter(t => t.takes.includes(k + 's')); list.splice(0, list.length, ...m); } if (/screen ?shot|screenshot/.test(n)) up(many ? 'long-shot' : 'hide-it'); if (/scan|doc|page|certificate|marksheet/.test(n)) up('clean-scan'); if (/sign/.test(n)) up('sign-lift'); if (/\.hei[cf]/.test(n)) up('heic-to-jpg'); if (/aadha?ar|pan ?card|licen[cs]e|id ?card/.test(n)) up('two-sides'); if (/receipt|bill/.test(n) && !many) up('split-bill'); return list;
   }
   return { ALL, GROUPS, search, kind, forFiles };
 })();

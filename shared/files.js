@@ -24,7 +24,14 @@ const Files = (() => {
     obj(2, `<</Type/Pages/Kids[${kids.join(' ')}]/Count ${kids.length}>>`); const x = at; put(`xref\n0 ${id}\n0000000000 65535 f \n`); for (let i = 1; i < id; i++) put(String(off[i]).padStart(10, '0') + ' 00000 n \n'); put(`trailer<</Size ${id}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
     return new Blob(out, { type: 'application/pdf' });
   }
-  async function picture(file) { const im = new Image(); im.src = URL.createObjectURL(file); try { await im.decode(); } catch { throw Error('This picture could not be opened. Try a JPG or PNG.'); } return im; } // <img> also turns phone photos the right way up
+  const at = typeof document === 'undefined' ? '' : document.currentScript.src.replace(/[^/]*$/, ''); let heif;
+  async function heic(file) { // iPhone photos, for browsers that cannot open them on their own
+    const b = new Uint8Array(await file.arrayBuffer()); if (String.fromCharCode(...b.subarray(4, 8)) !== 'ftyp') throw Error('not HEIC');
+    const lib = await (heif ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = at + 'media/libheif-bundle.js'; s.onload = () => ok(typeof libheif === 'function' ? libheif() : libheif); s.onerror = () => { heif = null; no(Error('offline')); }; document.head.append(s); }));
+    const all = new lib.HeifDecoder().decode(b), im = all.find(i => i.is_primary?.()) || all[0], w = im.get_width(), h = im.get_height(), cv = canvas(w, h), c = cv.getContext('2d'), d = c.createImageData(w, h);
+    await new Promise((ok, no) => im.display(d, r => r ? ok() : no(Error('damaged')))); c.putImageData(d, 0, 0); all.forEach(i => i.free?.()); return new Blob([await bytes(cv, 'image/jpeg', .97)], { type: 'image/jpeg' });
+  }
+  async function picture(file) { const im = new Image(); im.src = URL.createObjectURL(file); try { await im.decode(); } catch { URL.revokeObjectURL(im.src); try { im.src = URL.createObjectURL(await heic(file)); await im.decode(); } catch { throw Error('This picture could not be opened. Try a JPG or PNG.'); } } return im; } // <img> also turns phone photos the right way up
   const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
   const bytes = (cv, type = 'image/jpeg', q = .92) => new Promise((ok, no) => cv.toBlob(async b => b ? ok(new Uint8Array(await b.arrayBuffer())) : no(Error('This device ran out of memory. Try a smaller size.')), type, q));
   function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); window.lastSaved = { blob, name }; }

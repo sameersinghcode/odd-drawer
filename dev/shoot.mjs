@@ -5,9 +5,11 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const BIN = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const live = new Set(); for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => process.exit(1)); process.on('exit', () => live.forEach(p => p.kill())); // never leave browsers behind
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export async function open() {
   const dir = mkdtempSync(join(tmpdir(), 'ou-')), p = spawn(BIN, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + dir, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  live.add(p); p.on('exit', () => live.delete(p));
   const base = await new Promise((ok, no) => { let s = ''; p.stderr.on('data', d => { const m = (s += d).match(/ws:\/\/([^/]+)/); if (m) ok(m[1]); }); setTimeout(() => no(Error('Chrome did not start')), 15000); });
   const tab = (await (await fetch(`http://${base}/json`)).json()).find(t => t.type === 'page'), ws = new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise(r => (ws.onopen = r)); let n = 0; const waiting = new Map(), errors = [];

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip It: cut the part you want from a video</title>
+<meta name="description" content="Pick the start and end of a video and download just that part, with or without sound. Nothing is uploaded.">
+<meta property="og:title" content="Clip It"><meta property="og:description" content="Long video in. Only the part you want out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/clip-it/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/clip-it/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12343b">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#12343b;--ink:#ffcf6b;--card:#1f4d56}body{color:#f2efe4}.main{color:#12343b}.main.two{color:#f2efe4}.opts button{color:#f2efe4}.opts button[aria-pressed=true]{color:#12343b}#vid{display:block;width:100%;max-height:62dvh;border-radius:16px;background:#0004}#strip{position:relative;margin:18px 0 0;height:84px;border-radius:12px;overflow:hidden;background:var(--card)}#film{width:100%;height:100%;object-fit:fill;display:block}#strip i{position:absolute;top:0;bottom:0;border:5px solid var(--ink);border-radius:12px;box-shadow:0 0 0 999px #12343bcc}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}input[type=range]{width:100%;height:44px;accent-color:var(--ink)}.two2 b{font-size:28px;font-variant-numeric:tabular-nums;display:block}#len{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Clip It</h1><p class="sub">Long video in. Only the part you want, out.</p><label class="main"><span>Choose a video</span><input class="sr" id="file" type="file" accept="video/*,.mov,.mkv,.m4v" ></label><h2>Sound</h2><div class="opts" id="snd"><button value="1" aria-pressed="true">Keep</button><button value="0" aria-pressed="false">Remove</button></div><h2>Clip length: <span id="len">0:00.0</span></h2><button class="main two" id="try">Play the clip</button><button class="main" id="save" style="margin-top:10px" disabled>Download clip</button><progress id="bar" max="1" value="0" hidden></progress><p class="state" id="state" role="status">Getting the example ready…</p></section><section><video id="vid" controls playsinline preload="auto"></video><div id="strip"><canvas id="film" role="img" aria-label="Small pictures along the video"></canvas><i></i></div><div class="two2"><label>Start<b id="ta">0:00.0</b><input id="a" type="range" min="0" max="1" step="0.05" value="0"></label><label>End<b id="tb">0:00.0</b><input id="b" type="range" min="0" max="1" step="0.05" value="1"></label><button class="main two" id="sa">Start here</button><button class="main two" id="sb">End here</button></div></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/media.js"></script><script src="clip.js"></script>
+</body>
+</html>

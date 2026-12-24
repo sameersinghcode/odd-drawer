@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEIC to JPG: open iPhone photos anywhere</title>
+<meta name="description" content="Turn iPhone HEIC photos into JPG or PNG, one or hundreds at a time. The photos never leave your device.">
+<meta property="og:title" content="HEIC to JPG"><meta property="og:description" content="iPhone photos in. JPGs that open anywhere out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/heic-to-jpg/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/heic-to-jpg/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffd84d">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ffd84d;--ink:#3a2a00;--card:#ffe98f}#grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}#grid canvas,#grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}#grid span{display:block;font-weight:600;margin-top:8px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>HEIC to JPG</h1><p class="sub">iPhone photos in. JPGs that open anywhere, out.</p><label class="main"><span>Add photos</span><input class="sr" id="file" type="file" accept="image/*,.heic,.heif" multiple></label><h2>Type</h2><div class="opts" id="type"><button value="jpeg" aria-pressed="true">JPG</button><button value="png" aria-pressed="false">PNG</button></div><h2>Size</h2><div class="opts" id="long"><button value="0" aria-pressed="true">Full size</button><button value="2048" aria-pressed="false">Medium</button><button value="1200" aria-pressed="false">Small</button></div><button class="main" id="save" style="margin-top:18px" disabled>Download photos</button><p class="state" id="state" role="status">These are examples. Add your own photos.</p></section><section><ul id="grid"></ul></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="heic.js"></script>
+</body>
+</html>

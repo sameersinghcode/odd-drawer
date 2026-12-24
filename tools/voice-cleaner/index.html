@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Cleaner: remove fan, traffic and hiss from a voice</title>
+<meta name="description" content="Clean background noise from a voice recording or a video, then download the clear voice. Nothing is uploaded.">
+<meta property="og:title" content="Voice Cleaner"><meta property="og:description" content="Noisy voice in. Clear voice out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/voice-cleaner/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/voice-cleaner/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#4a1d4f">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#4a1d4f;--ink:#ffd3f0;--card:#6a3270}.main{color:#4a1d4f}.main.two{color:#ffd3f0}#box{position:relative;overflow:hidden}#wave{width:100%;height:clamp(280px,52vh,520px);display:block}#head{position:absolute;top:0;bottom:0;width:3px;background:#ffd23f;left:-1%}#box b{position:absolute;left:0;font-size:22px;font-weight:600}.play{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Voice Cleaner</h1><p class="sub">Noisy voice in. Clear voice, out.</p><label class="main"><span>Choose audio or video</span><input class="sr" id="file" type="file" accept="audio/*,video/*,.m4a,.mkv" ></label><h2>Clean how much</h2><div class="opts" id="keep"><button value="0.3" aria-pressed="false">A little</button><button value="0.06" aria-pressed="true">Normal</button><button value="0" aria-pressed="false">All of it</button></div><h2>Volume</h2><div class="opts" id="loud"><button value="1" aria-pressed="true">Make it clear and loud</button><button value="0" aria-pressed="false">Leave as it is</button></div><progress id="bar" max="1" value="0" hidden></progress><button class="main" id="vidsave" style="margin-top:18px" hidden>Download video with clean voice</button><button class="main" id="save" style="margin-top:18px" disabled>Download voice (WAV)</button><p class="state" id="state" role="status">This is an example.</p></section><section><div id="box"><b style="top:0">Before</b><b style="top:50%">After</b><canvas id="wave" role="img" aria-label="Two sound waves: before and after cleaning"></canvas><i id="head"></i></div><div class="play"><button class="main two" id="old">Play before</button><button class="main" id="new">Play after</button></div></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/media.js"></script><script src="../tight-cut/logic.js"></script><script src="logic.js"></script><script src="voice.js"></script>
+</body>
+</html>

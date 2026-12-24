@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound Out: take the sound out of a video as MP3</title>
+<meta name="description" content="Turn videos or recordings into MP3 or WAV, one or many at a time. Nothing is uploaded.">
+<meta property="og:title" content="Sound Out"><meta property="og:description" content="Video in. Its sound as MP3 out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/sound-out/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/sound-out/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff8a5c">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ff8a5c;--ink:#40120a;--card:#ffb08f}#list{list-style:none;margin:0;padding:0;display:grid;gap:14px}#list li{background:var(--card);border-radius:20px;padding:26px 28px;display:grid;gap:8px}#list b{font-size:clamp(26px,3.4vw,46px);letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere}#list span{font-size:18px}#list audio{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Sound Out</h1><p class="sub">Video in. Its sound as MP3, out.</p><label class="main"><span>Choose videos or sounds</span><input class="sr" id="file" type="file" accept="audio/*,video/*,.m4a,.mkv" multiple></label><h2>Type</h2><div class="opts" id="q"><button value="128" aria-pressed="false">MP3 small</button><button value="192" aria-pressed="true">MP3 good</button><button value="320" aria-pressed="false">MP3 best</button><button value="0" aria-pressed="false">WAV</button></div><button class="main" id="save" style="margin-top:18px" disabled>Download sound</button><progress id="bar" max="1" value="0" hidden></progress><p class="state" id="state" role="status">This is an example. Add your own video.</p></section><section><ol id="list"></ol></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../../shared/media.js"></script><script src="sound.js"></script>
+</body>
+</html>
