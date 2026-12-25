@@ -99,6 +99,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Photo Report](tools/photo-report) | Photos and notes in, a numbered PDF report out |
 | [Lock It](tools/lock-it) | Any file and a password in, a locked file that opens in a browser out |
 | [Year Page](tools/year-page) | Your dates in, the whole year on one printed page out |
+| [Clean Paste](tools/clean-paste) | Messy copied text in, clean text without stars and broken lines out |
+| [Housie Tickets](tools/housie-tickets) | The number of players in, Housie (Tambola, 90 number Bingo) tickets and a caller out |
+| [Banner Letters](tools/banner-letters) | A few words in, giant letters to print and hang out |
+| [Number Tickets](tools/number-tickets) | An event and a number range in, numbered tickets with stubs out |
+| [Roll Call](tools/roll-call) | Names and a month in, a printable attendance sheet out |
 | [Table Town](tools/table-town) | Paste rows from a spreadsheet and get a 3D city |
 | [Word Bill](tools/word-bill) | An itemised receipt for the reading time your message costs a team |
 | [Gut Coin](tools/gut-coin) | A coin flip that asks what you are hoping for, and times your answer |

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banner Letters: print big letters for a wall banner</title>
+<meta name="description" content="Type a message and print one giant letter on each page, as solid letters, outlines to colour in, or flags to hang. Nothing is uploaded.">
+<meta property="og:title" content="Banner Letters"><meta property="og:description" content="A few words in. Giant letters to print and hang, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/banner-letters/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/banner-letters/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff9d7a">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ff9d7a;--ink:#40101a;--card:#ffe3d8}#view{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}#view canvas{width:calc((100% - 84px)/8);min-width:44px;background:#fff;box-shadow:0 10px 20px #40101a33}#view i{flex-basis:100%;height:0}#hue{display:flex;flex-wrap:wrap;gap:8px}#hue button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;background:var(--k);outline-offset:3px}#hue button[aria-pressed=true]{border-color:#fff;outline:3px solid var(--ink)}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Banner Letters</h1><p class="sub">A few words in. Giant letters to print and hang, out.</p><label class="f" style="margin-top:0">Your words<input id="text" maxlength="60"></label><h2>Style</h2><div class="opts" id="look"><button value="solid" aria-pressed="true">Solid</button><button value="line" aria-pressed="false">Outline to colour in</button><button value="flag" aria-pressed="false">Flags</button></div><h2>Colour</h2><div id="hue"></div><h2>Size</h2><div class="opts" id="per"><button value="1" aria-pressed="true">1 letter a page</button><button value="2" aria-pressed="false">2 letters a page</button></div><h2>Paper</h2><div class="opts" id="paper"><button value="A4" aria-pressed="true">A4</button><button value="Letter" aria-pressed="false">Letter</button></div><button class="main" id="save" style="margin-top:18px">Download letters (PDF)</button><p class="state" id="state" role="status"></p></section><section><div id="view" role="img" aria-label="Preview of the letters"></div></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="banner.js"></script>
+</body>
+</html>

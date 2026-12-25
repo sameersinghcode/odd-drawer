@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean Paste: fix messy text copied from a PDF or an AI chat</title>
+<meta name="description" content="Paste messy text and get it clean: broken lines joined, stars and hash signs gone, hidden characters removed. Nothing is uploaded.">
+<meta property="og:title" content="Clean Paste"><meta property="og:description" content="Messy copied text in. Clean text, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/clean-paste/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/clean-paste/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#d6f2e4">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#d6f2e4;--ink:#0d3b2f;--card:#f0fbf5}textarea{resize:vertical;line-height:1.5}#text{min-height:220px}#out{min-height:430px;width:100%;border:0;border-radius:18px;background:var(--card);padding:20px;font-size:18px}#did{font-weight:600;margin:12px 0 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pair .main{min-height:58px;font-size:18px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Clean Paste</h1><p class="sub">Messy copied text in. Clean text, out.</p><label class="f" style="margin-top:0">Paste your text here<textarea id="text" spellcheck="false"></textarea></label><h2>What to fix</h2><div class="opts" id="fix"><button value="join" aria-pressed="true">Join broken lines</button><button value="marks" aria-pressed="true">Remove ** and #</button><button value="plain" aria-pressed="false">Plain quotes and dashes</button><button value="emoji" aria-pressed="false">Remove emojis</button></div><p class="state" id="state" role="status">This is an example. Paste your own text.</p><h2>Good to know</h2><p>Hidden characters and extra spaces are always removed. For a poem or an address, turn off Join broken lines.</p></section><section><textarea id="out" aria-label="Clean text" spellcheck="false"></textarea><div class="pair"><button class="main" id="copy">Copy clean text</button><button class="main two" id="save">Download as text file</button></div><p id="did" role="status"></p></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="paste.js"></script>
+</body>
+</html>

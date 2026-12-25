@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Tickets: print numbered tickets, tokens and coupons</title>
+<meta name="description" content="Make numbered tickets with a tear-off stub, or small queue tokens, ready to print and cut on A4. Nothing is uploaded.">
+<meta property="og:title" content="Number Tickets"><meta property="og:description" content="An event and a number range in. Numbered tickets to print, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/number-tickets/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/number-tickets/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c9e0ff">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#c9e0ff;--ink:#0c2a5e;--card:#eaf3ff}#cv{width:100%;display:block;background:#fff;box-shadow:0 18px 34px #0c2a5e30}.two2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Number Tickets</h1><p class="sub">An event and a number range in. Numbered tickets to print, out.</p><label class="f" style="margin-top:0">Title<input id="title" maxlength="50"></label><label class="f">Second line<input id="sub" maxlength="70" placeholder="Date, place or price"></label><div class="two2"><label class="f">From<input id="from" type="number" min="0" max="999999" inputmode="numeric"></label><label class="f">To<input id="to" type="number" min="0" max="999999" inputmode="numeric"></label><label class="f">Letters before<input id="pre" maxlength="6" placeholder="A-"></label></div><h2>Kind</h2><div class="opts" id="kind"><button value="stub" aria-pressed="true">Ticket with stub</button><button value="ticket" aria-pressed="false">Ticket</button><button value="token" aria-pressed="false">Small token</button></div><h2>Order</h2><div class="opts" id="order"><button value="row" aria-pressed="true">Along the page</button><button value="stack" aria-pressed="false">Cut and stack</button></div><button class="main" id="save" style="margin-top:18px">Download tickets (PDF)</button><p class="state" id="state" role="status"></p></section><section><canvas id="cv" role="img" aria-label="Preview of the first page"></canvas><h2>Good to know</h2><p>Cut and stack: cut the whole pile at once, then put the small piles on top of each other. The numbers are already in order.</p><p>These are plain numbered tickets. For entry to a paid event, add your own stamp or signature so nobody can copy them.</p></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="tickets.js"></script>
+</body>
+</html>

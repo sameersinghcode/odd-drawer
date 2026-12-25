@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Housie Tickets: print Tambola or 90 number Bingo tickets and call the game</title>
+<meta name="description" content="Print proper Housie, Tambola or 90 number Bingo tickets, call the numbers and check a winning ticket. Free, nothing is uploaded.">
+<meta property="og:title" content="Housie Tickets"><meta property="og:description" content="How many players, in. Housie tickets and a number caller, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/housie-tickets/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/housie-tickets/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffcd3c">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ffcd3c;--ink:#4b1030;--card:#fff1c2}#cv{width:100%;display:block;background:#fff;box-shadow:0 18px 34px #4b103030}.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}#now{font-size:clamp(110px,16vw,190px);font-weight:700;line-height:.9;letter-spacing:-.05em;text-align:center;margin:0;min-height:.9em}#board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:14px}#board span{aspect-ratio:1.25;display:grid;place-items:center;border-radius:8px;background:var(--card);font-weight:600;font-size:clamp(13px,1.5vw,18px)}#board .on{background:var(--ink);color:var(--bg)}#check{width:100%;display:block;margin-top:12px;border-radius:6px}.call{display:grid;grid-template-columns:2fr 1fr;gap:10px}#said{font-weight:600;min-height:24px}#won{font-weight:600}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Housie Tickets</h1><p class="sub">How many players, in. Housie tickets and a number caller, out.</p><label class="f" style="margin-top:0">Title on the tickets<input id="title" maxlength="40"></label><div class="two2"><label class="f">Tickets<input id="count" type="number" min="1" max="600" inputmode="numeric"></label><label class="f">Game number<input id="game" type="number" min="1" max="9999" inputmode="numeric"></label></div><button class="main" id="save" style="margin-top:18px">Download tickets (PDF)</button><p class="state" id="state" role="status">Six tickets on each A4 page.</p><h2>Good to know</h2><p>Every ticket has 15 numbers, five in each row. The six tickets on one page use every number from 1 to 90 once.</p><p>The same game number always makes the same tickets, so use a new one for the next game.</p></section><section><canvas id="cv" role="img" aria-label="Preview of the first page of tickets"></canvas><h2 style="margin-top:34px">Call the numbers</h2><p id="now" role="status">?</p><p id="said"></p><div class="call"><button class="main" id="next">Next number</button><button class="main two" id="undo">Undo</button></div><div id="board" aria-label="Numbers called"></div><button class="link" id="again">Start this game again</button><h2>Check a winner</h2><label class="f" style="margin-top:0">Ticket number<input id="no" type="number" min="1" inputmode="numeric" placeholder="Printed on the ticket"></label><canvas id="check" role="img" aria-label="The ticket with called numbers marked" hidden></canvas><p id="won" role="status"></p></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="housie.js"></script>
+</body>
+</html>
