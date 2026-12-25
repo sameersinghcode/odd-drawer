@@ -31,6 +31,6 @@ $('#save').onclick = async () => {
   } catch (e) { say(mine.off || /cancel/i.test(e?.name + e?.message) ? 'Stopped.' : e.message || 'That did not work. Try a shorter video.'); }
   $('#bar').hidden = true; s.textContent = 'Download video';
 };
-vid.onerror = () => { if (vid.src) say('This browser cannot play this video. Try Chrome or Safari.'); };
+vid.onerror = () => { if (vid.src) say('This browser cannot play this video. Try the newest Chrome or Safari.'); };
 const EX = 'The sun is up\nचलो बाहर चलते हैं\nand the hills are waiting'; text.value = EX; typed(); document.fonts.load('600 40px Hind', 'aनमस्ते').then(() => { now = -2; paint(); });
 Files.take($('#file'), ([f]) => use(f), Media.isVideo); Media.example().then(f => sample && use(f, true).then(() => { if (sample) vid.currentTime = lines[1].start + .4; })).catch(() => say('Choose a video to start.'));

@@ -16,7 +16,7 @@ async function use(files, ex) {
 }
 async function make(me) {
   const m = await Media.js(), all = clips.slice(), p = Join.plan(all.map(c => c.info), shape), { W, H, fps } = p, bitrate = Reel.rate(W, H, fps), codec = await Media.aac(), heard = all.some(c => c.info.a); if (bitrate * p.dur / 8 > 1.6e9) throw Error('Together these are too long for a browser. Join fewer clips at a time.');
-  if (!await m.canEncodeVideo('avc', { width: W, height: H, bitrate })) throw Error('This browser cannot make MP4 video. Try Chrome or Safari.');
+  if (!await m.canEncodeVideo('avc', { width: W, height: H, bitrate })) throw Error('This browser cannot make MP4 video. Try the newest Chrome or Safari.');
   const cv = Files.canvas(W, H), c = cv.getContext('2d'), tiny = Files.canvas(2, 2), out = new m.Output({ format: new m.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new m.BufferTarget() }), vs = new m.CanvasSource(cv, { codec: 'avc', bitrate, keyFrameInterval: 2 }), as = heard && new m.AudioBufferSource({ codec, bitrate: 192000 }), t0 = performance.now(); out.addVideoTrack(vs, { frameRate: fps }); if (as) out.addAudioTrack(as);
   try {
     await out.start();
@@ -34,7 +34,7 @@ async function make(me) {
 }
 $('#save').onclick = async () => {
   if (run) { run.off = true; return; } const me = run = {}; $('#save').textContent = 'Stop'; $('#bar').hidden = false; $('#bar').value = 0; $('#done').hidden = true; show();
-  try { const { blob, p, note } = await make(me); Files.save(blob, 'joined.mp4'); URL.revokeObjectURL($('#done').src); $('#done').src = URL.createObjectURL(blob); $('#done').hidden = false; say(`Saved: ${len(p.dur)}, ${Media.size(blob.size)}.${note}`); } catch (e) { say(me.off || /cancel/i.test(e?.name + e?.message) ? 'Stopped.' : /decod/i.test(e?.message) ? 'One of these videos cannot be read by this browser. Try Chrome or Safari.' : e.message || 'That did not work. Try fewer clips.'); }
+  try { const { blob, p, note } = await make(me); Files.save(blob, 'joined.mp4'); URL.revokeObjectURL($('#done').src); $('#done').src = URL.createObjectURL(blob); $('#done').hidden = false; say(`Saved: ${len(p.dur)}, ${Media.size(blob.size)}.${note}`); } catch (e) { say(me.off || /cancel/i.test(e?.name + e?.message) ? 'Stopped.' : /decod/i.test(e?.message) ? 'One of these videos cannot be read by this browser. Try the newest Chrome or Safari.' : e.message || 'That did not work. Try fewer clips.'); }
   run = null; $('#save').textContent = 'Join and download'; $('#bar').hidden = true; show();
 };
 Files.pick($('#shape'), v => { if (run) return; shape = v; show(); }); Files.take($('#file'), f => use(f), Media.isVideo);

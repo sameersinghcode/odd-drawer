@@ -25,7 +25,15 @@ function fitCanvas(cv, onSize) {
 const carry = (() => {
   const db = () => new Promise((ok, no) => { const r = indexedDB.open('odd-drawer', 1); r.onupgradeneeded = () => r.result.createObjectStore('hand'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const act = async (mode, f) => { const d = await db(); try { return await new Promise((ok, no) => { const t = d.transaction('hand', mode), r = f(t.objectStore('hand')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } };
-  return { put: files => act('readwrite', s => s.put({ files, at: Date.now() }, 'files')), async take() { const v = await act('readonly', s => s.get('files')); await act('readwrite', s => s.delete('files')); return v && Date.now() - v.at < 6e5 ? v.files : []; } };
+  const put = files => act('readwrite', s => s.put({ files, at: Date.now() }, 'files')), clear = () => act('readwrite', s => s.delete('files')), big = l => l.reduce((n, f) => n + (f.size || 0), 0) > 2e8;
+  return {
+    clear, // private windows in Safari cannot keep a File, only its bytes
+    put: files => put(files).catch(async e => { if (big(files)) throw e; return put(await Promise.all(files.map(async f => ({ name: f.name, type: f.type, lastModified: f.lastModified, bytes: await f.arrayBuffer() })))); }),
+    async take() { // in Safari a File stops working once its record is removed, so copy it first. Over 200 MB it stays until the home page is next opened
+      const v = await act('readonly', s => s.get('files')), old = !v || Date.now() - v.at > 6e5, keep = !old && big(v.files);
+      const files = old ? [] : keep ? v.files : await Promise.all(v.files.map(async f => new File([f.bytes instanceof ArrayBuffer ? f.bytes : await f.arrayBuffer()], f.name, { type: f.type, lastModified: f.lastModified }))); if (!keep) await clear(); return files;
+    },
+  };
 })();
 if (location.hash === '#file' && /\/tools\//.test(location.pathname)) addEventListener('load', async () => {
   history.replaceState(null, '', location.pathname); try {

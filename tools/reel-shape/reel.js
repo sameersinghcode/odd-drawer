@@ -23,4 +23,4 @@ $('#save').onclick = async () => {
   } catch (e) { say(me !== job || /cancel/i.test(e?.name + e?.message) ? 'Stopped.' : e.message || 'That did not work. Try a shorter video.'); }
   $('#bar').hidden = true; s.textContent = 'Download video';
 };
-vid.onerror = () => { if (vid.src) say('This browser cannot play this video. Try Chrome or Safari.'); }; Files.take($('#file'), ([f]) => use(f), Media.isVideo); show(); Media.example().then(f => sample && use(f, true)).catch(() => say('Choose a video to start.'));
+vid.onerror = () => { if (vid.src) say('This browser cannot play this video. Try the newest Chrome or Safari.'); }; Files.take($('#file'), ([f]) => use(f), Media.isVideo); show(); Media.example().then(f => sample && use(f, true)).catch(() => say('Choose a video to start.'));
