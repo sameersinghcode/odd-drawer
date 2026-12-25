@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel Labels: turn pasted WhatsApp addresses into parcel labels to print</title>
+<meta name="description" content="Paste customer addresses from chat messages. Get parcel labels to print and an address sheet, with missing PIN codes and phone numbers pointed out. Nothing is uploaded.">
+<meta property="og:title" content="Parcel Labels"><meta property="og:description" content="Addresses from your chats in. Parcel labels, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/parcel-labels/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/parcel-labels/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffe0b8">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#ffe0b8;--ink:#4a2208;--card:#fff4e4}#text{min-height:270px;line-height:1.45;resize:vertical;font-size:17px}#list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}#list li{background:var(--card);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:30px 1fr;font-size:16px}#list b{font-size:18px}#list .no{font-weight:700;opacity:.65}#list .bad{background:#fff;outline:3px solid #b3261e}#list em{font-style:normal;font-weight:700;color:#9c1c15;display:block}#cv{width:100%;display:block;background:#fff;box-shadow:0 18px 34px #4a220830}#sum{font-size:24px;margin-top:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pair .main{font-size:18px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Parcel Labels</h1><p class="sub">Addresses from your chats in. Parcel labels, out.</p><label class="f" style="margin-top:0">Paste addresses, with an empty line between customers<textarea id="text" spellcheck="false"></textarea></label><h2>Label size</h2><div class="opts" id="size"><button value="8" aria-pressed="true">8 on A4</button><button value="4" aria-pressed="false">4 on A4</button><button value="roll" aria-pressed="false">4 × 6 inch label</button></div><label class="f">Your address (From)<textarea id="from" rows="3" maxlength="240"></textarea></label><label class="f">Print on every label<input id="mark" maxlength="40" placeholder="Fragile, or Live plants"></label><p class="state" id="state" role="status"></p><h2>Good to know</h2><p>It reads Indian addresses: a 6-digit PIN code and a 10-digit mobile number. The PIN check only compares the first digits with the state in the address. It does not prove the address is right.</p><p>Your From address is remembered in this browser. Customer addresses are not saved.</p></section><section><h2 id="sum"></h2><ul id="list"></ul><canvas id="cv" role="img" aria-label="Preview of the first page of labels"></canvas><div class="pair"><button class="main" id="save">Download labels (PDF)</button><button class="main two" id="csv">Address sheet (CSV)</button></div></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../merge-sheets/logic.js"></script><script src="logic.js"></script><script src="parcels.js"></script>
+</body>
+</html>

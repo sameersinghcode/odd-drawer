@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Care Card: print small care cards with a QR code to your video</title>
+<meta name="description" content="Type a name and a few care steps. Get small cards to print and pack with your plants, clothes, jewellery or handmade things, with a QR code to your video or page. Nothing is uploaded.">
+<meta property="og:title" content="Care Card"><meta property="og:description" content="A few care steps and a link in. Cards to pack with your order, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/care-card/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/care-card/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#d3efe6">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#d3efe6;--ink:#08372f;--card:#effaf6}#text{min-height:250px;line-height:1.45;resize:vertical;font-size:17px}#cv{width:100%;display:block;background:#fff;box-shadow:0 18px 34px #08372f30}.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}#col{display:flex;gap:10px}#col button{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);background:var(--k);outline:3px solid transparent;cursor:pointer}#col button[aria-pressed=true]{outline-color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Care Card</h1><p class="sub">A few care steps and a link in. Cards to pack with your order, out.</p><label class="f" style="margin-top:0">Name first, then one care step on each line<textarea id="text" spellcheck="false"></textarea></label><p style="margin:6px 0 0;font-size:16px">For another card, leave an empty line. A link on its own line replaces the one below for that card.</p><label class="f">Link for the QR code<input id="link" inputmode="url" placeholder="Your video or page"></label><div class="two2"><label class="f">Words under the QR<input id="cap" maxlength="26"></label><label class="f">Copies of each<input id="n" type="number" min="1" max="200" inputmode="numeric"></label></div><label class="f">Your shop, at the bottom<input id="shop" maxlength="60"></label><h2>Colour</h2><div id="col"></div><button class="main" id="save" style="margin-top:18px">Download cards (PDF)</button><p class="state" id="state" role="status"></p></section><section><canvas id="cv" role="img" aria-label="Preview of the first page of cards"></canvas><h2>Good to know</h2><p>Eight cards fit on one A4 page. Thick paper works best. Scan one printed card with your phone before you print many.</p></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="../any-qr/qrcode.js"></script><script src="../any-qr/logic.js"></script><script src="logic.js"></script><script src="care.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+// Two tables in, the differences out. Parcels are matched by their tracking number only.
+const Courier = (() => {
+  const HEAD = { id: [/awb|air ?way|way ?bill|tracking|consignment|docket|shipment (no|num|id)|\bcn\b|\blr\b/i], kg: [/(charg|bill|appl|final).*(weight|wt)|(weight|wt).*(charg|bill|appl)/i, /weight|\bwt\b|\bkgs?\b|grams?|वजन/i], money: [/(grand|net|total).*(amount|amt|charge|value|total|freight)|^total$/i, /amount|\bamt\b|charges?$|freight|cost|price|rate|paid|₹|\brs\b/i], who: [/consignee|customer|receiver|buyer|name|नाम/i] };
+  function guess(head) { const at = {}, used = new Set(); for (const k of ['id', 'kg', 'money', 'who']) { at[k] = -1; for (const re of HEAD[k]) { const i = head.findIndex((h, j) => !used.has(j) && re.test(h || '')); if (i >= 0) { at[k] = i; used.add(i); break; } } } return at; }
+  const id = s => String(s ?? '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, ''), broken = s => /^\d(?:\.\d+)?E\+\d+$/i.test(String(s).trim()); // 1.23E+11: the spreadsheet threw the last digits away
+  function num(s) { const m = String(s ?? '').replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966).replace(/,/g, '').match(/-?\d*\.?\d+/); return m ? +m[0] : NaN; }
+  function grams(rows, at) { const v = rows.map(r => num(r[at])).filter(n => n > 0).sort((a, b) => a - b); return v.length > 0 && v[v.length >> 1] >= 60; }
+  function list(rows, at, inGrams) { const out = [], bad = []; rows.forEach((r, i) => { const raw = r[at.id], k = id(raw); if (!k || !/\d/.test(k)) { if (r.some(Boolean)) bad.push(i); return; } if (broken(raw)) { bad.push(i); return; } out.push({ k, id: String(raw).trim(), kg: at.kg < 0 ? NaN : num(r[at.kg]) / (inGrams ? 1000 : 1), money: at.money < 0 ? NaN : num(r[at.money]), who: at.who < 0 ? '' : r[at.who] || '' }); }); return { out, bad: bad.length }; }
+  const cents = n => Math.round(n * 100) / 100, step = (kg, slab) => slab ? Math.ceil(Math.round(kg / slab * 1e6) / 1e6) * slab : kg;
+  function compare(bill, mine, slab = .5) {
+    const by = new Map(), seen = new Map(), r = { twice: [], unknown: [], heavy: [], dear: [], missing: [], ok: 0, extra: 0 }; for (const m of mine) if (!by.has(m.k)) by.set(m.k, m);
+    for (const b of bill) { if (seen.has(b.k)) { r.twice.push({ ...b, more: b.money }); if (b.money > 0) r.extra += b.money; continue; } seen.set(b.k, b); const m = by.get(b.k); if (!m) { r.unknown.push({ ...b, more: b.money }); if (b.money > 0) r.extra += b.money; continue; }
+      const want = step(m.kg, slab), more = cents(b.money - m.money), fat = m.kg > 0 && b.kg - want > .0005, cost = more > 1; if (cost) r.extra += more; const row = { ...b, who: m.who || b.who, mine: m, want, more: cost ? more : NaN }; if (fat) r.heavy.push(row); else if (cost) r.dear.push(row); else r.ok++; }
+    for (const [k, m] of by) if (!seen.has(k)) r.missing.push(m); r.extra = cents(r.extra); for (const k of ['twice', 'unknown', 'heavy', 'dear']) r[k].sort((a, b) => (b.more || 0) - (a.more || 0)); return r;
+  }
+  const kg = n => n >= 0 ? `${+n.toFixed(3)} kg` : '', why = { heavy: x => `Billed ${kg(x.kg)}. Yours is ${kg(x.mine.kg)}${x.want !== x.mine.kg ? `, which rounds up to ${kg(x.want)}` : ''}.`, dear: x => `Billed ₹${x.money}. You expected ₹${x.mine.money}.`, twice: () => 'This number is on the bill more than once.', unknown: () => 'This number is not in your list.' }, NAME = { heavy: 'More weight than yours', dear: 'More money than you expected', twice: 'Billed twice', unknown: 'Not in your list' };
+  const table = r => [['Tracking number', 'Name', 'Problem', 'Billed weight (kg)', 'Your weight (kg)', 'Billed amount', 'Your amount', 'Extra'], ...['twice', 'unknown', 'heavy', 'dear'].flatMap(k => r[k].map(x => [x.id, x.who, NAME[k], x.kg, x.mine?.kg, x.money, x.mine?.money, x.more].map(v => typeof v === 'number' ? isNaN(v) ? '' : String(cents(v * 1000) / 1000) : v ?? '')))];
+  return { guess, id, num, grams, list, compare, why, NAME, table, broken };
+})();
+if (typeof module !== 'undefined') module.exports = Courier;

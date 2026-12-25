@@ -105,6 +105,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Number Tickets](tools/number-tickets) | An event and a number range in, numbered tickets with stubs out |
 | [Roll Call](tools/roll-call) | Names and a month in, a printable attendance sheet out |
 | [Table Town](tools/table-town) | Paste rows from a spreadsheet and get a 3D city |
+| [Parcel Labels](tools/parcel-labels) | Customer addresses copied from chats in, parcel labels and an address sheet out, with missing PIN codes and phone numbers pointed out |
+| [Pick List](tools/pick-list) | Pasted orders in, the total of every item to pack and a slip for each customer out |
+| [Safe Price](tools/safe-price) | Costs, courier, fees and broken parcels in, the lowest selling price that does not lose money out |
+| [Courier Check](tools/courier-check) | A courier bill and your own parcel list in, every parcel charged for more weight or money out |
+| [Care Card](tools/care-card) | A name, a few care steps and a link in, small cards with a QR code to pack with an order out |
 | [Word Bill](tools/word-bill) | An itemised receipt for the reading time your message costs a team |
 | [Gut Coin](tools/gut-coin) | A coin flip that asks what you are hoping for, and times your answer |
 
