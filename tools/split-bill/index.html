@@ -93,7 +93,7 @@ function result() {
   const r = split.work(items, extras, people.length, equal), sum = r.bill + r.ext; $('#total').textContent = money(sum);
   const gap = printed - sum; $('#warn').hidden = !printed || !gap; $('#warn').textContent = `The receipt says ${money(printed)}, so ${money(Math.abs(gap))} is ${gap > 0 ? 'missing' : 'extra'}. Check the prices above.`;
   $('#res').replaceChildren(...r.each.map((c, i) => { const d = el('span', { className: 'dot', textContent: initial(i) }); d.style.background = cols[i]; return el('li', {}, d, el('span', { textContent: people[i] || 'Friend ' + (i + 1) }), el('span', { textContent: money(c) })); }));
-  text = `Bill: ${money(sum)}\n` + r.each.map((c, i) => `${people[i] || 'Friend ' + (i + 1)}: ${money(c)}` + (equal ? '' : items.filter(t => t.who.includes(i)).map(t => '\n   ' + t.name + (t.who.length > 1 ? ' (shared)' : '')).join(''))).join('\n');
+  text = `Bill: ${money(sum)}\n` + r.each.map((c, i) => `${people[i] || 'Friend ' + (i + 1)}: ${money(c)}` + (equal ? '' : items.filter(t => t.who.includes(i)).map(t => '\n   ' + t.name + (t.who.length > 1 ? ' (shared)' : '')).join(''))).join('\n') + `\n\nSplit free at ${location.href.split(/[?#]/)[0]}`;
   $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
 }
 let text = '';
