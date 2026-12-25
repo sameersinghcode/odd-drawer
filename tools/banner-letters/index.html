@@ -7,7 +7,7 @@
 <meta property="og:title" content="Banner Letters"><meta property="og:description" content="A few words in. Giant letters to print and hang, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/banner-letters/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/banner-letters/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ff9d7a">
 <link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
 <style>
-:root{--bg:#ff9d7a;--ink:#40101a;--card:#ffe3d8}#view{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}#view canvas{width:calc((100% - 84px)/8);min-width:44px;background:#fff;box-shadow:0 10px 20px #40101a33}#view i{flex-basis:100%;height:0}#hue{display:flex;flex-wrap:wrap;gap:8px}#hue button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;background:var(--k);outline-offset:3px}#hue button[aria-pressed=true]{border-color:#fff;outline:3px solid var(--ink)}
+:root{--bg:#ff9d7a;--ink:#40101a;--card:#ffe3d8}#view{--g:clamp(5px,1vw,12px);display:flex;flex-wrap:wrap;gap:var(--g);align-items:flex-start}#view canvas{width:calc((100% - var(--g)*(var(--n) - 1))/var(--n) - .1px);background:#fff;box-shadow:0 10px 20px #40101a33}#view i{flex-basis:100%;height:0}#hue{display:flex;flex-wrap:wrap;gap:8px}#hue button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;background:var(--k);outline-offset:3px}#hue button[aria-pressed=true]{border-color:#fff;outline:3px solid var(--ink)}
 </style>
 </head>
 <body>
