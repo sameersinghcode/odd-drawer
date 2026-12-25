@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year Page: your whole year on one sheet to print</title>
+<meta name="description" content="Type your dates and get a one page wall planner for the whole year, ready to print on A4 or A3. Nothing is uploaded.">
+<meta property="og:title" content="Year Page"><meta property="og:description" content="Your dates in. The whole year on one page, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/year-page/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/year-page/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f4c6e6">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#f4c6e6;--ink:#3b1147;--card:#fde9f7}#cv{width:100%;display:block;background:#fff;box-shadow:0 18px 34px #3b114730}#text{min-height:230px;resize:vertical;line-height:1.45}#wrap{overflow:auto;border-radius:4px}#miss{margin:10px 0 0;font-weight:600}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Year Page</h1><p class="sub">Your dates in. The whole year on one page, out.</p><label class="f" style="margin-top:0">Your dates, one on each line<textarea id="text" spellcheck="false"></textarea></label><label class="f">Title<input id="title" maxlength="60"></label><label class="f">Year<input id="year" type="number" min="1900" max="2199" inputmode="numeric"></label><h2>Paper</h2><div class="opts" id="paper"><button value="A4" aria-pressed="true">A4</button><button value="A3" aria-pressed="false">A3</button><button value="Letter" aria-pressed="false">Letter</button></div><button class="main" id="save" style="margin-top:18px">Download page (PDF)</button><p class="state" id="state" role="status">This is an example. Type your own dates.</p></section><section><div id="wrap"><canvas id="cv" role="img" aria-label="Preview of the year planner"></canvas></div><p id="miss" role="status"></p><h2>Ways to write a date</h2><p>12 March Dad’s birthday · 5-9 May Goa trip · 28 Dec - 3 Jan Holidays · 2027-08-15 Independence Day · 15/8 Holiday (day first)</p></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="../photo-report/logic.js"></script><script src="year.js"></script>
+</body>
+</html>

@@ -94,6 +94,11 @@ Small browser tools that finish one job in seconds. Free, open source, no sign-u
 | [Cook For](tools/cook-for) | A recipe, in English or Hindi, resized for more or fewer people in amounts a cup, spoon or scale can measure |
 | [Nudge Dial](tools/nudge-dial) | Turn a dial and a payment reminder goes from warm to final, in English or Hinglish |
 | [Overflow](tools/overflow) | Your week is a jar and every commitment is a ball. Say yes too often and it spills |
+| [Photo Secrets](tools/photo-secrets) | Photos in, what they hide and clean copies out |
+| [Right Date](tools/right-date) | Photos with the wrong date in, the right date out |
+| [Photo Report](tools/photo-report) | Photos and notes in, a numbered PDF report out |
+| [Lock It](tools/lock-it) | Any file and a password in, a locked file that opens in a browser out |
+| [Year Page](tools/year-page) | Your dates in, the whole year on one printed page out |
 | [Table Town](tools/table-town) | Paste rows from a spreadsheet and get a 3D city |
 | [Word Bill](tools/word-bill) | An itemised receipt for the reading time your message costs a team |
 | [Gut Coin](tools/gut-coin) | A coin flip that asks what you are hoping for, and times your answer |

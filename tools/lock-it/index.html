@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lock It: a password on any file</title>
+<meta name="description" content="Put a password on any file. The other person opens it in their browser, with nothing to install. Nothing is uploaded.">
+<meta property="og:title" content="Lock It"><meta property="og:description" content="Any file and a password in. A locked file anyone can open with it, out."><meta property="og:image" content="https://odd-drawer.pages.dev/tools/lock-it/cover.png"><meta property="og:url" content="https://odd-drawer.pages.dev/tools/lock-it/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1d1b4b">
+<link rel="stylesheet" href="../../shared/kit.css"><link rel="stylesheet" href="../../shared/make.css">
+<style>
+:root{--bg:#1d1b4b;--ink:#ffe45c;--card:#2f2c6e}#pw{font-family:ui-monospace,Menlo,Consolas,monospace}#stage{background:var(--card);border-radius:28px;min-height:420px;display:grid;place-items:center;padding:24px}#stage svg{width:min(100%,360px);height:auto}#sh{transition:transform .35s ease}.open #sh{transform:translateY(-34px)}@media(prefers-reduced-motion:reduce){#sh{transition:none}}ul.n{padding-left:20px;margin:0}ul.n li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<nav class="bar"><a href="../../">Find My Tool</a><a href="https://github.com/sameersinghcode/odd-drawer">Source</a></nav>
+<main><section><h1>Lock It</h1><p class="sub">Any file and a password in. A locked file anyone can open with it, out.</p><div class="opts" id="mode"><button value="lock" aria-pressed="true">Lock a file</button><button value="open" aria-pressed="false">Open a locked file</button></div><label class="main" style="margin-top:16px"><span id="ask">Choose files</span><input class="sr" id="file" type="file" multiple></label><label class="f">Password<input id="pw" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200"></label><button class="link" id="make">Make a strong one for me</button><button class="main two" id="go" disabled>Lock and download</button><button class="link" id="copy" hidden>Copy the password</button><p class="state" id="state" role="status">Choose a file to start. Up to 100 MB.</p></section><section><div id="stage"><svg viewBox="0 0 360 380" role="img" aria-label="A padlock"><g id="sh"><path d="M105 190v-55a75 75 0 0 1 150 0v55" fill="none" stroke="#ffe45c" stroke-width="34" stroke-linecap="round"/></g><rect x="55" y="170" width="250" height="185" rx="38" fill="#ff7a59"/><circle cx="180" cy="248" r="25" fill="#1d1b4b"/><rect x="169" y="256" width="22" height="54" rx="11" fill="#1d1b4b"/><text id="nm" x="180" y="345" text-anchor="middle" font-size="19" font-weight="700" fill="#1d1b4b" font-family="Funnel Display,sans-serif"></text></svg></div><h2>Before you send it</h2><ul class="n"><li>Send the password in a different way, for example by phone call.</li><li>If the password is lost, nobody can open the file. We cannot either. Keep your original.</li><li>On an iPhone, open the locked file here with “Open a locked file”.</li></ul></section></main>
+<script src="../../shared/tools.js"></script><script src="../../shared/kit.js"></script><script src="../../shared/files.js"></script><script src="logic.js"></script><script src="lock.js"></script>
+</body>
+</html>

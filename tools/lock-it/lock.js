@@ -1,0 +1,16 @@
+let mode = 'lock', files = [], busy = 0, done = ''; const say = t => ($('#state').textContent = t), size = l => l.reduce((n, f) => n + f.size, 0);
+function ready() { const b = $('#go'); b.disabled = busy || !files.length || !$('#pw').value; b.textContent = mode === 'lock' ? 'Lock and download' : 'Open and download'; $('#ask').textContent = files.length ? 'Choose again' : mode === 'lock' ? 'Choose files' : 'Choose the locked file'; $('#make').hidden = mode === 'open'; $('#copy').hidden = !(mode === 'lock' && done && done === $('#pw').value); const n = files.length > 1 ? `${files.length} files` : files[0]?.name || ''; $('#nm').textContent = [...n].length > 24 ? [...n].slice(0, 23).join('') + '…' : n; }
+Files.take($('#file'), l => { if (busy) return; if (size(l) > (mode === 'lock' ? 1e8 : 1.4e8)) return say('That is over 100 MB. Choose something smaller.'); if (mode === 'open') l = l.slice(0, 1); files = l; done = ''; $('#stage').classList.remove('open'); ready(); say($('#pw').value ? 'Ready.' : 'Now type a password.'); }, () => true);
+Files.pick($('#mode'), v => { mode = v; files = []; done = ''; $('#pw').value = ''; $('#stage').classList.toggle('open', false); ready(); say(v === 'lock' ? 'Choose a file to start. Up to 100 MB.' : 'Choose a file that was locked here. Its name ends in .html'); });
+$('#pw').oninput = () => { ready(); if (mode === 'lock' && files.length) say($('#pw').value && Lock.weak($('#pw').value) ? 'This password is easy to guess. Use 10 or more mixed letters, or make one below.' : 'Ready.'); };
+$('#make').onclick = () => { $('#pw').value = Lock.make(); ready(); say(files.length ? 'Ready. Save this password somewhere safe.' : 'Now choose a file.'); };
+$('#copy').onclick = e => copyText($('#pw').value, e.target);
+$('#go').onclick = async () => {
+  if (!Lock.can) return say('This browser cannot lock files. Update it, or use another one.'); busy = 1; ready(); const pw = $('#pw').value; say(mode === 'lock' ? 'Locking...' : 'Opening...'); await new Promise(r => setTimeout(r, 30));
+  try {
+    if (mode === 'lock') { const many = files.length > 1, raw = many ? new Uint8Array(await Files.zip(await Promise.all(names(files).map(async ([f, name]) => ({ name, bytes: new Uint8Array(await f.arrayBuffer()) })))).arrayBuffer()) : new Uint8Array(await files[0].arrayBuffer()), b = await Lock.seal(raw, many ? 'files.zip' : files[0].name, pw); Files.save(new Blob([Lock.page(b)], { type: 'text/html' }), 'locked-file.html'); done = pw; say('Locked. Send the file, then tell them the password another way.'); }
+    else { const b = Lock.inside(await files[0].text()); if (!b) throw Error('This file was not locked here.'); const r = await Lock.open(b, pw); Files.save(new Blob([r.bytes]), r.name); $('#stage').classList.add('open'); say(`Opened. Look in your downloads for ${r.name}`); }
+  } catch (e) { say(e.message || 'This device ran out of memory. Try a smaller file.'); } busy = 0; ready();
+};
+function names(l) { const had = new Set(); return l.map(f => { const m = f.name.match(/^(.*?)(\.\w{1,8})?$/); let s = f.name; for (let k = 2; had.has(s.toLowerCase()); k++) s = `${m[1]}-${k}${m[2] || ''}`; had.add(s.toLowerCase()); return [f, s]; }); }
+$('#pw').value = ''; ready();
